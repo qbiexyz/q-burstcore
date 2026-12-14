@@ -2,7 +2,7 @@
 
 **One core. Every agent.**
 
-[English](README.md) · [設定與更新](docs/setup.md) · [共用規則](managed/rules/shared.md) · [ChatGPT 與 Dot](personalization/README.md) · [MIT](LICENSE)
+[English](README.md) · [實戰指南](docs/cookbook.zh-TW.md) · [設定與更新](docs/setup.md) · [共用規則](managed/rules/shared.md) · [ChatGPT 與 Dot](personalization/README.md) · [MIT](LICENSE)
 
 想讓 Codex 先給你看修改內容，等你確認再動手？
 
@@ -15,6 +15,8 @@
 | `/實作 /驗收` 修正重試問題。不同訂單即使品項相同也要保留。 | 動手修正並檢查兩種情況，交代哪些通過、哪些尚未測試。 |
 
 這些指令是你與 Agent 的對話約定。Agent 實際能做什麼，仍由工具、權限和沙箱決定。
+
+<a name="try-it-in-one-chat"></a>
 
 ## 先在一個對話裡試試
 
@@ -64,6 +66,19 @@
 | `/平行` | `/parallel` | 環境支援時，把能獨立進行的工作分給多個 Agent。 |
 | `/獨立` | `/independent` | 請未參與原工作的審查者根據原始證據判斷。 |
 | `/單人` | `/solo` | 由同一個 Agent 完成並自查，優先於委派要求。 |
+
+### 換對話時怎麼接手
+
+在原對話送出這句，再到同一個專案開新對話，貼上產生的交接摘要。
+
+> /handoff/brief 整理訂單重試問題的修正進度、驗證過的版本，以及下一個還沒測的案例。
+
+在新對話中，隨摘要附上以下**其中一句**。
+
+- **只查進度** — `/discuss/resume/brief` 對照交接摘要和目前檔案，還缺什麼？
+- **繼續動手** — `/do/resume/brief` 先核對現況，再補上「不同訂單、品項相同」缺少的測試並執行。匯出程式維持原樣。
+
+到[實戰指南](docs/cookbook.zh-TW.md)看交接摘要範本、推薦搭配，以及從討論到驗收的完整流程。
 
 ## 需要多查一步時，加一個 Skill
 

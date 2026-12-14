@@ -2,7 +2,7 @@
 
 **One core. Every agent.**
 
-[繁體中文](README.zh-TW.md) · [Setup & updates](docs/setup.md) · [Shared rules](managed/rules/shared.md) · [ChatGPT & Dot](personalization/README.md) · [MIT](LICENSE)
+[繁體中文](README.zh-TW.md) · [Usage cookbook](docs/cookbook.md) · [Setup & updates](docs/setup.md) · [Shared rules](managed/rules/shared.md) · [ChatGPT & Dot](personalization/README.md) · [MIT](LICENSE)
 
 How do you ask Codex to show you a patch without applying it?
 
@@ -64,6 +64,19 @@ The mode carries through the same unfinished task. After switching to discussion
 | `/parallel` | `/平行` | Split independent work across agents when available. |
 | `/independent` | `/獨立` | Ask a fresh reviewer to judge the raw evidence. |
 | `/solo` | `/單人` | Keep work and review with one agent. Takes precedence over delegation. |
+
+### Switching chats
+
+Ask in the current chat, then copy the resulting note into a new chat with the same project open.
+
+> /handoff/brief Summarize the retry fix, the version checked, and the first untested case.
+
+Add **one** of these requests to the note in the new chat.
+
+- **Check progress only** — `/discuss/resume/brief` Compare the note with the current files. What's still missing?
+- **Continue the work** — `/do/resume/brief` Check the current files, then add the missing test for distinct orders with identical items and run it. Leave the exporter unchanged.
+
+The [usage cookbook](docs/cookbook.md) shows a sample note, recommended combinations, and a complete workflow from discussion to verification.
 
 ## Add a Skill when the details matter
 
