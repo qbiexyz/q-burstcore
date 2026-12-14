@@ -1,0 +1,6 @@
+interface:
+  display_name: "Q Research Work"
+  short_description: "Evidence synthesis, alternatives and inference"
+  default_prompt: "Use $q-research-work to compare evidence for this decision and explain uncertainty within the active mode."
+policy:
+  allow_implicit_invocation: true

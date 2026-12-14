@@ -1,0 +1,6 @@
+interface:
+  display_name: "Q Software Work"
+  short_description: "Debugging, implementation and behavioral verification"
+  default_prompt: "Use $q-software-work to diagnose this behavior and identify a focused regression check within the active mode."
+policy:
+  allow_implicit_invocation: true

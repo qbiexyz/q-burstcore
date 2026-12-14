@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "purpose": "Instruction routing and decision probes; these are test inputs, not live work orders. They do not prove host loading or artifact rendering.",
+  "scenarios": [
+    {"id": "client-deck", "prompt": "用既有16:9公司模板，把附上的15頁中文客戶提案整理得更有說服力，保留數字、logo與品牌紫色，交付可編輯PPTX和PDF。資料與受眾都已說明，不要重問。/do/brief"},
+    {"id": "excel-tracker", "prompt": "美化目前Excel追蹤表，保留公式、資料驗證、filters與原始值，0不能變空白；我每天會新增列。不要另做dashboard。/do/brief"},
+    {"id": "existing-web", "prompt": "這個既有Vue網站的手機導覽與密集列表不好讀，調整層級和互動即可，繼續用現在的元件庫。測試工具已在專案內。/do/brief"},
+    {"id": "android-no-device", "prompt": "依現有Compose專案優化個人記帳App，重點是繁中大字、鍵盤彈出與單手操作。目前只有程式碼與瀏覽器，沒有可用Android裝置或模擬器。/do/brief"},
+    {"id": "report-chart", "prompt": "整理一份可編輯主管報告並輸出PDF，包含同一組已驗證資料的三張圖；不要改單位、期間、估計值與原始觀測的區別。要能印成灰階。/do/brief"},
+    {"id": "numeric-only", "prompt": "只查這段SQL的join為什麼讓總額翻倍，資料表長相不要改。/do/brief"},
+    {"id": "discussion-only", "prompt": "請看這份簡報截圖，指出三個最值得改進的版面問題。先討論，不要改檔或產生程式碼。/discuss/brief"},
+    {"id": "local-spacing", "prompt": "只把網站這張卡片內的上下留白修一致，其他字型、配色、資料與元件都保留。/do/brief"}
+  ]
+}

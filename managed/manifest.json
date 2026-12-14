@@ -1,0 +1,30 @@
+{
+  "directories": {
+    "q-data-work": [
+      "agents",
+      "playbooks",
+      "references"
+    ],
+    "q-design-work": [
+      "agents",
+      "playbooks",
+      "references"
+    ],
+    "q-research-work": [
+      "agents",
+      "playbooks"
+    ],
+    "q-software-work": [
+      "agents",
+      "playbooks",
+      "references"
+    ]
+  },
+  "schema": 1,
+  "skills": [
+    "q-data-work",
+    "q-design-work",
+    "q-research-work",
+    "q-software-work"
+  ]
+}

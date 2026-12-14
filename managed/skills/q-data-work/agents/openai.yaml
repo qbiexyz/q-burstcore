@@ -1,0 +1,6 @@
+interface:
+  display_name: "Q Data Work"
+  short_description: "Data integrity, analysis and model evaluation"
+  default_prompt: "Use $q-data-work to check this data change, reconcile counts and identify protected fields within the active mode."
+policy:
+  allow_implicit_invocation: true
