@@ -1,0 +1,20 @@
+{
+  "name": "qbiexyz",
+  "interface": {
+    "displayName": "qbiexyz"
+  },
+  "plugins": [
+    {
+      "name": "q-burstcore",
+      "source": {
+        "source": "local",
+        "path": "./managed"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

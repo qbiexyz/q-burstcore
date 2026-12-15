@@ -1,0 +1,21 @@
+# Changelog
+
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
+## 0.2.0 · 2026-12-15
+
+- Install the four Skills together from the [project marketplace on GitHub](docs/plugin.md) or choose individual folders. Shared rules and personal preferences stay separate.
+- Follow the [cookbook](docs/cookbook.md) from the first request to independent review. Try [five small cases](docs/examples.md) without sharing private inputs.
+- Choose among 26 playbooks. New coverage includes evidence appraisal, statistical inference, ML, neural network checkpoints, Android profiling, visual comparison and Git delivery.
+- Keep one copy of each Skill. Prefixes and suffixes both work when the host delivers them. Check which files load after an update.
+- The package check now covers case identities, criteria, internal links and plugin metadata. See [evaluation scope](evaluations/README.md) for behavioral limits.
+
+### 繁體中文
+
+本版新增 GitHub 外掛入口，重寫[實戰指南](docs/cookbook.zh-TW.md)，四個 Skills 共含 26 份流程。新增研究設計與引用查核、統計與神經網路續訓、Android 效能與畫面比對、Git 交付驗證。檢查流程可偵測遺漏案例與失效的內部連結。
+
+**既有使用者**　若已單獨管理四個 Skills，沿用原方式更新即可。更新前比對本機差異並保留備份。全域規則、個人偏好與帳號範本分開管理。[更新與復原](docs/setup.md#安裝與更新)
+
+## Initial public snapshot · 2026-12-14
+
+[First public rules and Skills](https://github.com/qbiexyz/q-burstcore/commit/2f9e59e8433dfe16c06283779271ee1b539b1773) and [first bilingual cookbook](https://github.com/qbiexyz/q-burstcore/commit/a2eea9ab422e8bf3ab25ce26c35e0e2d5ae94fd9).

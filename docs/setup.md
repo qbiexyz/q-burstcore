@@ -4,12 +4,14 @@
 
 Pick one method per target. These are instructions for a person or an authorized agent. There is no background service. You can try a conversation without changing any files.
 
+[Install the four Skills as a plugin](plugin.md) or use standalone Skill folders. If using the plugin, skip step 3 below. Check existing copies first. The shared rules are optional and independent.
+
 ## One computer
 
 1. Review [the shared rules](../managed/rules/shared.md). Check which instructions already apply, including project files and any global override. For Codex, check `CODEX_HOME` before assuming `~/.codex`. Create a backup of the current file **outside this checkout** before editing. Keep existing requirements and resolve conflicts first.
 2. Merge the shared text into the active global `AGENTS.md`. Optionally add your own language or style preferences locally. The [Codex](../managed/rules/codex.md) and [OpenCode](../managed/rules/opencode.md) supplements start empty. Never install the root maintenance guide. For [OpenCode](https://opencode.ai/docs/rules/), inspect your active configuration directory and custom instructions before merging. Its default user file is typically `~/.config/opencode/AGENTS.md`. Verify each runtime separately.
-3. Pick a [manifest](../managed/manifest.json) entry. Copy its complete folder from `managed/skills/` to `~/.agents/skills/`, preserving names, subdirectories and files. For example, the data Skill entry should end in `q-data-work/SKILL.md`. If an existing folder differs, compare and back it up first. Do not replace the whole Skills directory.
-4. Open a new session. Ask which modes apply, then try the sample in the [README](../README.md). Test one relevant Skill and one request that should skip it. Record which files were actually loaded when the host exposes that evidence. To undo, compare against the backup, preserve subsequent edits, and restore only the intended targets.
+3. **Standalone Skills only.** Skip this step if you use the plugin or want only the rules. Pick a [manifest](../managed/manifest.json) entry. Copy its complete folder from `managed/skills/` to `~/.agents/skills/`, preserving names, subdirectories and files. For example, the data Skill entry should end in `q-data-work/SKILL.md`. If an existing folder differs, compare and back it up first. Do not replace the whole Skills directory.
+4. Open a new session. For shared rules, ask which modes apply and try the [chat example](../README.md#try-it-in-one-chat). For installed Skills, test one relevant task and one request that should skip the Skill. Record which files were actually loaded when the host exposes that evidence. To undo, compare against the backup, preserve subsequent edits, and restore only the intended targets.
 
 See the official [Codex instruction guide](https://developers.openai.com/codex/guides/agents-md/) and [Skill guide](https://developers.openai.com/codex/skills/). [Account templates](../personalization/README.md) are a separate manual step.
 
@@ -37,8 +39,10 @@ Each record stores `target`, `source_commit`, `source_snapshot` and `target_snap
 
 ## 安裝與更新
 
+可以[安裝外掛](plugin.md#繁體中文)一次取得四個 Skills，也可以單獨安裝。外掛使用者略過第 2 步。共用規則可獨立選用，切換前先確認沒有重複的副本。
+
 1. 只想試用可先在新對話貼入[共用規則](../managed/rules/shared.md)。正式使用前核對 Codex 的 `CODEX_HOME`、覆寫檔與專案指示，將已有的全域檔備份到儲存庫外。預設位置為 `~/.codex/AGENTS.md`。先處理衝突，再合併共用內容。根目錄的維護指南不可當成全域規則。
-2. 可選擇[清單](../managed/manifest.json)中的任一 Skill，將整個同名目錄複製到 `~/.agents/skills/`，保留子目錄及原始內容。既有版本不同就先比較、備份。不要清空其他 Skills。OpenCode、WSL 和其他電腦需各自確認路徑與實際載入。
-3. 另開新對話，測試一個應套用的需求與一個不應觸發的問題。要還原時先保留後來的修改，只回復選定項目。ChatGPT 與 Dot 的[個人化範本](../personalization/README.md)由本人手動設定。
+2. **僅限獨立安裝 Skills。** 已用外掛或只需規則就跳過此步。可選擇[清單](../managed/manifest.json)中的任一 Skill，將整個同名目錄複製到 `~/.agents/skills/`，保留子目錄及原始內容。既有版本不同就先比較、備份。不要清空其他 Skills。OpenCode、WSL 和其他電腦需各自確認路徑與實際載入。
+3. 另開新對話。裝了共用規則就試[首頁範例](../README.zh-TW.md#try-it-in-one-chat)，有裝 Skills 再測一個應套用的需求與一個不應觸發的問題。要還原時先保留後來的修改，只回復選定項目。ChatGPT 與 Dot 的[個人化範本](../personalization/README.md)由本人手動設定。
 4. 持續納管的 Windows 安裝，將本機紀錄保存在 `%LOCALAPPDATA%/q-burstcore/chat-agent/qbiexyz-q-burstcore/`。私有補充放在其中的 `local/codex.md`，接在共用與 Codex 專屬規則之後。個人化文字可放在 `local/personalization/`。這些檔案都不進 Git。手動安裝不用建立同步紀錄。
 5. 每批固定完整提交，核對來源、真實使用者路徑、現有內容與基準。來源不完整、目標自行變更、路徑異常或未核准移除任何檔案與空目錄時，整批暫停。僅預覽時不寫入。正式套用時取得獨占鎖，逐一確認備份、收據與日誌，回讀全部目標後再更新基準。中斷後先核對實際狀態，按已驗證的備份逆序回復，若有外部變更先保留現場。

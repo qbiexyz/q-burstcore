@@ -1,44 +1,36 @@
 # q-burstcore
 
-**One core. Every agent.**
+**One core. Every agent.**　[繁體中文](README.zh-TW.md) · [What changed in v0.2.0](CHANGELOG.md) · [MIT](LICENSE)
 
-[繁體中文](README.zh-TW.md) · [Usage cookbook](docs/cookbook.md) · [Setup & updates](docs/setup.md) · [Shared rules](managed/rules/shared.md) · [ChatGPT & Dot](personalization/README.md) · [MIT](LICENSE)
+Give Codex a working agreement for code, data, design and research. Choose when to discuss, preview or make a change. Add four optional Skills for the checks that matter to each job.
 
-How do you ask Codex to show you a patch without applying it?
-
-Start with `/draft`. **q-burstcore** gives you three ways to tell an agent how far to go. The rules live in plain Markdown, so you can read them, try them in a chat, and keep the parts you like.
-
-| One bug, three ways to ask | What to expect |
-| --- | --- |
-| `/discuss` Why does a retry export the same order twice? | Trace the cause and explain how to check it. Stay read-only and leave out runnable code. |
-| `/draft` Show me the patch and a regression test. | Show both in chat. Save and run nothing. |
-| `/do /verify` Fix the retry. Keep separate orders with identical items. | Make the change and check both cases. Report what passed and what remains untested. |
-
-These are instructions for the agent. Your tools, permissions, and sandbox still determine what it can do.
+[Try it in chat](#try-it-in-one-chat)　·　[Install Skills](docs/plugin.md)　·　[Full setup](docs/setup.md)　·　[Usage cookbook](docs/cookbook.md)　·　[Examples](docs/examples.md)
 
 ## Try it in one chat
 
-Paste the [shared rules](managed/rules/shared.md) into a fresh chat as instructions. Then send this prompt on its own.
+Paste the [shared rules](managed/rules/shared.md) as instructions in a new chat. Then send this message. No files or installation needed.
 
-> /draft /brief Use only this example. An export contains order IDs A, A, B. The second A is a retry. B is a separate order with the same items. Show a test for the expected output.
+> We have 100 paid requests. 92 returned valid results, five never went out, and three timed out after submission. How many are definitely pending? /discuss/brief
 
-Look for a test that keeps **A and B, once each**, with no files saved or tests run. This checks the agent's behavior in one conversation. Loading the rules in a new chat is a separate check.
+**Five.** The three timeouts need receipts before anyone decides whether to retry. A good answer preserves the 92 results, separates uncertainty from pending work and makes no calls. [See the recovery playbook](managed/skills/q-data-work/playbooks/recovery.md).
 
 ## Keep it in Codex
 
-1. Read [shared.md](managed/rules/shared.md). Back up your existing `~/.codex/AGENTS.md` outside the repository, then merge the rules into it. Create the file if it's missing. The [root AGENTS.md](AGENTS.md) is for maintaining this repository. Keep it out of your global instructions.
-2. Optionally, copy a complete [Skill folder](managed/skills/) into `~/.agents/skills/`, including its playbooks. Compare and back up any existing copy first.
-3. Start a fresh chat and repeat the test above without pasting the rules. Check [loading and behavior](evaluations/README.md) separately.
+| What you want | Where to start |
+| --- | --- |
+| The three modes and twelve modifiers | [Merge the shared rules](docs/setup.md#one-computer). Check `CODEX_HOME` and any `AGENTS.override.md` first. |
+| [Four Skills](managed/skills/) or just one | [Install from GitHub](docs/plugin.md). Use the plugin or individual folders. Avoid duplicate copies. |
+| Both | Set up the rules and install Skills once. In a new session verify each separately. |
 
-**Prefer to ask Codex?** Open a local copy of this repository in Codex with file access and paste the following.
+**Prefer to ask Codex?** Open a reviewed checkout, then send this request.
 
-> /do Read docs/setup.md and managed/rules/shared.md. Show me how the shared rules differ from my local Codex instructions. If they conflict, stop and ask. Otherwise, back up the existing ~/.codex/AGENTS.md outside the repository and merge in the shared rules, or create the file if missing. Preserve unrelated instructions. Check the result. Skip Skills and account settings. Keep all changes local and do not push anything.
+> Read docs/setup.md. Identify my active Codex home, overrides and existing instructions. Stop for conflicts or unclear targets. Otherwise back up the active user instructions outside Git and merge managed/rules/shared.md, preserving unrelated content. Verify the result. Leave Skills and account settings alone. No push. /do
 
-See [setup and updates](docs/setup.md) for custom paths, OpenCode, and syncing later changes. There is no installer or background sync. Keep personal edits and backups local. Never push them to this public repository.
+The [root AGENTS.md](AGENTS.md) is for repository maintenance. Keep personal text outside Git. The plugin supplies Skills only. These conversation conventions depend on the host's permissions and what text it passes to the model.
 
 ## Choose a mode, then add detail
 
-Under the shared rules, Codex defaults to read-only and replies in your language. Use **one** mode at a time. You can mix English and Chinese, so `/draft/brief`, `/草稿 /簡短`, and `/draft/簡短` mean the same thing.
+Under the shared rules, Codex defaults to read-only and replies in your language. Use **one** mode at a time. Place shortcuts at either end. Prefer the end in a CLI that intercepts leading slashes. You can mix English and Chinese, so `/draft/brief`, `/草稿 /簡短`, and `/draft/簡短` mean the same thing.
 
 | Mode | 中文 | Scope |
 | --- | --- | --- |
@@ -69,7 +61,7 @@ The mode carries through the same unfinished task. After switching to discussion
 
 Ask in the current chat, then copy the resulting note into a new chat with the same project open.
 
-> /handoff/brief Summarize the retry fix, the version checked, and the first untested case.
+> Summarize the retry fix, the version checked, and the first untested case. /handoff/brief
 
 Add **one** of these requests to the note in the new chat.
 
@@ -80,7 +72,7 @@ The [usage cookbook](docs/cookbook.md) shows a sample note, recommended combinat
 
 ## Add a Skill when the details matter
 
-Four optional Skills link to **13 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
+Four optional Skills link to **26 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
 
 | Skill | A question worth asking | Example playbook |
 | --- | --- | --- |
@@ -94,5 +86,7 @@ Four optional Skills link to **13 playbooks**. Pick the one that fits your work.
 The [ChatGPT template](personalization/chatgpt.md) puts plain language first. Ask for a draft in your own words or use the optional shortcuts. For Dot, start with the [general template](personalization/dot.md) and review [action rules](personalization/dot-rules.md) separately.
 
 Review these [optional bilingual templates](personalization/README.md) and paste your choices into your own account. Copying Codex rules leaves account settings untouched.
+
+[AI Agent Library](https://app.notion.com/p/AI-Agent-Library-43644e64e8ed801382aac9571bc17bf6?source=copy_link) is my Notion collection of Skills, workflows and guides I consult when developing q-burstcore.
 
 [Skill manifest](managed/manifest.json) · [Evaluation guide](evaluations/README.md) · [Sources](docs/sources.md) · [MIT License](LICENSE)

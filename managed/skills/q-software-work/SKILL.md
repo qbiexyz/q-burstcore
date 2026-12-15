@@ -1,8 +1,8 @@
 ---
 name: q-software-work
-description: Diagnose failures, change software or review behavior and regressions. Skip concept questions and routine lookups.
+description: Diagnose failures and performance regressions, implement software, verify Android behavior or review Git delivery. Skip concept questions and routine lookups.
 metadata:
-  short-description: Debugging, implementation and behavioral verification
+  short-description: Software changes, debugging, performance and Git delivery
 ---
 
 # Q Software Work
@@ -17,11 +17,14 @@ Read only the sections needed for the current decision.
 
 - [Investigate a failure or fix a bug](playbooks/diagnosis.md) to isolate the cause and prove a correction.
 - [Develop a feature, refactor or optimize](playbooks/changes.md) to assess impact and compare outcomes.
+- [Investigate runtime performance](playbooks/performance.md) for profiles, regressions and measured optimization.
+- [Verify Android behavior](playbooks/android.md) for emulator QA, Compose performance and device evidence. For layout-only feedback, inspect the design directly.
+- [Review and deliver Git changes](playbooks/git.md) for scope, commits, integration, pushes and CI.
 - [Migrate or verify a release](playbooks/delivery.md) to check compatibility and the delivered artifact.
 - [Build or maintain a project check](playbooks/checks.md) when evidence is missing, fragile or costly to repeat.
 - [Reliability and measurement](references/reliability.md) covers retries, shared state, long jobs, migrations, deployments and performance claims.
 
-When resuming, match the last verified checkpoint to the live revision, inputs and destination. Recheck invalidated results before continuing authorized work.
+When resuming, match the last verified checkpoint to the live revision, inputs and destination. Recheck invalidated results before continuing authorized work. Reuse any data or design checks for protected values and visible behavior. Review underlying code only where it affects the requested result.
 
 ## Review and verify
 

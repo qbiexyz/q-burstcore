@@ -1,8 +1,8 @@
 ---
 name: q-data-work
-description: Check datasets, joins, data edits, metrics and model evaluation. Skip simple arithmetic and general explanations.
+description: Reconcile datasets, check data edits, run statistical analyses and evaluate or debug ML and neural network workflows. Skip simple arithmetic and general explanations.
 metadata:
-  short-description: Data integrity, analysis and model evaluation
+  short-description: Data integrity, statistics, ML and deep learning
 ---
 
 # Q Data Work
@@ -16,10 +16,14 @@ Identify the decision, current inputs, grain, keys, population, period and denom
 - [Explore data and reconcile tables](playbooks/explore.md) for unfamiliar sources, joins or unexplained totals.
 - [Correct values and deliver Excel or CSV](playbooks/files.md) for scoped edits, weighting, exports or reader failures.
 - [Inspect or change a database](playbooks/database.md) for SQL access, query cost and committed state.
-- [Train and evaluate](playbooks/models.md) for model runs, comparisons, AI labels or statistical claims.
+- [Statistical analysis](playbooks/statistics.md) for descriptive summaries, inference, regression, SEM and longitudinal designs.
+- [Model evaluation](playbooks/models.md) for scope, prediction coverage, baseline comparisons and AI labels.
+- [Machine learning](playbooks/machine-learning.md) for features, splits, tuning, thresholds and interpretation.
+- [Deep learning](playbooks/deep-learning.md) for neural architectures, training, inference, debugging and checkpoint recovery.
+- [Experiment tracking](playbooks/experiments.md) for iterative optimization, run provenance and reproducibility.
 - [Recover an interrupted batch](playbooks/recovery.md) for partial outputs, retries and uncertain charges.
 
-For specific controls, consult [data edits and repeatable runs](references/changes.md), [SQL](references/sql.md) or [evaluation](references/evaluation.md) as needed.
+For specific controls, consult [data edits and repeatable runs](references/changes.md), [SQL](references/sql.md) or [evaluation](references/evaluation.md) as needed. For a mixed task check the values behind a chart, distinguish research claims from local estimates, and trace training pipeline faults to the first divergent input or step. Reuse existing design, research or engineering checks when available.
 
 ## Verify independently
 

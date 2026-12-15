@@ -8,6 +8,8 @@ Use an authorized isolated copy or representative fixture to exercise the upgrad
 
 ## Verify the delivered artifact
 
+For a repository handoff, check [Git and CI](git.md) against the exact revision intended for distribution. Verify the resulting attachment or installed package independently of the branch state.
+
 Match the requested revision and target to the actual package, configuration and signature where applicable. Distinguish build success, installation, upgrade and runtime observations. A clean install leaves the upgrade path untested. For a signed upgrade, start with the supported prior version and verify existing data through a user journey after restart.
 
 For an authorized publication, read back the target and access settings, then match the distributed content to the verified artifact using a digest or equivalent identity. Check availability from the intended audience's perspective when permitted. Record which version and surface each result covers. Leave unverifiable stages open and identify the missing evidence. A verification request alone grants no permission to publish, repair or roll back.

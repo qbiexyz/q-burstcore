@@ -3,6 +3,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 
 def require(condition, message):
@@ -14,10 +15,13 @@ def scenarios(folder):
     ids = {}
     suites = sorted(folder.glob("*scenarios.json"))
     required = {"scenarios.json", "q-design-work-scenarios.json", "workflow-scenarios.json",
-                "delegation-scenarios.json", "playbook-scenarios.json"}
-    missing = required - {path.name for path in suites}
-    require(not missing, f"missing suites: {missing}")
+                "delegation-scenarios.json", "playbook-scenarios.json", "release-scenarios.json"}
+    inventory = json.loads((folder / "inventory.json").read_text(encoding="utf-8"))
+    require(set(inventory) == required, "unexpected suite inventory")
+    changed = required ^ {path.name for path in suites}
+    require(not changed, f"missing or unexpected suites: {changed}")
     for path in suites:
+        actual = set()
         data = json.loads(path.read_text(encoding="utf-8"))
         short = path.name == "q-design-work-scenarios.json"
         rows = data["scenarios"] if short else data
@@ -27,12 +31,13 @@ def scenarios(folder):
             require(isinstance(key, str) and key.strip(), f"missing id: {path}")
             require(key not in ids, f"duplicate {key}: {ids.get(key)} and {path}")
             ids[key] = path.name
+            actual.add(key)
             fields = [row["prompt"]] if short else [row["context"], row["request"]]
-            if not short:
-                checks = row["checks"]
-                require(isinstance(checks, list) and checks, f"missing checks: {key}")
-                fields.extend(checks)
+            checks = row["checks"]
+            require(isinstance(checks, list) and checks, f"missing checks: {key}")
+            fields.extend(checks)
             require(all(isinstance(x, str) and x.strip() for x in fields), key)
+        require(sorted(actual) == sorted(inventory[path.name]), f"case IDs changed in {path.name}")
     return len(ids)
 
 
@@ -63,14 +68,81 @@ def skills(folder):
                         f"invalid Skill link: {page} -> {link}")
                 if page == entry:
                     routes.add(target)
+        ui = (root / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        require("display_name:" in ui and "allow_implicit_invocation: true" in ui, f"discovery: {name}")
         guides = {p.resolve() for p in (root / "playbooks").rglob("*.md")}
         require(guides and guides <= routes, f"unlinked playbook: {name} {guides - routes}")
         count += len(guides)
     return len(roots), count
 
 
+def catalog(root):
+    entry = json.loads((root / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
+    plugin, = entry["plugins"]
+    require(entry["name"] == "qbiexyz" and plugin["source"] == {"source": "local", "path": "./managed"},
+            "unexpected marketplace source")
+    require(plugin["policy"]["installation"] == "AVAILABLE", "plugin must remain optional")
+    package = json.loads((root / "managed/plugin.json").read_text(encoding="utf-8"))
+    require(plugin["name"] == package["name"] == "q-burstcore", "plugin identity")
+    require(package.get("skills", "./skills/") == "./skills/", "plugin Skill location")
+    # The installation guide promises a Skills-only plugin. Review any new capability.
+    known = {"$schema", "name", "version", "description", "author", "homepage", "repository",
+             "license", "keywords", "extensions", "skills"}
+    require(set(package) <= known and set(package["extensions"]) == {"com.openai"}
+            and set(package["extensions"]["com.openai"]) == {"interface"}, "review plugin capabilities")
+    require({p.name for p in (root / "managed").iterdir() if p.name not in {".DS_Store", "Thumbs.db"}} ==
+            {"manifest.json", "plugin.json", "rules", "skills"}, "review plugin root")
+    require(f'## {package["version"]} ' in (root / "CHANGELOG.md").read_text(encoding="utf-8"),
+            "package version missing from changelog")
+
+
+def anchors(md):
+    headings = re.findall(r"^#{1,6} (.+)$", md, re.M)
+    return {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in headings} | set(
+        re.findall(r'<a (?:name|id)="([^"]+)"', md))
+
+
+def documentation(root):
+    pages = [*root.glob("*.md")]
+    for sub in ("docs", "managed", "personalization", "evaluations"):
+        pages.extend((root / sub).rglob("*.md"))
+    texts = {p: p.read_text(encoding="utf-8") for p in pages}
+    count = 0
+    for page, text in texts.items():
+        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+            if link.startswith(("https://", "http://")):
+                continue
+            rel, _, fragment = unquote(link).partition("#")
+            dest = (page.parent / rel).resolve() if rel else page
+            require(root in dest.parents and dest.exists(), f"broken link {page} -> {link}")
+            if fragment:
+                require(fragment in anchors(texts[dest]), f"missing section {page} -> {link}")
+            count += 1
+    modes = re.findall(r"`(/[a-z]+)` · `(/[^`]+)`", texts[root / "managed/rules/shared.md"])
+    require(len(modes) == 15 and len(set(sum(modes, ()))) == 30, "mode and modifier aliases")
+    for suffix in ("", ".zh-TW"):
+        guide = texts[root / f"docs/cookbook{suffix}.md"]
+        needed = {"choose-a-mode", "recommended-combinations", "quick-reference", "full-workflow",
+                  "switching-chats", "four-everyday-tasks", "advanced-examples",
+                  "clarify-and-go-deeper", "common-mistakes"}
+        require(needed <= anchors(guide), f"missing cookbook sections {suffix}")
+        for alias in sum(modes, ()):
+            require(f"`{alias}`" in guide, f"missing {alias} in cookbook {suffix}")
+        for example in ("/discuss/clarify/deep", "/handoff/brief", "/do/resume/brief"):
+            require(example in guide, f"missing {example} in cookbook {suffix}")
+    for page, lengths in (("chatgpt", [4374, 1466, 1617, 768]), ("dot", [1474, 788])):
+        blocks = re.findall(r"```text\n(.*?)\n```", texts[root / f"personalization/{page}.md"], re.S)
+        require(list(map(len, blocks)) == lengths, f"review template lengths for {page}")
+    rules = texts[root / "personalization/dot-rules.md"]
+    require(len(re.findall(r"^```text$", rules, re.M)) == 18, "expected nine Dot rules in two languages")
+    return count
+
+
 if __name__ == "__main__":
     here = Path(__file__).resolve().parent
     total = scenarios(here)
     owners, guides = skills(here.parent / "managed")
-    print(f"Structure OK: {total} cases, {owners} Skills, {guides} playbooks")
+    catalog(here.parent)
+    links = documentation(here.parent)
+    print(f"Structure OK: {total} cases, {owners} Skills, {guides} playbooks, "
+          f"{links} local links, plugin metadata and account templates")

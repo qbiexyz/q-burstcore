@@ -1,6 +1,6 @@
 # Train and evaluate
 
-Use the [evaluation reference](../references/evaluation.md) for leakage, inference, AI labels and comparison controls.
+Use the [evaluation reference](../references/evaluation.md) for leakage, inference, AI labels and comparison controls. For a specific modeling decision, follow [statistical analysis](statistics.md), [machine learning](machine-learning.md) or [deep learning](deep-learning.md). Use [experiment tracking](experiments.md) when comparing runs.
 
 ## Set the decision
 

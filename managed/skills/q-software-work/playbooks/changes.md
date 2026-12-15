@@ -10,6 +10,8 @@ Keep coupled edits together. For permitted parallel edits, separate ownership by
 
 ## Add a feature
 
+If a design choice depends on an observable difference, identify the smallest experiment that could change the choice. For example, replay a delayed response against one control to compare a disabled button with a cancellable request. Within an authorized implementation use an isolated prototype with synthetic data. Define what would disqualify each option and keep prototype dependencies out of the delivered change. In planning, describe the test and the unresolved question.
+
 Choose a representative user journey and the smallest complete path through the existing system. Define what a consumer should observe on success and on a likely failure. Consider removing a redundant step before adding another layer. Exercise the new path and a protected existing path, including the previous default when new options are absent. Finish when the requested journey works at the target surface and relevant failure handling preserves the contract.
 
 ## Refactor
@@ -18,4 +20,4 @@ Capture representative outputs, errors and observable side effects before moving
 
 ## Improve performance
 
-Use the measurement guidance for a comparable baseline. Choose a specific bottleneck and predict what should change if the hypothesis holds. For example, batching reads should reduce round trips while preserving item order and partial failure reporting. Measure the mechanism and the end user outcome. Check any cost shifted elsewhere, such as higher peak memory. Report inconclusive results when the observed gain falls within normal variation.
+Use [runtime performance](performance.md) for a comparable baseline. For example, batching reads should reduce round trips while preserving item order and partial failure reporting. Measure the mechanism and the end user outcome. Check any cost shifted elsewhere, such as higher peak memory.

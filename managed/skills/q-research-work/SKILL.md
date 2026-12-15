@@ -1,8 +1,8 @@
 ---
 name: q-research-work
-description: Synthesize evidence across sources or studies and resolve conflicting claims or consequential comparisons. Skip single facts, routine lookups and simple choices.
+description: Plan research, review literature, check citations and weigh conflicting evidence or technical alternatives. Skip routine lookups and simple choices.
 metadata:
-  short-description: Evidence synthesis, alternatives and inference
+  short-description: Research design, literature, fact-checking and comparisons
 ---
 
 # Q Research Work
@@ -11,9 +11,19 @@ Frame the decision, audience, scope and time range within the active mode. Use f
 
 ## Follow the question
 
-- For contested claims, literature reviews and quantitative inference use [source tracing](playbooks/synthesis.md).
-- For competing workflows, model outputs, vendors or a decision that turns on measured tradeoffs use [comparison](playbooks/comparison.md). Let domain workflows verify their own outputs. Add source tracing for disputed evidence only.
-- Start with the uncertainty that could reverse the recommendation. Keep simple decisions local. Respect authorization and available evidence even for deep reviews.
+Start with the uncertainty that could reverse the recommendation. Choose the relevant route. Combine routes only when one leaves a specific question unanswered.
+
+| Question | Approach |
+| --- | --- |
+| How could we answer this question? | [Research planning](playbooks/research-planning.md) |
+| Which studies address it? | [Literature review](playbooks/literature-review.md) |
+| How much weight should a study carry? | [Critical appraisal](playbooks/critical-appraisal.md) |
+| Does this source support these words or numbers? | [Claim verification](playbooks/claim-verification.md) |
+| Why do sources disagree? | [Evidence synthesis](playbooks/synthesis.md) |
+| Which option wins on matched evidence? | [Fair comparison and blind evaluation](playbooks/comparison.md) |
+| Would this tool work in our environment? | [Technology evaluation](playbooks/technology-evaluation.md) |
+
+For a mixed request, separate what a paper reports from any local reanalysis. Reuse data checks for denominators, splits or refits and software checks for observed runtime behavior when available. A request to research a tool grants no installation, trial, paid call or publication rights.
 
 ## Deliver
 

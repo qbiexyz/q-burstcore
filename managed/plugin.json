@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "q-burstcore",
+  "version": "0.2.0",
+  "description": "Four skills for checking code changes, data, designs and research evidence.",
+  "author": {
+    "name": "qbiexyz",
+    "url": "https://github.com/qbiexyz"
+  },
+  "homepage": "https://github.com/qbiexyz/q-burstcore",
+  "repository": "https://github.com/qbiexyz/q-burstcore",
+  "license": "MIT",
+  "keywords": [
+    "software",
+    "data",
+    "design",
+    "research"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "q-burstcore",
+        "shortDescription": "Verify code, data, design and research decisions",
+        "longDescription": "Trace a bug to its cause, reconcile changed data, review an interface or compare evidence. Each skill points to checks for the task at hand. Global collaboration rules are optional and installed separately.",
+        "developerName": "qbiexyz",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/qbiexyz/q-burstcore",
+        "defaultPrompt": [
+          "Look for a regression in this change and suggest a focused test.",
+          "Compare these reports and explain which totals changed.",
+          "Review this interface for anything that might block the main task."
+        ],
+        "brandColor": "#16685A"
+      }
+    }
+  }
+}

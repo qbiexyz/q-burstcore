@@ -1,6 +1,5 @@
 interface:
   display_name: "Q Design Work"
   short_description: "Product UX, visual direction and artifact critique"
-  default_prompt: "Use $q-design-work to critique this design for its primary task and suggest specific improvements within the active mode."
 policy:
   allow_implicit_invocation: true

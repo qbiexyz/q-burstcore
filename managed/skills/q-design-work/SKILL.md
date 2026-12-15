@@ -1,6 +1,6 @@
 ---
 name: q-design-work
-description: Design or critique UI, UX, websites, apps, dashboards, charts, slides, spreadsheets and documents. Skip numeric-only checks and backend work.
+description: Design or critique websites, apps, dashboards, charts, slides, spreadsheets and documents. Check UI regressions and interaction flows. Skip numeric-only checks and backend work.
 metadata:
   short-description: Product UX, visual direction and artifact critique
 ---
@@ -14,6 +14,7 @@ Use the active mode. Let the relevant artifact, platform or provider workflow ow
 - For a local change inspect the task, content, template and components. Preserve conventions and adjacent behavior. Use only affected surface checks.
 - For a new design or explicit overhaul use [visual direction](playbooks/redesign.md) and [art direction and design systems](references/direction.md). Choose a distinctive composition grounded in real use.
 - For a critique, comparison or consequential new composition use [inspection](playbooks/inspection.md) and [critique and template checks](references/critique.md). For controls and feedback see [product UX and motion](references/interaction.md).
+- For a migration, reference match or unintended visual change use [visual parity](playbooks/visual-parity.md). Review behavior separately when interaction matters.
 
 ## Select by deliverable
 
@@ -21,7 +22,7 @@ Use the active mode. Let the relevant artifact, platform or provider workflow ow
 | --- | --- |
 | Editorial, brand or public site | [Websites](references/websites.md) |
 | Web tools, settings, responsive browser behavior | [Web apps](references/web.md) |
-| Native Android or Android-targeted app | [Android](references/android.md) |
+| Native Android, Compose or emulator interaction | [Android](references/android.md) |
 | Monitoring, decision or investigation workspace | [Dashboards](references/dashboards.md) |
 | Quantitative display or analytical diagram in any medium | [Charts and diagrams](references/charts.md) |
 | Workbook or tracker | [Spreadsheets](references/spreadsheets.md) |

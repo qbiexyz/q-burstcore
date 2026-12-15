@@ -10,6 +10,8 @@ For example, to check a retry after an interrupted import, use two distinct reco
 
 ## Prove and maintain the check
 
+When the same investigation recurs, isolate the operation that consumes the most judgment or manual effort. Automate a stable observation such as comparing expected IDs with those read from an exported file. Keep ambiguous business decisions visible. A useful failure identifies the mismatched key, the expected property and enough context to reproduce it without disclosing private values.
+
 When execution is allowed, demonstrate a known failure and a known success. Confirm the failure points to the intended mismatch. Distinguish fixture setup errors and skipped cases from a tested outcome. If the check cannot separate the examples, refine the observation before relying on it.
 
 Persist a helper, test or project workflow only within user-authorized scope. Keep it with the existing project checks and follow local conventions. Installation or CI changes require scope covering those actions. Keep project-specific checks local. A global Skill is unnecessary.

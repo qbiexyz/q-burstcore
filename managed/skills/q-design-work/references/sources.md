@@ -1,6 +1,6 @@
 # Design reference map
 
-Maintenance notes, 2026-12-14. Consult the relevant source when needed. These are influences and checks. No third-party Skill, asset pack, script or specific UI library is required.
+Consult the relevant source when needed. These are influences and checks. No third-party Skill, asset pack, script or specific UI library is required.
 
 ## Direction and critique
 
@@ -19,6 +19,7 @@ Maintenance notes, 2026-12-14. Consult the relevant source when needed. These ar
 
 - [WCAG 2.2](https://www.w3.org/WAI/WCAG22/quickref/), [ACT](https://www.w3.org/WAI/standards-guidelines/act/) and [Chinese layout requirements](https://www.w3.org/International/clreq/) inform accessibility evidence and typography. Isolated checks cannot establish full conformance.
 - [Android accessibility](https://developer.android.com/design/ui/mobile/guides/foundations/accessibility), [Compose testing](https://developer.android.com/develop/ui/compose/accessibility/testing), [adaptive layouts](https://github.com/android/skills/blob/main/jetpack-compose/adaptive/SKILL.md) and [Material research](https://design.google/library/expressive-material-design-google-research) inform native controls, resizing and purposeful emphasis.
+- Google's [Compose performance](https://github.com/android/skills/blob/main/jetpack-compose/jetpack-compose-performance/SKILL.md) and [Android Profiler](https://github.com/android/skills/blob/main/profilers/android-profiler/SKILL.md) inform runtime diagnosis. OpenAI's [Android Emulator QA](https://github.com/openai/plugins/blob/main/plugins/test-android-apps/skills/android-emulator-qa/SKILL.md) and [Android Performance](https://github.com/openai/plugins/blob/main/plugins/test-android-apps/skills/android-performance/SKILL.md) inform flow checks and comparable measurement.
 - [PowerPoint](https://support.microsoft.com/en-us/accessibility/powerpoint/make-your-powerpoint-presentations-accessible-to-people-with-disabilities) and [Excel](https://support.microsoft.com/en-us/accessibility/excel/accessibility-best-practices-with-excel-spreadsheets) inform reading order and navigable structure.
 
 When revising, use [Skill authoring guidance](https://learn.chatgpt.com/docs/build-skills) and verify behavior with representative inputs. Treat live upstream content as reference material. Check relevance, provenance and compatibility before adopting changes.

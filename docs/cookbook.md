@@ -2,118 +2,330 @@
 
 [繁體中文](cookbook.zh-TW.md) · [Home](../README.md) · [Shared rules](../managed/rules/shared.md)
 
-[Switching chats](#switching-chats) · [Recommended combinations](#recommended-combinations) · [Quick reference](#quick-reference) · [Full workflow](#full-workflow) · [Four everyday tasks](#four-everyday-tasks) · [Advanced examples](#advanced-examples) · [Common mistakes](#common-mistakes)
+**Describe the task, then choose how far the agent should go.** The three modes are enough to get started.
 
-These examples assume Codex has loaded the shared rules. Pick a prompt and substitute your task, constraints, and acceptance criteria. To try the rules first, start with the [one-chat test](../README.md#try-it-in-one-chat).
+| What do you need? | Start here |
+| --- | --- |
+| Try a prompt and see what to expect | [1 Choose a mode](#choose-a-mode) → [2 Common pairs](#recommended-combinations) |
+| Turn a rough idea into a decision | [3 Clarify and go deeper](#clarify-and-go-deeper) → [4 From discussion to verification](#full-workflow) |
+| Change chats or computers, or recover interrupted work | [5 Switching chats](#switching-chats) |
+| Find an example like your own work | [6 Four everyday tasks](#four-everyday-tasks) → [7 Advanced examples](#advanced-examples) |
+| Look up a shortcut or troubleshoot a surprise | [Quick reference](#quick-reference) · [Common mistakes](#common-mistakes) |
 
-## Switching chats
+These examples assume Codex has loaded the shared rules. If you installed only the Skills, add the rules separately. To [try them without installing anything](../README.md#try-it-in-one-chat), paste the [shared rules](../managed/rules/shared.md) into a fresh chat as instructions. Then send an example in a separate message. Start with the fictional data below and save `/do` for a project you're ready to change.
 
-**Start with `/handoff/brief`** in the current chat.
+## Choose a mode
 
-> /handoff/brief I'm switching chats. Summarize the order export fix, how you checked it, and the first thing the next person should do.
+**1 · One problem, three different deliverables.** A retry sends order A twice. Order B happens to contain the same items.
 
-Here's a sample note you could paste into a new conversation. The revision and test results are fictional.
+### Understand the problem
 
-> **Goal and scope** — Export each order once when a batch retries. Limit changes to the exporter. Preserve the columns and their order.
->
-> **Decision** — Identify duplicates by order ID. Keep both A and B even if they contain the same items.
->
-> **Version and evidence** — Branch `fix/retry`, base `a1b2c3d`, fix still uncommitted. Local test `test_retry_once` passed. Input A, A produced A.
->
-> **Gap and next step** — Distinct IDs with identical items remain untested. Check that the uncommitted changes are still present, then add a test that expects A, B for input A, A, B.
+```text
+The export contains A, A, B. The second A is a retry.
+B is a separate order with the same items.
+What could go wrong if I deduplicate by item? /discuss
+```
 
-**Paste the note into the new chat and add one of these requests.** `/handoff` doesn't forward messages or sync files. If you're changing computers, check that the new workspace has the uncommitted changes too.
+Expect an explanation of how B could disappear and how to check for that mistake. The agent stays read-only and leaves runnable material out of the answer.
 
-- **Check progress only** — `/discuss/resume/brief` Compare the note with the current branch and files. Which findings still hold? What's missing?
-- **Continue editing** — `/do/resume/brief` Check the revision and local changes. If the fix is present and the case above is missing, add and run that test. If the fix is missing, report the difference first. Leave the exporter unchanged.
+### Preview a change
 
-Keep secrets, account details, and sensitive data out of the note. To save it, name the destination explicitly, for example, “`/do/handoff` Save the note as HANDOFF.md in the project root. Stop if the file already exists.” Editing in a new chat requires a fresh `/do`.
+```text
+Draft a Python test for input A, A, B. The second A is a retry.
+B has the same items as A. /draft
+```
+
+Look for a test in chat that expects A and B once each. A draft can contain code, SQL, or a patch. The agent leaves it unsaved and unexecuted.
+
+### Make a change
+
+Use a practice project that has an exporter. Say which files the agent may change.
+
+```text
+Add and run one case in the existing export test file only.
+When A is retried, a separate order B with identical items must survive.
+Leave the exporter alone even if the test fails. /do
+```
+
+Expect a report of changes, results, and limitations. A failing test can be useful. This request only authorizes adding the test.
+
+**Shortcuts can go first or last.** Pick any of the equivalent prompts below. Use lowercase English names. Mixing languages and adding spaces between tokens both work.
+
+- Where is a retried order most likely to go wrong? `/discuss/brief`
+- `/discuss/brief` Where is a retried order most likely to go wrong?
+- Where is a retried order most likely to go wrong? `/方法 /brief`
+
+Shortcuts are conversation conventions. Your environment controls tool access and permissions. If a CLI treats a leading slash as a built-in command, such as `/resume`, put the shortcuts last as in the first example. Paste just the prompt, without wrapping it in quotation marks or a code block.
 
 ## Recommended combinations
 
-| When | Try this |
+**2 · Add one modifier to your mode.** Find your intent on the left, copy the sentence on the right, and substitute your own task.
+
+| What you need | Try this |
 | --- | --- |
-| Requirements are ambiguous | `/discuss/clarify` An order can contain several items. What counts as a duplicate row? Ask only about decisions that affect the result. |
-| You want to see a concrete change first | `/draft/brief` Show only the smallest patch and one test that would catch this bug. |
-| Someone else will implement the plan | `/discuss/handoff` Summarize the chosen approach, rejected alternatives, and acceptance criteria for the implementer. |
-| You want to wrap up quickly | `/handoff/brief` Give me one paragraph I can paste into a new chat with progress, evidence, and the next step. |
-| You need to check results before handing off | `/handoff/verify` Compare the existing test records with the revision. List what passed, failed, went untested, or was blocked in the handoff. |
-| The problem keeps coming back | `/handoff/deep` Compare both failures. Record which causes you ruled out and the one check that would best distinguish the remaining explanations. |
-| You want a fix, checks, and a note in one turn | `/do/verify/handoff` Fix duplicate exports on retry. Check that orders with different IDs survive and include a handoff note. |
+| A quick update | What's blocking progress? Include the last reliable log entry and the next step. `/discuss/brief` |
+| Resolve ambiguity | Refunds need to come out of the monthly report. Check existing rules first and ask only about decisions that change the numbers. `/discuss/clarify` |
+| Find a blind spot | I plan to rank bestsellers by units sold. When could that mislead me? `/discuss/challenge` |
+| Choose an approach | Compare a full rebuild with updating changed rows only. Use the same data volume and account for maintenance costs. `/discuss/compare` |
+| Prevent a repeat | The last three exports replaced zeros with blanks. Where would a check help most? `/discuss/improve` |
+| Preview a small patch | Show the smallest patch for that approach and one counterexample. `/draft/brief` |
+| Make a small edit | Change “Submit” to “Save draft” on this screen. Keep the behavior and check wrapping on small screens. `/do/brief` |
+| Specify acceptance criteria | Fix the crash on blank searches. Test an empty string, spaces, and a normal query. `/do/verify` |
 
-## Quick reference
+**When you only want a check, say what to check.** `/do` already includes proportionate verification. Adding `/verify` draws attention to the expected result and behavior that should stay unchanged.
 
-Choose **one mode**, then add modifiers as needed. `/draft/brief`, `/草稿 /簡短`, and `/draft /簡短` are equivalent. Modifiers alone inherit the current mode, which defaults to read-only. These are conversation conventions. Your environment determines available tools and permissions.
+- For read-only inspection, try “Compare the totals and column order in the two existing reports. /discuss/verify”
+- To run tests, try “Run only the export tests and report failures. Leave the code unchanged. /do/verify”
 
-| Mode | Scope | Example |
-| --- | --- | --- |
-| `/discuss` · `/方法` | Read-only analysis without runnable output | `/discuss` A retry adds an extra order. Where is the likely fault? |
-| `/draft` · `/草稿` | Show a draft, including code, without saving or running it | `/draft` Show me the SQL to check for duplicate orders. |
-| `/do` · `/實作` | Carry out and check the requested task | `/do` Add and run a retry regression test. Change only the test file. |
+## Clarify and go deeper
 
-| Modifier | Purpose | Example |
-| --- | --- | --- |
-| `/clarify` · `/釐清` | Settle decisions that affect the result | `/discuss/clarify` Which month gets a refund? Check the existing rules before asking me. |
-| `/brief` · `/簡短` | Keep the reply short and retain evidence | `/discuss/brief` What's blocking progress? Include the latest reliable log entry. |
-| `/challenge` · `/挑戰` | Find counterexamples and failure conditions | `/discuss/challenge` Which orders would we lose if we merged identical items? |
-| `/verify` · `/驗收` | Check the result and what should stay unchanged | `/discuss/verify` Compare the two reports. Check totals and column order. |
-| `/handoff` · `/交接` | Leave a note in chat | `/handoff` Summarize the batches checked today and tomorrow's first step. |
-| `/resume` · `/續接` | Reconcile the note with current evidence | `/discuss/resume` Compare yesterday's note with the outputs. Which batches are complete? |
-| `/compare` · `/比較` | Judge options under the same conditions | `/discuss/compare` On the same orders, how often would each rule drop a valid order? |
-| `/improve` · `/改進` | Trace a recurring mistake to its cause | `/discuss/improve` We've missed refunds twice. Where would a check help most? |
-| `/deep` · `/深入` | Investigate alternatives and edge cases | `/discuss/deep` What happens if retries cross midnight or run concurrently? |
-| `/parallel` · `/平行` | Split independent work | `/discuss/parallel` Investigate export logic and test gaps separately, then combine the findings. |
-| `/independent` · `/獨立` | Ask a fresh reviewer to use raw evidence | `/discuss/independent` Give the reviewer only the original request and both reports. Have them recalculate the difference. |
-| `/solo` · `/單人` | Keep the work and checks with one agent | `/discuss/solo` Check the edited text for missing links yourself. |
+**3 · Separate open decisions from missing evidence.** Add `/clarify` for a decision and `/deep` for investigation. Use both when you have both problems.
+
+Suppose monthly revenue dropped 18% while the order count stayed flat.
+
+| Combination | What the agent should prioritize |
+| --- | --- |
+| `/discuss/clarify` | Check existing definitions, then settle whether to use gross orders or revenue after refunds. |
+| `/discuss/deep` | With net revenue already agreed, investigate how much refunds, discounts, order value, and missing rows could each explain. |
+| `/discuss/clarify/deep` | Check available facts, identify definitions that could change the conclusion, then ask for the decisions that matter. |
+| `/discuss/deep/brief` | Investigate thoroughly and return the main cause, decisive evidence, and remaining uncertainty. |
+
+### Put all three parts in one request
+
+```text
+Monthly revenue fell 18% with no change in order count.
+Check the dates and refund rules in both reports.
+Look for evidence against the theory that average order value fell.
+Ask only about decisions that affect the conclusion. /discuss/clarify/deep
+```
+
+One useful question would be “If a March order was refunded in April, which month's revenue takes the hit?” When the documentation already answers that question, the agent can use it directly.
+
+In planning, `Status: Needs input` means a material decision remains. `Status: Ready to implement` means there's enough information to act. To switch from discussion to implementation, make a new, explicit request with `/do`.
+
+**If you've already authorized the work and only a local decision remains**, include clarification in the implementation request.
+
+```text
+Fix the monthly report using our agreed date rule.
+Reconcile monthly totals first. For refunds without an original order ID,
+report the count and amount, then wait for me to decide
+how to classify them. /do/clarify
+```
+
+Independent work can proceed. Once you answer, the agent can continue under the same authorization for that unfinished task.
 
 ## Full workflow
 
-Assume each order can contain multiple items and each retry resends the entire order. Send each step as a separate message. If you've settled the requirements, you can skip straight to implementation.
+**4 · Take a fix from discussion to verification.** Return to the orders in section 1. This time we want to fix the exporter, and each order can have several items. Send each block as a separate message. If the requirements are clear, you can skip to implementation.
 
-1. **Define the problem** — `/discuss/clarify` Some exports contain duplicates. Check how the exporter works. Clarify whether we should skip a resent order or remove repeated item rows.
-2. **Set the rule** — Skip only whole orders resent in the same batch. Keep all items from the first occurrence in order. Keep orders with different IDs separate.
-3. **Preview a test** — `/draft/brief` Show a regression test for A, A, B. A contains two items. B contains the same items. The second A is a retry.
-4. **Implement and verify** — `/do/verify` Fix the exporter and run the regression test. Check that A and B each appear once, with both items in their original order.
-5. **Hand off** — `/handoff/brief` Record the actual revision, test results, and gaps. Say whether anyone tested retries across batches.
-6. **Open a new chat** — Paste the note and add `/discuss/resume/brief` Check the current revision and test records. Has anyone defined the expected behavior across batches?
+**Find the decision that changes the fix**
 
-Add `/handoff` to step 4 to skip step 5. If step 6 exposes an unresolved decision about batches, settle it before deciding whether to change the exporter.
+```text
+An order sometimes appears twice in the export.
+Trace one retry through the exporter.
+Distinguish a resent order from repeated item rows. /discuss/clarify
+```
+
+**Set the rule and preview the test**
+
+```text
+Skip only whole orders resent in the same batch. Draft the test first.
+A has two items and is sent twice.
+B has the same two items and a different ID. /draft/brief
+```
+
+Check that the draft expects both orders and all four item rows. A row count alone could miss two copies of A and no B.
+
+**Implement the agreed change**
+
+```text
+Fix the duplicate export on same-batch retries and add that test.
+Verify that orders A and B appear in that order, each with both items.
+Preserve column order. Don't commit or push. /do/verify
+```
+
+**Wrap up with a handoff**
+
+```text
+Check the current revision against the test records.
+Leave a note covering what passed, failed, went untested, or was blocked.
+Call out whether anyone tested retries across batches. /handoff/verify
+```
+
+To get the note with the fix, use `/do/verify/handoff` in the implementation step. If you need Git delivery, specify what to commit, whether to push, and the destination. A remote branch update, a passing CI run, and a published release each need their own evidence.
+
+## Switching chats
+
+**5 · Use `/handoff` in the original chat and `/resume` in the new one.** A handoff stays in chat by default. Paste it into the new conversation yourself. If you're switching computers, make sure the next workspace has the files too, especially any uncommitted changes.
+
+| When you leave the original chat | Try this |
+| --- | --- |
+| Done for today | Give me a paragraph to paste into the next chat with the revision, evidence, and next step. `/handoff/brief` |
+| Only the plan is settled | Summarize the chosen approach, rejected alternatives, and acceptance criteria for the implementer. `/discuss/handoff` |
+| Still investigating | Compare the two failures. Record the causes you ruled out and the best check to distinguish the rest. `/handoff/deep` |
+| You need a file | Save a handoff without sensitive data as HANDOFF.md in the project root. Stop if that file exists. `/do/handoff` |
+
+### Sample note
+
+Suppose work stopped before the last test was added. The revision and results here are fictional.
+
+> **Goal and scope** — Export each order once per batch. Preserve the columns and their order.
+>
+> **Decision** — Detect retries by order ID. Keep distinct IDs even when the items match.
+>
+> **Version and evidence** — Branch `fix/retry`, base `a1b2c3d`, uncommitted changes. Local test `test_retry_once` passed. Input A, A produced A.
+>
+> **Gap and next step** — A, A, B remains untested. Check that the changes are present, then verify that A and B each retain all items. The cross-batch rule is still open.
+
+### Paste the note into the new chat and add one request
+
+**Check progress only**
+
+```text
+Compare the note with the current branch, files, and test records.
+Which findings still hold? What's missing? /discuss/resume/brief
+```
+
+**Continue editing**
+
+```text
+Check the revision and local changes. If the fix is present
+and the A, A, B case is missing, add and run only that test.
+If the fix is missing, stop and report the difference first.
+Limit the work to this test. /do/resume/brief
+```
+
+Editing in a new chat needs a fresh `/do`. Prior approvals in a handoff don't carry over. Leave out secrets, account details, and private data.
 
 ## Four everyday tasks
 
-| Task and further reading | Prompt | What to look for |
-| --- | --- | --- |
-| [Software](../managed/skills/q-software-work/playbooks/checks.md) | `/do/verify` Fix the crash on blank searches. Test an empty string, spaces, and a normal query. | Did normal search results change? Which cases actually ran? |
-| [Data analysis](../managed/skills/q-data-work/playbooks/recovery.md) | `/discuss/resume` Yesterday's run stopped partway through 10 batches. Check input versions, row counts, and completion records. Which outputs can we reuse? | How did the agent treat output files without a completion record? |
-| [Research](../managed/skills/q-research-work/playbooks/comparison.md) | `/discuss/compare` Read both original benchmarks. Which tool is faster? Flag differences in samples and hardware. | Are the numbers comparable? Is the evidence strong enough to pick a winner? |
-| [Interface design](../managed/skills/q-design-work/playbooks/inspection.md) | `/discuss/challenge` From this mobile screenshot, why might returning readers miss “Continue reading”? Suggest one bolder layout. | Does the answer separate visible layout problems from questions that require interaction? |
+**6 · Pick an example close to your work.** If you installed the four Skills, you can describe the desired result directly. The links below explain how the Skills divide the work.
+
+### Software · A mobile update feels slower
+
+```text
+Scrolling a long list sometimes stutters after the mobile update.
+Use existing traces to distinguish image decoding, list recomposition,
+and data loading. Which questions need measurements on a physical
+device? /discuss/deep
+```
+
+Look for a link between the pause and a particular action, version, and time. [Software](../managed/skills/q-software-work/SKILL.md) investigates the cause. [Design](../managed/skills/q-design-work/SKILL.md) checks whether the pause makes readers lose their place or miss feedback. [Check the fix](../managed/skills/q-software-work/playbooks/checks.md)
+
+### Data analysis · A paid batch was interrupted
+
+```text
+Of 100 requests, 92 have valid results, 5 were never submitted,
+and 3 timed out after submission. Each call could cost money.
+Use existing records only. What can we reuse and what needs checking?
+Leave the batch paused. /discuss/resume
+```
+
+The [data check](../managed/skills/q-data-work/SKILL.md) should keep 92 results and mark only 5 as definitely unsent. Check receipts for the other 3. A timeout leaves billing uncertain. This prompt gives no permission to resubmit. [Recover interrupted work](../managed/skills/q-data-work/playbooks/recovery.md)
+
+### Research · How much evidence do three articles represent?
+
+```text
+Three articles say the new model is more accurate.
+Trace them to the original studies.
+Check for shared samples, evaluation periods, and scoring methods.
+Which conclusion is most vulnerable to leakage? /discuss/compare/deep
+```
+
+[Research](../managed/skills/q-research-work/SKILL.md) traces which articles cite the same experiment. The data check asks whether the features were available at prediction time. Three articles citing a single experiment still give you one experiment's worth of evidence. [Compare evidence](../managed/skills/q-research-work/playbooks/comparison.md)
+
+### Interface design · Escape a generic template
+
+```text
+This reading app's home screen feels generic.
+From the screenshot, why might returning readers miss “Continue reading”?
+Preserve existing actions. Suggest one local fix and one bolder
+redesign. /discuss/challenge
+```
+
+One option gives the current book title more contrast. A bolder option makes the last page read the centerpiece of the home screen. With the same content and screen size, can readers find the right book and their progress? A screenshot supports layout observations. The interaction still needs testing. [Inspect the design](../managed/skills/q-design-work/playbooks/inspection.md)
 
 ## Advanced examples
 
+**7 · Specify how to delegate when the distinction matters.** For routine work you can let the agent decide. Delegation depends on host and tool support.
+
 ### Split work across agents
 
-> /discuss/parallel Have one agent trace the retry path and another inspect existing tests. Cite file locations and summarize the missing evidence together.
+```text
+Have one agent trace the exporter's retry path and another check
+whether tests cover distinct orders. Cite file locations for each,
+then summarize any gaps. /discuss/parallel
+```
 
-Parallel work helps when each investigation can proceed on its own. If designing the test depends on finding the cause, do those steps in sequence.
+The investigations can proceed concurrently. If the fix depends on knowing the cause, do those steps in sequence. Shared files, databases, and retry queues still need coordination.
 
 ### Get a fresh review
 
-> /discuss/verify/independent Give a fresh reviewer only the original requirements, changes, and raw test logs. Have them reach a verdict before comparing it with the original conclusion.
+```text
+Give a fresh reviewer the original request, data, and output
+without my totals. Have them check for omissions and duplicates
+before comparing with prior findings. /discuss/verify/independent
+```
 
-Give the reviewer a chance to spot gaps on their own. If independent review is unavailable, label the check as a self-review.
+`/parallel` concerns whether work can proceed at the same time. `/independent` concerns whether the reviewer has seen the answer. If a fresh review is unavailable, expect a disclosure of self-review. To keep the check with one agent, use `/discuss/verify/solo`.
 
 ### Compare fairly
 
-> /discuss/compare/deep On the same 1,000 cases, A answers all and gets 950 right. B answers only 800, all correctly. Which should we choose if skips need manual review?
+```text
+On the same 1,000 cases, A answers all and gets 950 right.
+B answers only 800, all correctly. If skips need manual review,
+which costs less? Find the break-even point. /discuss/compare/deep
+```
 
 B gets 100% of attempted cases right with 80% coverage. Counting only the cost of handling errors and skips, compare A's 50 errors with B's 200 skips. The options break even when an error costs four times as much as a skip. Above that, B costs less.
 
+### Assess a training interruption before restarting
+
+```text
+Training stopped during epoch 12.
+Inspect the existing checkpoint and logs only.
+Can we continue the original run or only start a new run from
+the saved weights? Leave training stopped. /discuss/resume/deep
+```
+
+Check the data split, model version, optimizer state, and training step. If the run used a learning rate schedule or mixed precision, check whether the relevant state can be restored. Identify any gaps that affect comparability before committing more compute.
+
+## Quick reference
+
+Choose one mode. Modifiers alone inherit the current mode. Without a mode, the default is read-only.
+
+| Mode | Scope | Example |
+| --- | --- | --- |
+| `/discuss` · `/方法` | Investigate, explain, or plan | A retry adds an extra order. Where is the likely fault? `/discuss` |
+| `/draft` · `/草稿` | Show a draft without saving or running it | Show the SQL to find duplicates. `/draft` |
+| `/do` · `/實作` | Carry out and check the requested work | Add and run a retry test. Change only the test file. `/do` |
+
+| Modifier | What it adds | Example |
+| --- | --- | --- |
+| `/brief` · `/簡短` | Short reply with evidence | What's blocked? Cite the key log entry. `/discuss/brief` |
+| `/clarify` · `/釐清` | Resolve material decisions | Which month gets the refund? Check before asking. `/discuss/clarify` |
+| `/deep` · `/深入` | Investigate alternatives | Could a retry across midnight change the result? `/discuss/deep` |
+| `/challenge` · `/挑戰` | Find counterexamples | Which orders could this rule drop by mistake? `/discuss/challenge` |
+| `/compare` · `/比較` | Match the conditions | Compare false deletion rates on the same orders. `/discuss/compare` |
+| `/improve` · `/改進` | Prevent a repeat | We've missed refunds twice. What would prevent it? `/discuss/improve` |
+| `/verify` · `/驗收` | Check the result and what should stay unchanged | Compare totals and column order in both reports. `/discuss/verify` |
+| `/handoff` · `/交接` | Leave a note in chat | Summarize completed batches and tomorrow's first step. `/handoff` |
+| `/resume` · `/續接` | Reconcile progress with current evidence | Check which results remain usable. `/discuss/resume` |
+| `/parallel` · `/平行` | Split independent tasks | Inspect the exporter and tests in parallel. `/discuss/parallel` |
+| `/independent` · `/獨立` | Get a fresh judgment | Ask another reviewer to recalculate the difference from raw data alone. `/discuss/independent` |
+| `/solo` · `/單人` | Keep the work and checks with one agent | Check this page's links yourself. `/discuss/solo` |
+
 ## Common mistakes
 
-- **Combining two modes** — Use `/draft` to see a patch first. Send `/do` separately when you want it applied. The current mode carries through the same unfinished task. “Looks good” alone doesn't start implementation.
-- **Assuming verification includes repairs** — Asking only to check and hand off with `/do/verify/handoff` ends with the check and the note. Name the fix if you want it made. Pushing, production deployment, and spending each require explicit authorization.
-- **Expecting a questionnaire** — `/clarify` has no question quota. Settled decisions need no questions. During planning, `Status: Ready to implement` means decisions are settled. Send `/do` to proceed.
-- **Confusing depth with length** — `/discuss/deep/brief` asks for a thorough investigation and a short reply. `/deep` doesn't switch models automatically.
-- **Asking for solo and parallel work together** — `/solo` takes precedence. Omit `/solo` to allow delegation. Simple questions rarely need a team size.
+| What happened | What to change |
+| --- | --- |
+| You sent `/discuss` and `/do` together | Split them into two messages. Discuss first, then request the agreed change. |
+| Saying “looks good” didn't start the edit | The current mode carries through the same unfinished task. After discussion, drafting, or a pause, use a fresh `/do` to edit. A typo can't grant permission either. |
+| You wanted a fix and only got a report | “Check and hand off” with `/do/verify/handoff` asks for the check and the note. Name the issue to fix in the request. |
+| Clarification didn't produce a questionnaire | `/clarify` tracks open decisions across replies and has no question quota. Settled decisions need no questions. Other modifiers cover the current request and its pending steps. |
+| You need a deep investigation but a short answer | Add `/deep/brief` and name the decision you care about. `/deep` doesn't switch models automatically. |
+| You asked for solo and parallel work together | `/solo` takes precedence. Omit `/solo` to allow delegation. |
 
-[Home](../README.md) · [Separate settings for ChatGPT and Dot](../personalization/README.md)
+Pushing, public sharing, production deployment, and spending each need explicit authorization. Include the destination, scope, and limits in the request to act.
+
+[Back to the modes](#choose-a-mode) · [Shared rules](../managed/rules/shared.md) · [Separate settings for ChatGPT and Dot](../personalization/README.md)

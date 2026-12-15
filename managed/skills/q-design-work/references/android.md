@@ -21,6 +21,10 @@ For a new design, let a distinctive control, shape, typographic role or transiti
 
 ## Verification and handoff
 
+For an emulator walkthrough, confirm the intended build and use a safe fixture. Choose a visible control by its label or accessibility semantics. Verify the action, the next screen and the return path. For example, scroll to an item, open it, rotate and return. Check the selected item and scroll position, then relaunch if the product promises to restore progress. A layout change should preserve these behaviors unless the requirement changes.
+
+Separate what the user sees from why it happens. A placeholder that persists after scrolling could indicate slow loading, misplaced state or a delayed frame. Record which item was affected and when content appeared. For a performance investigation, compare builds on the same workload and device, then inspect the matching trace. Keep device setup and profiling in the engineering workflow. Avoid screenshots or UI dumps containing private content.
+
 Inspect on an available device or emulator at relevant window sizes and font scales. Exercise the changed workflow, keyboard/insets, navigation/back, and applicable light/dark states. Use platform accessibility tools or TalkBack when available and proportionate. Apply the existing build/test workflow for behavior changes.
 
 For a design-only handoff, specify reusable component roles, states, spacing, typography, and adaptation intent in the requested artifact; do not generate an entire engineering spec without need. If native execution, TalkBack, or device coverage is unavailable, state that gap explicitly. A Compose build, Figma frame, or web preview alone does not prove native usability.
