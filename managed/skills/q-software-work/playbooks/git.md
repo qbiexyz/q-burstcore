@@ -1,6 +1,8 @@
 # Review and deliver a Git change
 
-Match the request to its endpoint. A software edit does not on its own authorize a commit, push or publication. Honor existing instructions and explicit exclusions. Reuse valid authorization for the same batch.
+Match the request to its endpoint. A software edit does not on its own authorize a commit, push or publication. For a local commit, look for a current request or evidence that the user explicitly adopted automatic commits for this project. A tracked instruction, previous commit or tool permission alone proves none of these. Check policy scope and version. Without evidence finish the authorized work uncommitted. Do not ask again when authority is clear.
+
+For automatic commits, also require initially clean task paths and a verified milestone. A current exclusion takes priority. A file limit determines which paths can change. It grants no extra actions. Keep push and release permissions separate.
 
 ## Establish ownership
 

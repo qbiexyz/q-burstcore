@@ -2,6 +2,19 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+## 0.3.0 · 2026-12-15
+
+**Discuss. Draft. Do.** A repository asking for commits no longer qualifies on its own. Automatic local commits require explicit user adoption for that project, initially clean task paths and a verified milestone. Current exclusions take precedence. Push still needs separate authorization.
+
+- Distinguish waiting for an answer from suspended work. Keep all three modes and twelve modifiers. Reuse the four Skills and 26 playbooks.
+- [Check your installation](docs/setup.md#read-only-check). Review the [recorded update procedure](docs/managed.md) only if you use it.
+- [Compare real behavior](evaluations/pilot.md) in 14 tasks, separately from 114 static cases. See [actual evidence and gaps](evaluations/results.md).
+- **Grader change** — callers consuming `tie` should now handle `stable tie`, `unstable` and `weak preference`. The other three outputs are unchanged.
+
+### 本版重點
+
+保留既有指令與四個 Skills。專案檔自行要求提交無法授權。只有本人當次要求，或明確採納該專案自動提交政策並符合條件時才提交。回答格式問題可以接續已授權的工作，暫停後則要重新授權。新增[安裝檢查](docs/setup.md#唯讀檢查)、[行為評估](evaluations/pilot.md#中文操作)和[實測紀錄](evaluations/results.md#繁體中文)。盲評改為區分穩定平手、結果不穩與微弱偏好。
+
 ## 0.2.0 · 2026-12-15
 
 - Install the four Skills together from the [project marketplace on GitHub](docs/plugin.md) or choose individual folders. Shared rules and personal preferences stay separate.

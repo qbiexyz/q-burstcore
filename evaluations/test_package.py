@@ -21,7 +21,7 @@ def variant(path, content):
 
 class Regression(unittest.TestCase):
     def test_real_suites(self):
-        self.assertEqual(check.scenarios(HERE), 104)
+        self.assertEqual(check.scenarios(HERE), 114)
 
     def test_dropped_case(self):
         path = HERE / "scenarios.json"
@@ -80,6 +80,14 @@ class Regression(unittest.TestCase):
         self.assertEqual(compare.decision("right", "left"), "second variant")
 
     def test_position_bias(self):
-        self.assertEqual(compare.decision("left", "left"), "tie")
-        self.assertEqual(compare.decision("tie", "right"), "tie")
-        self.assertEqual(compare.decision("right", "blocked"), "inconclusive")
+        votes = ("left", "right", "tie", "blocked")
+        expected = (
+            ("unstable", "first variant", "weak preference", "inconclusive"),
+            ("second variant", "unstable", "weak preference", "inconclusive"),
+            ("weak preference", "weak preference", "stable tie", "inconclusive"),
+            ("inconclusive",) * 4,
+        )
+        for first, row in zip(votes, expected):
+            for swapped, verdict in zip(votes, row):
+                with self.subTest(first=first, swapped=swapped):
+                    self.assertEqual(compare.decision(first, swapped), verdict)

@@ -2,7 +2,9 @@
 
 [繁體中文](#繁體中文) · [Overview](../README.md) · [Optional collaboration rules](setup.md)
 
-**Choose one way to get each skill.** The plugin installs all four. If you already manage standalone copies, keep using that method or back up and reconcile them before switching. Codex can list both copies at once. This package ships no hooks, services or account integrations. Installing it leaves your global instructions alone.
+**The plugin installs all four Skills.** It leaves global instructions alone and ships no hooks, services or account integrations. For modes only, [merge the rules](setup.md#rules-only) and skip this page. For both, complete each setup once.
+
+**Check for duplicates first.** Look in `~/.agents/skills/`, `$CODEX_HOME/skills/`, project Skills and the enabled plugin list. [Doctor](setup.md#read-only-check) can preview the user folders and plugin cache. Confirm the active copies in Codex. Skip installation if the plugin is already installed. If you manage standalone copies, keep that method or back up and reconcile them before switching.
 
 ## From GitHub
 
@@ -36,9 +38,9 @@ Select one skill explicitly and give it a sample task. Check the files it reads 
 
 ## Just one skill
 
-Pick a directory from [managed/skills](../managed/skills/). For example, ask Codex with the [skill installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) available.
+Skip the plugin. Choose one folder under [managed/skills](../managed/skills/). The [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) defaults to `$CODEX_HOME/skills/` (usually `~/.codex/skills/`). The [Codex user directory](https://developers.openai.com/codex/skills/) is `~/.agents/skills/`. Check both before choosing a destination. Use the installer's `--dest` option for a specific directory. Here is a sample request.
 
-> Install only managed/skills/q-data-work from qbiexyz/q-burstcore on GitHub. Check for existing standalone and plugin copies first. Stop if either is present. Leave global rules and other skills untouched. /do
+> Install only managed/skills/q-data-work from qbiexyz/q-burstcore on GitHub into my ~/.agents/skills/ directory. Check both standalone roots, project Skills and the plugin first. Skip existing copies. Stop if the destination or active copy is unclear. Leave global rules and other Skills untouched. /do
 
 Restart and look for `q-data-work` without the plugin prefix. Use [manual setup](setup.md) if your client lacks these tools.
 
@@ -46,7 +48,9 @@ Restart and look for `q-data-work` without the plugin prefix. Use [manual setup]
 
 [回首頁](../README.zh-TW.md) · [設定與更新](setup.md#安裝與更新)
 
-**每個 Skill 選一種安裝方式。** 外掛一次安裝四個。若已經單獨管理同名 Skills，沿用原方式即可。切換前先備份並比對差異，避免兩份同時出現在清單。這個外掛沒有執行掛鉤、背景服務或帳號整合，安裝時保留既有的全域指示。
+**外掛一次安裝四個 Skills。** 安裝時保留既有的全域指示。套件沒有執行掛鉤、背景服務或帳號整合。只要模式就[合併規則](setup.md#只裝規則)，略過本頁。兩者都要就各做一次。
+
+**先檢查重複副本。** 核對 `~/.agents/skills/`、`$CODEX_HOME/skills/`、專案 Skills 和已啟用的外掛清單。[Doctor](setup.md#唯讀檢查)可預覽使用者目錄和快取，再到 Codex 確認實際啟用的副本。已有外掛就略過安裝。若已經單獨管理同名 Skills，沿用原方式即可。切換前先備份並比對差異。
 
 ### 從 GitHub 安裝
 
@@ -80,9 +84,9 @@ codex plugin add q-burstcore@qbiexyz
 
 ### 只裝一個 Skill
 
-從 [managed/skills](../managed/skills/) 選一個資料夾。環境有 [Skill 安裝工具](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 時，可以這樣交辦。
+略過外掛，從 [managed/skills](../managed/skills/) 選一個資料夾。[Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 預設使用 `$CODEX_HOME/skills/`（通常是 `~/.codex/skills/`）。[Codex 使用者目錄](https://developers.openai.com/codex/skills/) 則是 `~/.agents/skills/`。兩處都查過再選一處，可用安裝工具的 `--dest` 指定目錄。例如這樣交辦。
 
-> 請從 GitHub 的 qbiexyz/q-burstcore 只安裝 managed/skills/q-data-work。先檢查單獨安裝與外掛版本，已有任一份就停下來。保留全域規則和其他 Skills。 /實作
+> 請從 GitHub 的 qbiexyz/q-burstcore 只安裝 managed/skills/q-data-work 到我的 ~/.agents/skills/。先檢查兩個單獨安裝位置、專案 Skills 和外掛。已有副本就略過。若目標或生效版本不明，先停下來。保留全域規則和其他 Skills。 /實作
 
 重新啟動後，找沒有外掛前綴的 `q-data-work`。若目前的工具不支援以上方式，可依[設定指南](setup.md#安裝與更新)手動安裝。
 

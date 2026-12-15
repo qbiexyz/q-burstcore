@@ -26,8 +26,12 @@ def decision(first, reversed_order):
     """Each judgment is a position. The second pass shows the outputs in reverse."""
     if "blocked" in (first, reversed_order):
         return "inconclusive"
-    if "tie" in (first, reversed_order) or first == reversed_order:
-        return "tie"
+    if first == reversed_order == "tie":
+        return "stable tie"
+    if first == reversed_order:
+        return "unstable"
+    if "tie" in (first, reversed_order):
+        return "weak preference"
     return "first variant" if first == "left" else "second variant"
 
 

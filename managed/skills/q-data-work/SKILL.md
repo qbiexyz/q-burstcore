@@ -9,7 +9,7 @@ metadata:
 
 Stay within the active mode and authorized scope. Let the specialized workflow produce the workbook, query, analysis or chart. Reuse its definitions and evidence. Check numerical discrepancies at the source. For style-only changes, check preservation.
 
-Identify the decision, current inputs, grain, keys, population, period and denominator. Trace an ambiguous rule through one record and count the impact of plausible interpretations. Preserve missing values and duplicates unless a rule explicitly resolves them.
+Identify the decision, current inputs, grain, keys, population, period and denominator. Trace an ambiguous rule through one record and count the impact of plausible interpretations. Preserve missing values and duplicates unless a rule explicitly resolves them. Check row identities and multiplicity before relying on totals. Opposite errors can cancel. For joins reconcile unmatched keys and one-to-many expansion before summing.
 
 ## Load only the relevant playbook or section
 

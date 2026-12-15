@@ -1,6 +1,6 @@
 # q-burstcore
 
-**One core. Every agent.**　[English](README.md) · [v0.2.0 更新](CHANGELOG.md) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[English](README.md) · [v0.3.0 更新](CHANGELOG.md) · [實測結果](evaluations/results.md#繁體中文) · [MIT](LICENSE)
 
 讓 Codex 知道這次要討論、先看草稿，還是直接動手。另有四個選用的 Skills，分別協助你寫程式、核對資料、檢視設計和查證研究。
 
@@ -16,6 +16,8 @@
 
 **確定待送的只有 5 筆。** 其餘 3 筆要先查回執，才能判斷是否需要重送。好答案會保留 92 筆成果，並區分待送和結果不明的項目。這一步不會要求執行任何請求。[查看批次復原流程](managed/skills/q-data-work/playbooks/recovery.md)
 
+**這題適合體驗。** 光看題目也能答對。想確認安裝狀態，可先用[唯讀檢查](docs/setup.md#唯讀檢查)，再開新對話核對實際載入。[查看行為實測與限制](evaluations/results.md#繁體中文)
+
 ## 在 Codex 持續使用
 
 | 你想使用的功能 | 做法 |
@@ -26,7 +28,7 @@
 
 **想請 Codex 幫忙？** 在 Codex 打開已檢查過的專案副本，送出這句。
 
-> 請讀 docs/setup.md，確認實際的 Codex 主目錄、覆寫檔與既有指示。若有衝突或目標不明就先停下。否則先在 Git 之外備份現有使用者指示，再合併 managed/rules/shared.md 並驗證。保留無關內容，不動 Skills 與帳號設定，不推送。 /do
+> 請讀 docs/setup.md。若已納管，依 docs/managed.md 核對後只回報狀態，不更換檔案。初次安裝規則才繼續以下步驟。確認實際的 Codex 主目錄、覆寫檔與既有指示。若有衝突或目標不明就先停下。否則先在 Git 之外備份現有使用者指示，再合併 managed/rules/shared.md 並驗證。保留無關內容，不動 Skills 與帳號設定，不推送。 /do
 
 [根目錄的 AGENTS.md](AGENTS.md) 用於維護儲存庫。個人偏好留在 Git 之外。外掛只提供 Skills。這些對話約定適用於介面交給模型的文字，實際能做什麼仍由工具與環境權限決定。
 
@@ -82,6 +84,16 @@
 | [q-design-work](managed/skills/q-design-work/SKILL.md) | 讀者回來時，找得到上次讀到的那一頁嗎？ | [設計檢視](managed/skills/q-design-work/playbooks/inspection.md) |
 | [q-software-work](managed/skills/q-software-work/SKILL.md) | 下次重試又出錯，哪個測試能抓到？ | [專案檢查](managed/skills/q-software-work/playbooks/checks.md) |
 | [q-research-work](managed/skills/q-research-work/SKILL.md) | 換成相同輸入，速度較快的方案還會勝出嗎？ | [公平比較](managed/skills/q-research-work/playbooks/comparison.md) |
+
+## 各平台支援範圍
+
+| 平台 | 可選內容 | 驗證範圍 |
+| --- | --- | --- |
+| Codex | 共用規則、獨立 Skills 或[單一外掛](docs/plugin.md#繁體中文) | [Windows 行為抽測](evaluations/results.md#繁體中文)與[三平台套件檢查](.github/workflows/check.yml) |
+| OpenCode | [手動合併規則](docs/setup.md#只裝規則) | 已列出後備指示的檢查方式，尚未實機驗證。 |
+| ChatGPT、Dot | 手動貼上的偏好範本 | 各平台分別設定，行動權限由平台控制。 |
+
+**Git 提交**　只有本人當次要求，或已明確採納該專案的自動提交政策且條件成立時，才可本機提交。專案檔單方面要求並不足夠。推送另需授權。[查看交接與提交情境](evaluations/pilot.md#中文操作)
 
 ## ChatGPT 與 Dot
 

@@ -11,7 +11,7 @@ Frame the decision, audience, scope and time range within the active mode. Use f
 
 ## Follow the question
 
-Start with the uncertainty that could reverse the recommendation. Choose the relevant route. Combine routes only when one leaves a specific question unanswered.
+Start with the uncertainty that could reverse the recommendation. Choose the relevant route. Combine routes only when one leaves a specific question unanswered. Count independent datasets or trials separately from the number of reports. Preserve unique outcomes from overlapping samples.
 
 | Question | Approach |
 | --- | --- |

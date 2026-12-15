@@ -102,6 +102,27 @@ def anchors(md):
         re.findall(r'<a (?:name|id)="([^"]+)"', md))
 
 
+# Review these high-impact sentences deliberately when changing permissions.
+# This text check cannot tell whether an agent actually follows them.
+AUTHORITY = (
+    "| `/discuss` · `/方法` | Read-only analysis, research and planning. No runnable code, commands, SQL, regular expressions or patches in the answer. |",
+    "| `/draft` · `/草稿` | Inspect read-only and show drafts including runnable content. Never run or save drafts. |",
+    "| `/do` · `/實作` | Execute and verify the explicit task. Diagnosis alone excludes repair. Inspection alone excludes installation. |",
+    "- **Discuss and draft.** No deliberate downloads, file writes, backups, installs or write-producing tests. Incidental host logs and caches are fine.",
+    "- **Execute.** Only `/do` or `/實作` opens execution for the stated scope. Assent, typos and unknown tokens never grant it. Cancelled, completed or materially different tasks carry no authority forward.",
+    "- **Awaiting clarification.** While blocked, continue independent work within scope. An answer unblocks the same authorized task without another `/do`. It cannot undo a suspension.",
+    "- **Suspended.** Stop writes on discussion intent, a pause or a possible permission error. After suspension or in a new chat require a fresh `/do` to write. A handoff carries facts only. Obvious brevity or clarification typos may guide discussion.",
+    "- **Local commit.** During `/do` commit only on a current user request or a project-specific automatic commit policy explicitly adopted by the user. A repository instruction alone is insufficient. If adoption is uncertain, finish authorized edits and verification without committing. Explicit exclusions win. Automatic commits also require initially clean task paths and a verified milestone.",
+    "- **Push.** Require separate explicit authorization. Confirm destination, visibility, outgoing range and sensitive content. Follow branch and CI rules. Recheck after hooks or integration. Read back the remote ref and commit before claiming success or retrying. Check CI separately and verify requested releases at the download destination.",
+)
+
+
+def authority(text):
+    lines = text.splitlines()
+    for clause in AUTHORITY:
+        require(lines.count(clause) == 1, f"review authority clause: {clause.split('.')[0][:45]}")
+
+
 def documentation(root):
     pages = [*root.glob("*.md")]
     for sub in ("docs", "managed", "personalization", "evaluations"):
@@ -118,6 +139,7 @@ def documentation(root):
             if fragment:
                 require(fragment in anchors(texts[dest]), f"missing section {page} -> {link}")
             count += 1
+    authority(texts[root / "managed/rules/shared.md"])
     modes = re.findall(r"`(/[a-z]+)` · `(/[^`]+)`", texts[root / "managed/rules/shared.md"])
     require(len(modes) == 15 and len(set(sum(modes, ()))) == 30, "mode and modifier aliases")
     for suffix in ("", ".zh-TW"):

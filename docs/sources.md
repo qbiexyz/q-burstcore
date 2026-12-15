@@ -17,6 +17,10 @@ The [MIT license](../LICENSE) covers this project's own material. The external p
 | How do people install the Skills? | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) | Offer one plugin or standalone folders, with a separate choice for shared rules. |
 | What belongs in an account? | [ChatGPT personalization](https://openai.com/academy/personalization/), [Dot controls](https://learn.chatgpt.com/docs/dots/controls) | Separate writing preferences, task instructions and approval controls. |
 
+## Changes evaluated in 0.3.0
+
+The [GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#prompting-best-practices) motivates testing removed instructions on matched tasks. We separate [event evidence](https://developers.openai.com/codex/noninteractive/) from answer quality, using [App Server](https://developers.openai.com/codex/app-server/) for small probes. The [OpenCode fallback rules](https://opencode.ai/docs/instructions/#claudemd-fallback) inform the install preview. [GitHub Releases](https://docs.github.com/en/rest/releases/releases) are verified separately from a Git push.
+
 ## 來源與取捨
 
 這套規則借鏡上列工具和文件，保留可獨立採用的協作習慣。共用規則界定權限，Skill 按需求補充檢查。專案驗收使用合成情境，手動設定的帳號文字與本機安裝分開。MIT 適用於本專案自有內容，外部資料依各來源條款使用。

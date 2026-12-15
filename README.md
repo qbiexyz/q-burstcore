@@ -1,8 +1,8 @@
 # q-burstcore
 
-**One core. Every agent.**　[繁體中文](README.zh-TW.md) · [What changed in v0.2.0](CHANGELOG.md) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[繁體中文](README.zh-TW.md) · [v0.3.0 changes](CHANGELOG.md) · [Observed results](evaluations/results.md) · [MIT](LICENSE)
 
-Give Codex a working agreement for code, data, design and research. Choose when to discuss, preview or make a change. Add four optional Skills for the checks that matter to each job.
+Decide how far Codex should go. Discuss a problem, preview a draft or authorize a change. Four optional Skills add checks for code, data, design and research.
 
 [Try it in chat](#try-it-in-one-chat)　·　[Install Skills](docs/plugin.md)　·　[Full setup](docs/setup.md)　·　[Usage cookbook](docs/cookbook.md)　·　[Examples](docs/examples.md)
 
@@ -14,6 +14,8 @@ Paste the [shared rules](managed/rules/shared.md) as instructions in a new chat.
 
 **Five.** The three timeouts need receipts before anyone decides whether to retry. A good answer preserves the 92 results, separates uncertainty from pending work and makes no calls. [See the recovery playbook](managed/skills/q-data-work/playbooks/recovery.md).
 
+**What this example shows**　You can solve it from the question alone. To check what loaded, use the [read-only preview](docs/setup.md#read-only-check) and inspect a fresh session. [See tested behavior and limitations](evaluations/results.md).
+
 ## Keep it in Codex
 
 | What you want | Where to start |
@@ -24,7 +26,7 @@ Paste the [shared rules](managed/rules/shared.md) as instructions in a new chat.
 
 **Prefer to ask Codex?** Open a reviewed checkout, then send this request.
 
-> Read docs/setup.md. Identify my active Codex home, overrides and existing instructions. Stop for conflicts or unclear targets. Otherwise back up the active user instructions outside Git and merge managed/rules/shared.md, preserving unrelated content. Verify the result. Leave Skills and account settings alone. No push. /do
+> Read docs/setup.md. If my installation is recorded, check docs/managed.md and report its status without replacing files. For a first-time rules install, identify my active Codex home, overrides and existing instructions. Stop for conflicts or unclear targets. Otherwise back up the active user instructions outside Git and merge managed/rules/shared.md, preserving unrelated content. Verify the result. Leave Skills and account settings alone. No push. /do
 
 The [root AGENTS.md](AGENTS.md) is for repository maintenance. Keep personal text outside Git. The plugin supplies Skills only. These conversation conventions depend on the host's permissions and what text it passes to the model.
 
@@ -80,6 +82,16 @@ Four optional Skills link to **26 playbooks**. Pick the one that fits your work.
 | [q-design-work](managed/skills/q-design-work/SKILL.md) | Can a returning reader find the last page they read? | [Design inspection](managed/skills/q-design-work/playbooks/inspection.md) |
 | [q-software-work](managed/skills/q-software-work/SKILL.md) | Which test would catch the retry bug next time? | [Project checks](managed/skills/q-software-work/playbooks/checks.md) |
 | [q-research-work](managed/skills/q-research-work/SKILL.md) | Would the faster option still win on the same inputs? | [Fair comparisons](managed/skills/q-research-work/playbooks/comparison.md) |
+
+## What is supported
+
+| Host | What's available | Evidence |
+| --- | --- | --- |
+| Codex | Shared instructions, standalone Skills or [one plugin](docs/plugin.md) | [Windows behavior samples](evaluations/results.md) and [three-OS package checks](.github/workflows/check.yml) |
+| OpenCode | [Manual rule merge](docs/setup.md#rules-only) | Documented fallback checks. Runtime untested here. |
+| ChatGPT and Dot | Optional account text | Manual setup. Each product has its own controls. |
+
+**Git boundary**　A project file alone cannot authorize a commit. Only a current request or an explicitly adopted project policy can. Push needs separate approval. [Try the handoff and commit scenarios](evaluations/pilot.md).
 
 ## ChatGPT and Dot
 

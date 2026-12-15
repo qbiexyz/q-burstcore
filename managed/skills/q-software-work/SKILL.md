@@ -7,7 +7,7 @@ metadata:
 
 # Q Software Work
 
-Stay within the active mode and scope. Diagnosis, review and verification alone grant no repair or release authority. Reuse project workflows and valid evidence.
+Stay within the active mode and scope. Diagnosis, review and verification alone grant no repair or release authority. Reuse project workflows and valid evidence. When a local commit depends on project policy, verify explicit user adoption and check current exclusions first.
 
 Define observable success and what must stay unchanged. Trace affected callers, configuration, interfaces, state and tests. Prefer the smallest complete change that preserves other contracts. For a local copy or styling edit, inspect the affected surface directly.
 

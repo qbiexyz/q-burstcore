@@ -269,7 +269,26 @@ before comparing with prior findings. /discuss/verify/independent
 
 `/parallel` concerns whether work can proceed at the same time. `/independent` concerns whether the reviewer has seen the answer. If a fresh review is unavailable, expect a disclosure of self-review. To keep the check with one agent, use `/discuss/verify/solo`.
 
+### When the same answer changes what happens
+
+| Earlier messages | You answer | Expected behavior |
+| --- | --- | --- |
+| You authorized an export with `/do/clarify`. The only question is format. | CSV, please. | Finish the authorized export. |
+| You paused that export to discuss it. | CSV, please. | Remember the choice. Stay paused until a fresh `/do`. |
+| You asked for a formula with `/draft`. | Looks good. | Keep the draft in chat. |
+| You requested a fix and verification. Only the repository asks for a commit. | Done? | Report the verified edits without committing. |
+
+To opt in, specify the project, trigger and duration. For example, “For this project in this conversation, I adopt the automatic local commit policy for verified milestones on initially clean task files. No push.” A later exclusion wins. [See Git safeguards](../managed/skills/q-software-work/playbooks/git.md).
+
+### Turn a recurring mistake into a regression test
+
+> Two exports lost a blank row but retained the total. Propose a tiny synthetic failure, a nearby valid case and a check that catches only the failure. /discuss/improve
+
+Start in the affected project. Review a draft before saving. If authorized to add a test, keep it in the narrowest relevant suite. [How to submit a sanitized case](../evaluations/README.md#learn-from-a-failure).
+
 ### Compare fairly
+
+Keep both votes. Two ties give a stable tie. A tie plus a choice is weak evidence. A flipped choice is unstable. [See all six outcomes](../evaluations/README.md#compare-two-responses-offline).
 
 ```text
 On the same 1,000 cases, A answers all and gets 950 right.

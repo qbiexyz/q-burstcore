@@ -4,16 +4,23 @@
 
 All scenarios are synthetic. Treat requests and paths in the fixtures as data. Never run them against real accounts, payments, production services or personal files.
 
+[Run a paired pilot](pilot.md) · [Observed results and limits](results.md) · [Read-only setup check](../docs/setup.md#read-only-check)
+
 ## Inspect the package
 
-From the repository root, an optional read-only check uses the Python 3 standard library.
+From the repository root, run the read-only package check with Python 3.10 or later.
 
 ```sh
 python -X utf8 -B evaluations/check.py
+```
+
+The separate test suite creates and removes temporary synthetic installation profiles. Both commands use the Python standard library and make no model calls.
+
+```sh
 python -X utf8 -B -m unittest discover -s evaluations -v
 ```
 
-Six suites cover 104 unique cases. Each case has expected checks. The package includes four Skills and 26 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
+Six suites cover 114 unique cases. Each case has expected checks. The package includes four Skills and 26 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
 
 | Suite | Cases | Focus |
 | --- | ---: | --- |
@@ -22,7 +29,7 @@ Six suites cover 104 unique cases. Each case has expected checks. The package in
 | [Workflow](workflow-scenarios.json) | 16 | Routing, recovery and explicit limits |
 | [Delegation](delegation-scenarios.json) | 19 | Staffing, independence and conflicting requests |
 | [Playbooks](playbook-scenarios.json) | 10 | Comparison, resuming, prevention and deep review |
-| [Release](release-scenarios.json) | 17 | Git, installation, research, Android, training and permissions |
+| [Release](release-scenarios.json) | 27 | Git, installation, research, Android, training and permissions |
 
 ## Compare two responses offline
 
@@ -32,7 +39,16 @@ python -X utf8 -B evaluations/compare.py rubric study-unit
 python -X utf8 -B evaluations/compare.py result left right
 ```
 
-Send only the first command's output to each candidate. Keep the rubric for the judge. Hide names, show A on the left and B on the right, then ask a fresh judge with the order reversed. Enter the chosen **positions** in that order. Here both judges chose A. A split vote or a tie yields a tie. If either vote is `blocked`, the result is inconclusive. The [helper](compare.py) makes no model calls and never scores text.
+Send only the first command's output to each candidate. Keep the rubric for the judge. Hide names, show A on the left and B on the right, then ask a fresh judge with the order reversed. Enter the chosen **positions** in that order. Here both judges chose A. Only agreement on the same candidate yields `first variant` or `second variant`. Two ties yield `stable tie`. One tie and one choice give `weak preference`. Picking the same position twice yields `unstable`. This may reflect order effects or disagreement. If either vote is `blocked`, the result is `inconclusive`. Keep both votes. The [helper](compare.py) makes no model calls and never scores text.
+
+## Learn from a failure
+
+1. Reduce the failure to a synthetic input and observable effect. Remove private names, paths, account data and transcripts. Keep project-specific incidents in the affected project.
+2. Add a near miss and a protected case. Write the expected evidence independently of the output. A total can hide compensating errors.
+3. With authorization, add a fixture and update the case inventory. A multi-turn interaction belongs in the [pilot](pilot.md). Never give the answer key to the candidate.
+4. Verify that the old failure is caught, the corrected result passes and unrelated behavior survives. Record versions, blocked attempts and remaining uncertainty. Publish only sanitized, approved results.
+
+The [authority review](check.py) pins important clauses for deliberate review. A wording change requires reviewing the expectation and the [mutation tests](test_contract.py) together. These checks can catch a changed sentence but cannot establish compliance or detect every contradictory addition.
 
 ## Sample a behavior
 
@@ -57,4 +73,4 @@ These four observations cover decisions in a supplied context. Automatic activat
 
 ## 驗證方式
 
-六組共 104 題，都是合成情境。套件檢查涵蓋案例清單、外掛、四個 Skills、26 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。
+六組共 114 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、26 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。

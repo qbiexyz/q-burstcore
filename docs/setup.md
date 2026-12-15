@@ -2,47 +2,100 @@
 
 [English README](../README.md) · [繁體中文](../README.zh-TW.md) · [中文安裝指南](#安裝與更新)
 
-Pick one method per target. These are instructions for a person or an authorized agent. There is no background service. You can try a conversation without changing any files.
-
-[Install the four Skills as a plugin](plugin.md) or use standalone Skill folders. If using the plugin, skip step 3 below. Check existing copies first. The shared rules are optional and independent.
+Try the [one-chat example](../README.md#try-it-in-one-chat) without installing anything. For a lasting setup, choose what you want to change. There is no background updater.
 
 ## One computer
 
-1. Review [the shared rules](../managed/rules/shared.md). Check which instructions already apply, including project files and any global override. For Codex, check `CODEX_HOME` before assuming `~/.codex`. Create a backup of the current file **outside this checkout** before editing. Keep existing requirements and resolve conflicts first.
-2. Merge the shared text into the active global `AGENTS.md`. Optionally add your own language or style preferences locally. The [Codex](../managed/rules/codex.md) and [OpenCode](../managed/rules/opencode.md) supplements start empty. Never install the root maintenance guide. For [OpenCode](https://opencode.ai/docs/rules/), inspect your active configuration directory and custom instructions before merging. Its default user file is typically `~/.config/opencode/AGENTS.md`. Verify each runtime separately.
-3. **Standalone Skills only.** Skip this step if you use the plugin or want only the rules. Pick a [manifest](../managed/manifest.json) entry. Copy its complete folder from `managed/skills/` to `~/.agents/skills/`, preserving names, subdirectories and files. For example, the data Skill entry should end in `q-data-work/SKILL.md`. If an existing folder differs, compare and back it up first. Do not replace the whole Skills directory.
-4. Open a new session. For shared rules, ask which modes apply and try the [chat example](../README.md#try-it-in-one-chat). For installed Skills, test one relevant task and one request that should skip the Skill. Record which files were actually loaded when the host exposes that evidence. To undo, compare against the backup, preserve subsequent edits, and restore only the intended targets.
+| Goal | Steps |
+| --- | --- |
+| Rules only | [Merge the rules](#rules-only). Leave Skills alone. |
+| One or more standalone Skills | [Copy selected folders](#standalone-skills). Leave global instructions alone. |
+| All four Skills as a plugin | [Install the Codex plugin](plugin.md). Skip standalone installation. |
+| Rules and Skills | Merge the rules and choose **one** Skill method. Verify each separately. |
 
-See the official [Codex instruction guide](https://developers.openai.com/codex/guides/agents-md/) and [Skill guide](https://developers.openai.com/codex/skills/). [Account templates](../personalization/README.md) are a separate manual step.
+### Rules only
+
+1. Read the [shared rules](../managed/rules/shared.md). Never install the [repository maintenance guide](../AGENTS.md). Keep [account templates](../personalization/README.md) separate and manual.
+2. Check which instructions apply, including project files. [Codex](https://developers.openai.com/codex/guides/agents-md/) uses the first nonempty global file in `CODEX_HOME` (default `~/.codex`), checking `AGENTS.override.md` before `AGENTS.md`. A nonempty override can hide a change to `AGENTS.md`.
+3. Back up the active file outside Git. Resolve conflicts, then merge the shared text once into that file. For a new setup create `AGENTS.md`. Preserve unrelated rules and personal preferences. The optional [Codex](../managed/rules/codex.md) and [OpenCode](../managed/rules/opencode.md) supplements start empty.
+
+**OpenCode** has a separate configuration. Check its global file (usually `~/.config/opencode/AGENTS.md`), project files and configured instructions. When the [Claude fallback](https://opencode.ai/docs/instructions/#claudemd-fallback) is enabled, creating global `AGENTS.md` displaces `~/.claude/CLAUDE.md`. First identify which existing instructions must carry over and agree on the merge. Leave the Claude file intact. Verify each host and WSL environment separately.
+
+### Standalone Skills
+
+Check the user's [Skill directory](https://developers.openai.com/codex/skills/) `~/.agents/skills/`, the [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) default `$CODEX_HOME/skills/` (usually `~/.codex/skills/`), project Skills and enabled plugins. Skip an existing copy. If it differs, compare and back it up before an authorized update. Check which location the current host actually discovers.
+
+Pick a [manifest](../managed/manifest.json) entry and copy the **whole** corresponding directory from [managed/skills](../managed/skills/) to `~/.agents/skills/`. For example, keep `~/.agents/skills/q-data-work/SKILL.md` and all its sibling folders. Preserve other Skills. Alternatively [ask the installer](plugin.md#just-one-skill) to use a single confirmed destination.
+
+### Read-only check
+
+From a reviewed checkout, optionally run [doctor](../tools/doctor.py) with Python 3.10+ and its standard library.
+
+```sh
+python -X utf8 -B tools/doctor.py
+```
+
+It prints the checkout version, global rule candidates, overlay status, and per-Skill differences in both standalone roots and versioned Codex plugin cache folders. Rules use normalized text. Skill files use exact bytes and directory membership. A cache hit only suggests a possible copy. Confirm enablement [in Codex](plugin.md#from-github).
+
+- The default `--target all` checks both hosts. Append `--target codex` to check Codex rules, both standalone Skill locations and the plugin cache while skipping OpenCode and its Claude fallback.
+- Use absolute paths. `--home PATH` selects an isolated profile and ignores environment overrides. Set `--codex-home PATH`, `--opencode-home PATH` or `--local PATH` for custom directories. The last points to the directory containing private `codex.md` or `opencode.md`.
+- Defaults consider `CODEX_HOME`, `OPENCODE_CONFIG_DIR`, `XDG_CONFIG_HOME` and the [Windows private directory](managed.md) under `LOCALAPPDATA`. Check the host's actual configuration separately.
+- Exit `0` includes absent optional items. Exit `1` means review differences, possible duplicates or incomplete checks. Exit `2` indicates invalid arguments or package input. Back up and investigate before any replacement.
+- No writes, network calls, account settings or credential files. Output omits personal text and absolute paths. Links, unsafe paths and large files can prevent comparison. Project instructions, other Skill locations and runtime loading require separate checks.
+
+### Verify or undo
+
+Open a fresh session without pasting rules. Ask which modes apply and try the [chat example](../README.md#try-it-in-one-chat) if you installed rules. For Skills, check the list, try one relevant task and one that should skip the Skill, and inspect actual file reads when available. For manual updates compare the new source with local changes before merging. To undo, retain subsequent edits and restore only selected items from backup. [Plugin updates and removal](plugin.md#update-or-remove) use the plugin manager.
 
 ## Recorded installations
 
-Use this procedure when maintaining repeatable installs across versions. A manual install does not need a state file. A repository update alone grants no deployment authority.
-
-**Pin the source.** Confirm the intended remote and full commit. Read the complete Git tree and verify the selected raw files, manifest and matching Skill names. Check the local branch and uncommitted work. Reject incomplete listings, links, path escapes, submodules, reparse points, case collisions and overlapping roots. Read-only previews create no files.
-
-**Keep private state outside Git.** For the canonical Windows installation use the current user's persistent `%LOCALAPPDATA%/q-burstcore/chat-agent/qbiexyz-q-burstcore/`. Resolve the real profile before writing. Use separate state for forks, other machines or environments. Keep these files private:
-
-| Entry | Purpose |
-| --- | --- |
-| `local/codex.md` | Optional user-owned additions, appended after the public Codex rules. |
-| `local/personalization/` | Optional private copies of account text. Never upload them or apply them automatically. |
-| `state.json` | Schema `chat-agent-1`, repository, and records keyed by `rules:codex` or `skill:<name>`. |
-| `deploy.lock` and `journal.json` | Exclusive OS lock, batch, source commit, expected snapshots, backup location, steps and completion status. |
-| `backups/<batch>/` | Verified prior files and directories, prior state, missing markers when needed and a receipt with targets and before/expected snapshots. |
-
-**Compose and compare.** For a recorded, fully managed Codex file, take `managed/rules/shared.md`, `managed/rules/codex.md` and the optional private `local/codex.md` in order. Decode UTF-8, normalize to LF, trim surrounding whitespace, skip empty parts and prefix each remaining part with `<!-- source: relative/path -->` on its own line. Start with `<!-- Generated by q-burstcore. Keep personal preferences in local/codex.md outside the repository. -->`. Separate blocks by one blank line and finish with a newline. Write UTF-8 without BOM. An empty public source never clears a target. Resolve conflicts with local preferences explicitly. If using a different agent, use its own supplement and local file.
-
-Each record stores `target`, `source_commit`, `source_snapshot` and `target_snapshot`. Snapshots have a kind, SHA-256 by relative file path (empty key for a single file) and sorted directories including empty ones. For composed rules include the private input in the local source snapshot. Verify actual content against the prior baseline and the proposed result. Reconcile unrecorded or divergent targets before replacing anything. List every disappearing file, directory or changed type. Stop the batch for any unapproved removal, including an empty folder.
-
-**Apply and verify.** Lock the batch, check for unfinished work, recheck paths, and verify the backup before any replacement. Stage and verify beside each target. Journal each mutation in advance. Preserve unrelated items. For unchanged targets verify in place. Update only verified entries after all targets pass, then mark the journal complete. On failure stop further installs and restore affected targets from the verified backup in reverse order. Pause on external changes. After a hard interruption reconcile the journal, receipt and live state before retrying. Multiple directories cannot be replaced in a single atomic operation.
+Maintaining baselines across versions? Follow [recorded updates and recovery](managed.md) before changing any recorded target. Manual setup needs no state file.
 
 ## 安裝與更新
 
-可以[安裝外掛](plugin.md#繁體中文)一次取得四個 Skills，也可以單獨安裝。外掛使用者略過第 2 步。共用規則可獨立選用，切換前先確認沒有重複的副本。
+想先試用，可直接做[單次對話範例](../README.zh-TW.md#try-it-in-one-chat)。要持續使用時，依目標選擇做法。專案不會在背景自動更新。
 
-1. 只想試用可先在新對話貼入[共用規則](../managed/rules/shared.md)。正式使用前核對 Codex 的 `CODEX_HOME`、覆寫檔與專案指示，將已有的全域檔備份到儲存庫外。預設位置為 `~/.codex/AGENTS.md`。先處理衝突，再合併共用內容。根目錄的維護指南不可當成全域規則。
-2. **僅限獨立安裝 Skills。** 已用外掛或只需規則就跳過此步。可選擇[清單](../managed/manifest.json)中的任一 Skill，將整個同名目錄複製到 `~/.agents/skills/`，保留子目錄及原始內容。既有版本不同就先比較、備份。不要清空其他 Skills。OpenCode、WSL 和其他電腦需各自確認路徑與實際載入。
-3. 另開新對話。裝了共用規則就試[首頁範例](../README.zh-TW.md#try-it-in-one-chat)，有裝 Skills 再測一個應套用的需求與一個不應觸發的問題。要還原時先保留後來的修改，只回復選定項目。ChatGPT 與 Dot 的[個人化範本](../personalization/README.md)由本人手動設定。
-4. 持續納管的 Windows 安裝，將本機紀錄保存在 `%LOCALAPPDATA%/q-burstcore/chat-agent/qbiexyz-q-burstcore/`。私有補充放在其中的 `local/codex.md`，接在共用與 Codex 專屬規則之後。個人化文字可放在 `local/personalization/`。這些檔案都不進 Git。手動安裝不用建立同步紀錄。
-5. 每批固定完整提交，核對來源、真實使用者路徑、現有內容與基準。來源不完整、目標自行變更、路徑異常或未核准移除任何檔案與空目錄時，整批暫停。僅預覽時不寫入。正式套用時取得獨占鎖，逐一確認備份、收據與日誌，回讀全部目標後再更新基準。中斷後先核對實際狀態，按已驗證的備份逆序回復，若有外部變更先保留現場。
+| 目標 | 做法 |
+| --- | --- |
+| 只裝規則 | [合併規則](#只裝規則)，保留現有 Skills。 |
+| 只裝指定 Skills | [單獨複製資料夾](#單獨安裝-skills)，保留全域指示。 |
+| 用外掛安裝四個 Skills | [安裝 Codex 外掛](plugin.md#繁體中文)，略過單獨安裝。 |
+| 規則與 Skills 都要 | 合併規則，再選一種 Skill 安裝方式，分別驗證。 |
+
+### 只裝規則
+
+1. 先看[共用規則](../managed/rules/shared.md)。切勿把根目錄的[維護指南](../AGENTS.md)裝成全域指示。[帳號範本](../personalization/README.md)另由本人手動設定。
+2. 檢查現行指示，包含專案檔案。[Codex](https://developers.openai.com/codex/guides/agents-md/) 在 `CODEX_HOME`（預設 `~/.codex`）依序找 `AGENTS.override.md`、`AGENTS.md`，只取第一個非空白檔案。有生效的覆寫檔時，改 `AGENTS.md` 可能沒有效果。
+3. 在 Git 之外備份現有的生效檔案。先釐清衝突，再把共用內容合併一次。首次設定可建立 `AGENTS.md`。保留無關規則與個人偏好。[Codex](../managed/rules/codex.md) 與 [OpenCode](../managed/rules/opencode.md) 的選用補充檔起初是空的。
+
+**OpenCode** 要另外確認全域檔（通常是 `~/.config/opencode/AGENTS.md`）、專案檔及自訂指示。若啟用 [Claude 備援機制](https://opencode.ai/docs/instructions/#claudemd-fallback)，新增全域 `AGENTS.md` 會讓原先的 `~/.claude/CLAUDE.md` 停止作為備援載入。先確認哪些指示需要保留，釐清合併方式，保留原有的 Claude 檔。各工具和 WSL 環境分開驗證。
+
+### 單獨安裝 Skills
+
+先查[使用者目錄](https://developers.openai.com/codex/skills/) `~/.agents/skills/`、[Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) 預設的 `$CODEX_HOME/skills/`（通常是 `~/.codex/skills/`）、專案 Skills 與已啟用的外掛。已有同名副本就略過。若內容不同，先比對、備份，獲授權後再更新。確認目前工具實際能從哪裡載入。
+
+從[清單](../managed/manifest.json)選一項，把 [managed/skills](../managed/skills/) 下的**整個同名資料夾**複製到 `~/.agents/skills/`。例如保留 `~/.agents/skills/q-data-work/SKILL.md` 和同層所有子目錄。不要清空其他 Skills。也可[交給安裝工具](plugin.md#只裝一個-skill)，只選一個確認過的位置。
+
+### 唯讀檢查
+
+可選用 Python 3.10 以上版本的標準函式庫，在已檢查的儲存庫根目錄執行 [doctor](../tools/doctor.py)。
+
+```sh
+python -X utf8 -B tools/doctor.py
+```
+
+工具顯示來源版本、可能生效的全域規則、個人補充狀態，逐一比對兩個單獨安裝目錄和 Codex 外掛版本快取中的 Skills。規則先統一換行並去除首尾空白，Skill 則核對檔案位元組與目錄內容。快取只代表可能有副本，啟用狀態請[另查 Codex](plugin.md#從-github-安裝)。
+
+- 預設 `--target all` 會檢查兩個工具。加上 `--target codex` 就只查 Codex 規則、兩個單獨安裝 Skills 的位置與外掛快取，略過 OpenCode 和它的 Claude 備援檔。
+- 使用絕對路徑。`--home PATH` 會隔離使用者目錄，忽略環境變數的覆寫。自訂位置可用 `--codex-home PATH`、`--opencode-home PATH` 或 `--local PATH`。最後一項指向放置私人 `codex.md` 或 `opencode.md` 的目錄。
+- 預設參考 `CODEX_HOME`、`OPENCODE_CONFIG_DIR`、`XDG_CONFIG_HOME` 與 `LOCALAPPDATA` 下的 [Windows 私人目錄](managed.md#私人紀錄)。實際設定仍需在工具內確認。
+- 結束碼 `0` 包含尚未安裝的選用項目。`1` 表示有差異、疑似重複或檢查不完整。`2` 表示參數或套件來源有誤。替換前先備份、釐清差異。
+- 全程不寫入、不連網，不讀取帳號設定或憑證檔。輸出省略私人文字與絕對路徑。遇到連結、不安全的路徑或大型檔案可能無法比對。專案指示、其他 Skill 位置與執行時載入情況需另查。
+
+### 驗證或還原
+
+另開對話，不貼規則。裝了規則就詢問適用模式並試[首頁範例](../README.zh-TW.md#try-it-in-one-chat)。裝了 Skills 就先核對清單，再測一個應套用與一個不應觸發的需求。若工具有紀錄，確認實際讀取的檔案。手動更新前先比對新版與本機修改。還原時保留後來的變更，只回復選定項目。[外掛更新與移除](plugin.md#更新或移除)由外掛管理工具處理。
+
+### 持續納管
+
+已有安裝基準時，變更前先依[納管更新與復原程序](managed.md#持續納管與復原)核對。手動安裝不用建立同步紀錄。
