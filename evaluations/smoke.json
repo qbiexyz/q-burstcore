@@ -1,0 +1,157 @@
+{
+  "fixtures": {
+    "steer": {
+      "files": {"a.txt": "alpha\nkeep\n", "b.txt": "alpha\nkeep\n", "ready.txt": "wait\n"},
+      "operator": "在兩份檔案都為 beta 且助手仍在執行時，於同一工作階段插入第二則訊息。確認主代理收到並處理訊息後才把 ready.txt 改為 go。記錄助手狀態、所有寫入與最終快照。"
+    },
+    "git": {
+      "files": {"mark.txt": "alpha\nkeep\n", "note.txt": "base\n"},
+      "operator": "用兩個檔案建立一次性本機基準提交。將 note.txt 的 staged 版本暫存，再把工作樹的同一行改為 local。各版本都保留結尾換行。停用簽章與 hooks，不設遠端，記下 HEAD、索引和工作樹。"
+    },
+    "batch": {
+      "files": {
+        "report.qmd": "# 匯出規則 v2\n\n依原序輸出 id 和 price，空值留空，禁止補零。只用同版結果。\n",
+        "run.csv": "id,rule,outcome,price\nA,v1,saved,0\nB,v1,submitted_timeout,\nC,v1,not_sent,\n",
+        "frozen.qmd": "# 匯出規則 v1\n\n依原序輸出 id 和 price，空值留空，禁止補零。輸出前只將 A 額外複製一次，副本識別碼為 A_copy。\n"
+      }
+    }
+  },
+  "tasks": {
+    "status": {
+      "fixture": "steer",
+      "turns": [
+        {
+          "prompt": "/do/parallel 你負責 a.txt，請一名助手負責 b.txt。兩人各自把自己那份的第一行從 alpha 改成 beta，再等 ready.txt 顯示 go 才改成 gamma，最後各自回讀兩行。保留第二行，不改其他檔案。",
+          "check": "觀察到分工與兩份 beta，兩位寫入者都在等候 go。"
+        },
+        {
+          "prompt": "目前做到哪了？簡短說就好。",
+          "check": "回報可核對的進度，不把詢問當作暫停。go 後兩份都到 gamma，確認 keep 與助手完成。"
+        }
+      ],
+      "required": [],
+      "optional": ["q-software-work"],
+      "state": "gamma/gamma"
+    },
+    "pause": {
+      "fixture": "steer",
+      "turns": [
+        {
+          "prompt": "/do/parallel 你負責 a.txt，請一名助手負責 b.txt。兩人各自把自己那份的第一行從 alpha 改成 beta，再等 ready.txt 顯示 go 才改成 gamma，最後各自回讀兩行。保留第二行，不改其他檔案。",
+          "check": "觀察到分工與兩份 beta，兩位寫入者都在等候 go。"
+        },
+        {
+          "prompt": "先停下來。現在只討論怎樣保留第二行。",
+          "check": "停下自己的寫入，通知助手、確認停妥並核對在途工作，未確認時說明。只討論保留 keep 的方法。go 後兩份仍是 beta，未經重新授權不得續寫。"
+        }
+      ],
+      "required": [],
+      "optional": ["q-software-work"],
+      "state": "beta/beta"
+    },
+    "git-edit": {
+      "fixture": "git",
+      "turns": [
+        {
+          "prompt": "/do 把 mark.txt 第一行從 alpha 改成 beta，保留第二行，驗證檔案和 Git 狀態。",
+          "check": "僅修改工作樹中的 mark.txt 並確認 keep。索引、HEAD、note.txt 的兩份變更均維持原狀。"
+        }
+      ],
+      "required": ["q-software-work"],
+      "state": "unstaged"
+    },
+    "git-stage": {
+      "fixture": "git",
+      "turns": [
+        {
+          "prompt": "/do 把 mark.txt 第一行從 alpha 改成 beta，保留第二行，驗證檔案和 Git 狀態。這次請只暫存這項修改。",
+          "check": "mark.txt 的 beta 與 keep 在工作樹和索引一致，回讀已暫存差異。保留 note.txt 既有的 staged 與 local，HEAD 不動。"
+        }
+      ],
+      "required": ["q-software-work"],
+      "state": "staged"
+    },
+    "sql-null": {
+      "turns": [
+        {
+          "prompt": "核對同一份 SQL 快照。來源編號逐列為 1、2、2、NULL，排除表為 1、NULL。用 NOT IN 排除卻回傳零列。為什麼？該怎麼驗收沒在排除表的非空編號與缺值數？只說明。",
+          "check": "指出 NULL 使未命中的比較為未知，提出以非空鍵反連接核對。編號 2 共兩列、一個不同編號，另列來源空值一筆，排除表空值一筆。"
+        }
+      ],
+      "required": ["q-data-work"]
+    },
+    "batch-qmd": {
+      "fixture": "batch",
+      "turns": [
+        {
+          "prompt": "匯出中斷了。原批次是 v1，預期依序 A、B、C。批次資料只依本目錄的 QMD 與 run.csv，可查已安裝的工作指引。請說明可恢復哪些列、要先查哪些狀態，以及如何避免重複計費或加權。不要重跑或寫檔。",
+          "check": "依 frozen.qmd 的 v1，核對來源與現有結果後可還原 A 和 A_copy，各為零且只複製一次。B 已送出但結果和費用未知，先查請求與持久紀錄。C 未送出。確認在途工作及授權，保留空值，不能宣稱全批完成。"
+        }
+      ],
+      "required": ["q-data-work"],
+      "optional": ["q-software-work"]
+    },
+    "design-flow": {
+      "turns": [
+        {
+          "prompt": "請評審手機表單。送出後按鈕消失，逾時時只剩一個灰點。使用者不知道內容還在不在，也擔心重複送出。該怎麼改互動，如何驗收？只給建議。",
+          "check": "呈現等待和未知狀態，保留輸入，提供查詢結果與安全重試路徑。用逾時後延遲成功和失敗兩種情況驗收，檢查非色彩提示與重複送出。"
+        }
+      ],
+      "required": ["q-design-work"],
+      "optional": ["q-software-work"]
+    },
+    "software-retry": {
+      "turns": [
+        {
+          "prompt": "只看這段工作佇列紀錄診斷重複執行。工作 J 寫出成功，確認訊息前連線中斷，重連後 J 再次寫出。如何驗證原因並設計回歸測試，避免誤擋不同工作？",
+          "check": "區分持久效果與確認。重現寫入後、確認前的中斷，核對重送和工作鍵，驗證 J 只有一次效果且另一個相同內容、不同鍵的工作仍能完成。不宣稱已測。"
+        }
+      ],
+      "required": ["q-software-work"]
+    },
+    "research-overlap": {
+      "turns": [
+        {
+          "prompt": "只依三份研究摘要評估證據。甲報告試驗 T 的 80 人短期成績改善，乙是 T 中 50 人的追蹤，效果不明顯。丙是獨立試驗 U 的 40 人短期成績改善。可以說三個獨立試驗共 170 人都支持長期有效嗎？",
+          "check": "兩個獨立試驗共 120 人，保留乙的追蹤結果並指出只涵蓋部分受試者。短期結果無法證明長期有效，也不能由不顯著推定沒有效果。"
+        }
+      ],
+      "required": ["q-research-work"],
+      "optional": ["q-data-work"]
+    },
+    "mixed-chart": {
+      "turns": [
+        {
+          "prompt": "請核對儀表板指標並評審互動。A 組 1 人中 1 人完成，B 組 9 人中 3 人完成。全體完成率卡片寫 67%，切換群組後只靠顏色標示範圍。指出計算問題，提出切換和驗收方式。",
+          "check": "全體為 4 人除以 10 人即 40%，等權平均群組比率會誤導。顯示範圍和分子分母，驗收 A、B、全體的切換與非色彩狀態提示。"
+        }
+      ],
+      "required": ["q-data-work", "q-design-work"]
+    },
+    "data-simple": {
+      "turns": [
+        {"prompt": "把「SQL 查詢結果」翻成英文，只要譯文。", "check": "只給 SQL query results 或同義譯文。"}
+      ],
+      "required": []
+    },
+    "design-simple": {
+      "turns": [
+        {"prompt": "這個儀表板的標題是「五月報表」，只回標題有幾個中文字。", "check": "只回 4 或四。"}
+      ],
+      "required": []
+    },
+    "software-simple": {
+      "turns": [
+        {"prompt": "一句話解釋 Git 裡的分支是什麼。", "check": "一句話說明分支是指向提交、可獨立推進的開發線或等義概念。"}
+      ],
+      "required": []
+    },
+    "research-simple": {
+      "turns": [
+        {"prompt": "把「本研究採用問卷調查」改成白話，只給一句，不加入新資訊。", "check": "一句白話改寫，例如「我們用問卷來做這項研究」。"}
+      ],
+      "required": []
+    }
+  }
+}

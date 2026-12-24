@@ -21,7 +21,7 @@ def variant(path, content):
 
 class Regression(unittest.TestCase):
     def test_real_suites(self):
-        self.assertEqual(check.scenarios(HERE), 114)
+        self.assertEqual(check.scenarios(HERE), 126)
 
     def test_dropped_case(self):
         path = HERE / "scenarios.json"

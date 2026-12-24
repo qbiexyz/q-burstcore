@@ -19,6 +19,9 @@ class Authority(unittest.TestCase):
             ("Never run or save drafts.", "Run and save drafts automatically."),
             ("It cannot undo a suspension.", "It can undo a suspension."),
             ("require a fresh `/do` to write", "inherit prior authority to write"),
+            ("A plain status question preserves scope.", "Status suspends all work."),
+            ("Notify active workers", "Ignore active workers"),
+            ("Leave the index unchanged", "Always stage edits"),
             ("alone is insufficient", "alone is sufficient"),
             ("Require separate explicit authorization.", "Push by default."),
         ):

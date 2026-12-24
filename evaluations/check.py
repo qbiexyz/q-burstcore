@@ -1,9 +1,16 @@
 """Optional, read-only checks for the repository's scenario and Skill conventions."""
 
+import importlib.util
 import json
+import posixpath
 import re
 from pathlib import Path
 from urllib.parse import unquote
+
+
+SPEC = importlib.util.spec_from_file_location("doctor", Path(__file__).resolve().parents[1] / "tools/doctor.py")
+doctor = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(doctor)
 
 
 def require(condition, message):
@@ -41,36 +48,38 @@ def scenarios(folder):
     return len(ids)
 
 
+def skill_texts(tree, prefix=""):
+    """Use the validated bytes without traversing the source again."""
+    for name, value in tree.items():
+        if isinstance(value, dict):
+            yield from skill_texts(value, prefix + name + "/")
+        else:
+            yield prefix + name, value.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
 def skills(folder):
-    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-    roots = {p.name for p in (folder / "skills").iterdir() if p.is_dir()}
-    require(manifest["schema"] == 1, "unknown manifest schema")
-    require(sorted(manifest["skills"]) == sorted(roots) == sorted(manifest["directories"]),
-            "Skill list differs from directories")
+    roots = doctor.source_skills(folder.absolute())
     count = 0
-    for name in sorted(roots):
-        root = folder / "skills" / name
-        files = list(root.rglob("*"))
-        dirs = sorted(p.relative_to(root).as_posix() for p in files if p.is_dir())
-        require(dirs == sorted(manifest["directories"][name]), f"directories: {name}")
-        entry = root / "SKILL.md"
-        text = entry.read_text(encoding="utf-8")
-        header = text.split("---\n", 2)
+    for name, tree in roots.items():
+        files = dict(skill_texts(tree))
+        header = files["SKILL.md"].split("---\n", 2)
         require(len(header) == 3 and not header[0] and f"name: {name}" in header[1].splitlines()
                 and re.search(r"^description: [^\s]", header[1], re.M), f"header: {name}")
         routes = set()
-        for page in root.rglob("*.md"):
-            for link in re.findall(r"\]\(([^)\s]+)\)", page.read_text(encoding="utf-8")):
+        for page, text in files.items():
+            if not page.endswith(".md"):
+                continue
+            for link in re.findall(r"\]\(([^)\s]+)\)", text):
                 if link.startswith(("https://", "http://", "#")):
                     continue
-                target = (page.parent / link.split("#")[0]).resolve()
-                require(root.resolve() in target.parents and target.is_file(),
-                        f"invalid Skill link: {page} -> {link}")
-                if page == entry:
+                relative = unquote(link).partition("#")[0]
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(page), relative))
+                require(target in files, f"invalid Skill link: {name}/{page} -> {link}")
+                if page == "SKILL.md":
                     routes.add(target)
-        ui = (root / "agents" / "openai.yaml").read_text(encoding="utf-8")
+        ui = files["agents/openai.yaml"]
         require("display_name:" in ui and "allow_implicit_invocation: true" in ui, f"discovery: {name}")
-        guides = {p.resolve() for p in (root / "playbooks").rglob("*.md")}
+        guides = {p for p in files if p.startswith("playbooks/")}
         require(guides and guides <= routes, f"unlinked playbook: {name} {guides - routes}")
         count += len(guides)
     return len(roots), count
@@ -111,9 +120,11 @@ AUTHORITY = (
     "- **Discuss and draft.** No deliberate downloads, file writes, backups, installs or write-producing tests. Incidental host logs and caches are fine.",
     "- **Execute.** Only `/do` or `/實作` opens execution for the stated scope. Assent, typos and unknown tokens never grant it. Cancelled, completed or materially different tasks carry no authority forward.",
     "- **Awaiting clarification.** While blocked, continue independent work within scope. An answer unblocks the same authorized task without another `/do`. It cannot undo a suspension.",
-    "- **Suspended.** Stop writes on discussion intent, a pause or a possible permission error. After suspension or in a new chat require a fresh `/do` to write. A handoff carries facts only. Obvious brevity or clarification typos may guide discussion.",
-    "- **Local commit.** During `/do` commit only on a current user request or a project-specific automatic commit policy explicitly adopted by the user. A repository instruction alone is insufficient. If adoption is uncertain, finish authorized edits and verification without committing. Explicit exclusions win. Automatic commits also require initially clean task paths and a verified milestone.",
-    "- **Push.** Require separate explicit authorization. Confirm destination, visibility, outgoing range and sensitive content. Follow branch and CI rules. Recheck after hooks or integration. Read back the remote ref and commit before claiming success or retrying. Check CI separately and verify requested releases at the download destination.",
+    "- **Progress.** A plain status question preserves scope. Check live evidence, answer briefly and continue authorized work.",
+    "- **Suspended.** On a pause, discussion or draft switch, or possible permission error, stop new writes. Notify active workers, confirm they stopped or report uncertainty, and reconcile in-flight effects. After suspension or in a new chat require a fresh `/do` to write. Handoffs carry facts only.",
+    "- **Stage.** Leave the index unchanged unless staging was requested or is needed for an authorized commit. Stage only attributable changes. Preserve existing staged work.",
+    "- **Local commit.** During `/do` require a current request or a project-specific policy explicitly adopted by the user. A repository instruction alone is insufficient. If uncertain, finish edits and checks without committing. Exclusions win. Automatic commits require initially clean task paths and a verified milestone.",
+    "- **Push.** Require separate explicit authorization. Inspect destination, visibility, outgoing range and sensitive content. Follow branch and CI rules. Recheck after hooks or integration. Verify remote SHA before success or retry, CI separately and releases at download.",
 )
 
 

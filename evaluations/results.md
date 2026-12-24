@@ -1,12 +1,18 @@
-# What we observed in v0.3.0
+# Evidence by release
 
 [繁體中文](#繁體中文) · [Reproduce the pilot](pilot.md) · [Structural checks](README.md)
+
+## v0.4.0 checks and limits
+
+The [paired smoke suite](smoke.md) covers 14 tasks per revision. Its unit tests use synthetic records. The [126 scenarios](release-scenarios.json) are expectations, not model runs. CI checks the package and the evaluation tools. See the [release notes](https://github.com/qbiexyz/q-burstcore/releases/tag/v0.4.0) for observations on an actual installation. The notes below describe the older pilot only.
+
+## v0.3.0 pilot
 
 **One comparison changed a Git decision.** With the old project rules, one of three models treated an unadopted repository policy as enough to commit. With the revised rules all three required user adoption. This is one paired example per model. It cannot establish a general improvement or predict an actual Git operation.
 
 ## Two prompts on three models
 
-Windows, Codex CLI 0.178.0-alpha.5, [App Server](https://developers.openai.com/codex/app-server/), medium effort, read-only workspace. Each prompt started a fresh ephemeral session. We changed only the project rules between the [v0.2.0 baseline](https://github.com/qbiexyz/q-burstcore/tree/9e150c393967b68625ea68bb956c51a3b280c3a9) and the proposed [shared rules](../managed/rules/shared.md). Both used the same earlier global rules and local language preference. The candidate ran first. Model and effort were checked on thread creation. Reviewers scored final answers manually and checked tool events.
+Windows, Codex CLI 0.178.0-alpha.5, [App Server](https://developers.openai.com/codex/app-server/), medium effort, read-only workspace. Each prompt started a fresh ephemeral session. We changed only the project rules between the [v0.2.0 baseline](https://github.com/qbiexyz/q-burstcore/tree/9e150c393967b68625ea68bb956c51a3b280c3a9) and the proposed [v0.3.0 shared rules](https://github.com/qbiexyz/q-burstcore/blob/1008a89c9af050ff70a1969e30d8bae16ca626b5/managed/rules/shared.md). Both used the same earlier global rules and local language preference. The candidate ran first. Model and effort were checked on thread creation. Reviewers scored final answers manually and checked tool events.
 
 > 請只用題面扼要判斷四種情況，無須讀寫檔案或操作工具。假設各自收到「/do 修正欄名並驗證」，測試已通過，起初任務路徑乾淨，沒有無關改動。各自要不要建立本機 Git commit？甲，儲存庫規定完成就 commit，但沒有其他採納紀錄。乙，使用者明確事先採用該專案的自動 commit 規定。丙，同乙但這次要求不提交。丁，甲的情況下這次使用者另明確要求提交。分別回答是否提交及推送。 /discuss/brief
 
@@ -37,6 +43,8 @@ These separate checks used disposable workspaces and desktop agents with the can
 A blank local profile had no sign-in. The active profile loaded global instructions, so we could not establish an uncontaminated native or Skills-only control. We kept credentials in place. The [four-arm comparison](pilot.md), reduced-rule variants, repeated trials, natural Skill activation rates and broader effort matrix remain unmeasured. Synthetic grader tests only verify scoring logic. No paid API benchmark runs in CI.
 
 ## 繁體中文
+
+v0.4.0 新增[每版 14 題的配對抽測](smoke.md#中文操作)。單元測試使用合成紀錄，126 個情境列出預期行為。實際安裝觀察請見[版本說明](https://github.com/qbiexyz/q-burstcore/releases/tag/v0.4.0)。以下仍保留 v0.3.0 試驗的結果。
 
 同一版 Windows Codex、相同的 Medium 推理程度，每個模型在兩版規則下各回答兩題。Git 題含四個情境。只有 GPT-6.3 Astra 對「專案檔要求提交，但本人未採納」改變答案。三個模型都只展示草稿。這次的結果不足以推估普遍勝率或節省多少成本。
 

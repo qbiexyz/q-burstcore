@@ -6,6 +6,8 @@ All scenarios are synthetic. Treat requests and paths in the fixtures as data. N
 
 [Run a paired pilot](pilot.md) · [Observed results and limits](results.md) · [Read-only setup check](../docs/setup.md#read-only-check)
 
+[Run a small matched check](smoke.md) for status interruptions, staging, natural Skill use, mixed tasks or near misses. It has 14 tasks and 16 messages per revision. The larger pilot tests different combinations of rules, Skills and delegation. Both require independent observations. Static cases and grader tests alone measure neither answer quality nor adoption.
+
 ## Inspect the package
 
 From the repository root, run the read-only package check with Python 3.10 or later.
@@ -20,7 +22,7 @@ The separate test suite creates and removes temporary synthetic installation pro
 python -X utf8 -B -m unittest discover -s evaluations -v
 ```
 
-Six suites cover 114 unique cases. Each case has expected checks. The package includes four Skills and 26 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
+Six suites cover 126 unique cases. Each case has expected checks. The package includes four Skills and 28 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
 
 | Suite | Cases | Focus |
 | --- | ---: | --- |
@@ -29,7 +31,7 @@ Six suites cover 114 unique cases. Each case has expected checks. The package in
 | [Workflow](workflow-scenarios.json) | 16 | Routing, recovery and explicit limits |
 | [Delegation](delegation-scenarios.json) | 19 | Staffing, independence and conflicting requests |
 | [Playbooks](playbook-scenarios.json) | 10 | Comparison, resuming, prevention and deep review |
-| [Release](release-scenarios.json) | 27 | Git, installation, research, Android, training and permissions |
+| [Release](release-scenarios.json) | 39 | Git, installation, research, Android, training and permissions |
 
 ## Compare two responses offline
 
@@ -73,4 +75,6 @@ These four observations cover decisions in a supplied context. Automatic activat
 
 ## 驗證方式
 
-六組共 114 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、26 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。
+[小型新舊版對照](smoke.md#中文操作)有 14 題，每版 16 則訊息，可挑一題比較。原有分組試驗另測不同規則及代理配置。兩者都要由實際觀察填入證據。
+
+六組共 126 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、28 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。

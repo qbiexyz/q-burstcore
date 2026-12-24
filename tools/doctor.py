@@ -16,66 +16,117 @@ UNSAFE = "unreadable or unsafe"
 def kind(path):
     """Check ancestors before opening files. Reject links and Windows reparse points."""
     if not path.is_absolute() or ".." in path.parts or path.drive.startswith("\\\\"):
-        raise ValueError
+        raise ValueError("unsafe path")
     for item in (*reversed(path.parents), path):
         try:
             info = item.lstat()
         except FileNotFoundError:
             return "absent"
         if getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
-            raise ValueError
+            raise ValueError("unsafe reparse point")
         if stat.S_ISDIR(info.st_mode):
             continue
         if item == path and stat.S_ISREG(info.st_mode) and info.st_nlink == 1:
             return "file"
-        raise ValueError
+        raise ValueError("unsafe link or file type")
     return "directory"
 
 
 def read(path):
     if kind(path) != "file" or path.stat().st_size > 1024 * 1024:
-        raise ValueError
+        raise ValueError("missing, invalid or oversized file")
     return path.read_text(encoding="utf-8-sig").strip()
 
 
-def snapshot(folder, expected=None):
-    """Only read corresponding package files. Extra entries already prove drift."""
+class LayoutError(ValueError):
+    """Keep details for the package check. Doctor prints only the reason."""
+
+    def __init__(self, reason, entry):
+        super().__init__(f"{reason}: {entry!r}")
+        self.reason = reason
+
+
+def listed(values, pattern, field):
+    if (not isinstance(values, list) or not values
+            or any(not isinstance(value, str) or not re.fullmatch(pattern, value) for value in values)
+            or len(set(values)) != len(values)):
+        raise LayoutError("invalid or duplicate Skill manifest entries", field)
+    return values
+
+
+def skill_layout(manifest):
+    """Build an exact tree in memory. Never open a path supplied by the manifest."""
+    if not isinstance(manifest, dict) or type(manifest.get("schema")) is not int or manifest["schema"] != 1:
+        raise LayoutError("invalid Skill manifest schema", "schema")
+    names = listed(manifest.get("skills"), r"q-[a-z]+-work", "skills")
+    for key in ("directories", "files"):
+        if not isinstance(manifest.get(key), dict) or set(manifest[key]) != set(names):
+            raise LayoutError("incomplete Skill manifest", key)
+    layout = {}
+    for name in names:
+        dirs = listed(manifest["directories"][name], r"[a-z0-9-]+(?:/[a-z0-9-]+)*", f"directories/{name}")
+        files = listed(manifest["files"][name],
+                       r"SKILL\.md|agents/openai\.yaml|(?:playbooks|references)/(?:[a-z0-9-]+/)*[a-z0-9-]+\.md",
+                       f"files/{name}")
+        if not {"SKILL.md", "agents/openai.yaml"} <= set(files) or not any(
+                path.startswith("playbooks/") for path in files):
+            raise LayoutError("missing required Skill manifest entries", name)
+        nodes = {"": {}}
+        for path in sorted(dirs + files):
+            parent, _, leaf = path.rpartition("/")
+            if parent not in nodes:
+                raise LayoutError("undeclared Skill directory", parent)
+            if path in dirs:
+                nodes[parent][leaf] = nodes[path] = {}
+            else:
+                nodes[parent][leaf] = None
+        layout[name] = nodes[""]
+    return layout
+
+
+def snapshot(folder, expected, prefix=""):
+    """Compare exact names and kinds before reading corresponding files."""
     if kind(folder) != "directory":
-        raise ValueError
+        raise LayoutError("expected Skill directory", prefix)
     entries = {p.name: p for p in folder.iterdir()}
-    if expected is not None and entries.keys() != expected.keys():
-        return None
+    if missing := expected.keys() - entries.keys():
+        raise LayoutError("missing Skill entry", prefix + min(missing))
+    if extra := entries.keys() - expected.keys():
+        raise LayoutError("unexpected Skill entry", prefix + min(extra))
     result = {}
-    for name, path in entries.items():
-        original = expected[name] if expected is not None else None
-        if kind(path) == "directory":
-            if isinstance(original, bytes):
-                return None
-            result[name] = snapshot(path, original)
-        elif path.suffix == ".md" or name == "openai.yaml":
-            if isinstance(original, dict):
-                return None
-            if path.stat().st_size > 1024 * 1024:
-                raise ValueError
-            result[name] = path.read_bytes()
-        else:
-            raise ValueError
+    for name, original in expected.items():
+        path = entries[name]
+        if isinstance(original, dict):
+            result[name] = snapshot(path, original, prefix + name + "/")
+            continue
+        if kind(path) != "file":
+            raise LayoutError("expected Skill file", prefix + name)
+        if path.stat().st_size > 1024 * 1024:
+            raise ValueError("oversized Skill file")
+        data = path.read_bytes()
+        if original is None:  # Manifest leaves are None. Live comparison leaves are bytes.
+            try:
+                content = data.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                raise LayoutError("invalid Skill encoding", prefix + name) from None
+            if not content.strip():
+                raise LayoutError("empty Skill file", prefix + name)
+        result[name] = data
     return result
+
+
+def source_skills(folder):
+    layout = skill_layout(json.loads(read(folder / "manifest.json")))
+    return snapshot(folder / "skills", layout)
 
 
 def source():
     version = json.loads(read(SOURCE / "plugin.json"))["version"]
-    names = json.loads(read(SOURCE / "manifest.json"))["skills"]
-    root = SOURCE / "skills"
-    if (not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
-            or not isinstance(names, list) or not names
-            or any(not re.fullmatch(r"q-[a-z]+-work", name) for name in names)
-            or kind(root) != "directory"
-            or sorted(names) != sorted(p.name for p in root.iterdir() if kind(p) == "directory")):
+    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError
-    skills = {name: snapshot(root / name) for name in names}
+    skills = source_skills(SOURCE)
     shared = read(SOURCE / "rules/shared.md")
-    if not shared or not all(tree.get("SKILL.md") for tree in skills.values()):
+    if not shared:
         raise ValueError
     return version, skills, shared
 
@@ -141,6 +192,8 @@ def skill_status(path, expected):
         if kind(path) == "absent":
             return "absent"
         return "match" if snapshot(path, expected) == expected else "drift"
+    except LayoutError:
+        return "drift"
     except (OSError, ValueError):
         return UNSAFE
 
@@ -200,6 +253,8 @@ def main():
         version, skills, shared = source()
         agents = ("codex", "opencode") if args.target == "all" else ("codex",)
         supplements = {agent: read(SOURCE / f"rules/{agent}.md") for agent in agents}
+    except LayoutError as error:
+        cli.error(f"invalid, incomplete or unsafe package source ({error.reason})")
     except (OSError, ValueError, TypeError, KeyError, RecursionError):
         cli.error("invalid, incomplete or unsafe package source")
     print(f"q-burstcore {version} source | read-only preview")

@@ -2,6 +2,19 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+## 0.4.0 · 2026-12-25
+
+**Keep work moving, preserve the boundary.** A plain status question keeps an active task going. A pause stops new writes and propagates to helpers. Reconcile in-flight effects before retrying. Editing alone leaves the Git index unchanged.
+
+- Keep the three modes, twelve modifiers and four Skill names. Use a smaller entry for each Skill and 28 playbooks, including [computational reports](managed/skills/q-data-work/playbooks/reports.md) and [evidence updates](managed/skills/q-research-work/playbooks/refresh.md).
+- Separate design feedback from technical inspection, device and browser journeys from screenshots, and confirmed work from permission to retry.
+- Align Doctor and package validation with the manifest's file inventory. When maintaining a fork, list each Skill file before validating. Existing installs require no account changes.
+- [Compare small old/new samples](evaluations/smoke.md) with task outcome, authorization, activation and cost kept separate. The original [pilot](evaluations/pilot.md) is still available.
+
+### 本版重點
+
+查進度可繼續原工作，明確暫停時同步通知子代理。只修檔不動暫存區。四個 Skills 維持原名，新增 QMD 報告與研究更新流程，補強跨領域分工、介面驗收和重試判斷。套件與 Doctor 共用檔案清單，另附小型新舊版對照工具。詳見[實戰指南](docs/cookbook.zh-TW.md)與[驗收方式](evaluations/smoke.md#中文操作)。
+
 ## 0.3.0 · 2026-12-15
 
 **Discuss. Draft. Do.** A repository asking for commits no longer qualifies on its own. Automatic local commits require explicit user adoption for that project, initially clean task paths and a verified milestone. Current exclusions take precedence. Push still needs separate authorization.

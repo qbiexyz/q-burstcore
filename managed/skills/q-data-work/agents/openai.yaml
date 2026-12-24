@@ -1,5 +1,5 @@
 interface:
   display_name: "Q Data Work"
-  short_description: "Data integrity, statistics, ML and deep learning"
+  short_description: "Data checks, SQL, reports, statistics and model runs"
 policy:
   allow_implicit_invocation: true

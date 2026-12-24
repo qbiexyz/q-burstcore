@@ -16,7 +16,7 @@ Use the [repeatable run safeguards](../references/changes.md) when results, sett
 
 **Example**
 
-Of 100 expected units, 92 have valid results, five were never submitted and three timed out after submission. Only five are confirmed pending. The number of billable calls remains unknown without billing evidence.
+Of 100 expected units, 92 have valid results, five were never submitted and three timed out after submission. Five are confirmed unsent. Without authority for paid requests, zero new submissions are authorized. The three uncertain calls need reconciliation, even if a retry budget exists. Check billing evidence separately.
 
 Reconcile every expected key to one outcome. Verify the combined output for gaps, duplicate effects and protected periods. Report recovered, newly processed, skipped, failed and unresolved counts separately. Claim completion only when all required units are verified.
 

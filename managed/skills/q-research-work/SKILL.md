@@ -1,17 +1,15 @@
 ---
 name: q-research-work
-description: Plan research, review literature, check citations and weigh conflicting evidence or technical alternatives. Skip routine lookups and simple choices.
+description: Verify claims, refresh sources, plan studies, review literature or compare tools and conflicting evidence. Skip routine lookups, translations and simple choices.
 metadata:
-  short-description: Research design, literature, fact-checking and comparisons
+  short-description: Evidence, citations, research updates and fair comparisons
 ---
 
 # Q Research Work
 
-Frame the decision, audience, scope and time range within the active mode. Use focused workflows for specialized production. Reuse established definitions and verified results.
+Start with the decision, audience, time range and uncertainty most likely to change the answer. Use the shortest path that resolves it. A request for research grants no installation, paid call, trial or publication rights.
 
-## Follow the question
-
-Start with the uncertainty that could reverse the recommendation. Choose the relevant route. Combine routes only when one leaves a specific question unanswered. Count independent datasets or trials separately from the number of reports. Preserve unique outcomes from overlapping samples.
+## Choose the question
 
 | Question | Approach |
 | --- | --- |
@@ -22,9 +20,6 @@ Start with the uncertainty that could reverse the recommendation. Choose the rel
 | Why do sources disagree? | [Evidence synthesis](playbooks/synthesis.md) |
 | Which option wins on matched evidence? | [Fair comparison and blind evaluation](playbooks/comparison.md) |
 | Would this tool work in our environment? | [Technology evaluation](playbooks/technology-evaluation.md) |
+| What changed since the previous review? | [Update evidence and recommendations](playbooks/refresh.md) |
 
-For a mixed request, separate what a paper reports from any local reanalysis. Reuse data checks for denominators, splits or refits and software checks for observed runtime behavior when available. A request to research a tool grants no installation, trial, paid call or publication rights.
-
-## Deliver
-
-Cite material claims near the supporting source. Give the conclusion, decisive tradeoff and unresolved limitations. Describe selection and search limits proportionately. Stop once evidence supports the decision or a specific gap remains after reasonable alternatives. Avoid exhaustive or systematic claims without the corresponding method. Use the reader's vocabulary and explain only the specialist terms needed to understand the result.
+Count independent observations separately from reports. For mixed work, research owns source claims, data analysis owns local estimates and engineering owns runtime observations. Reuse their evidence. Cite material conclusions near the primary source. State what remains uncertain and the smallest observation that could change the decision. Describe search limits proportionately. Avoid systematic claims without the corresponding method.

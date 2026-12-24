@@ -10,7 +10,7 @@
 | Turn a rough idea into a decision | [3 Clarify and go deeper](#clarify-and-go-deeper) → [4 From discussion to verification](#full-workflow) |
 | Change chats or computers, or recover interrupted work | [5 Switching chats](#switching-chats) |
 | Find an example like your own work | [6 Four everyday tasks](#four-everyday-tasks) → [7 Advanced examples](#advanced-examples) |
-| Look up a shortcut or troubleshoot a surprise | [Quick reference](#quick-reference) · [Common mistakes](#common-mistakes) |
+| Look up a shortcut or troubleshoot a surprise | [Interruptions and mixed tasks](#in-flight) · [Quick reference](#quick-reference) · [Common mistakes](#common-mistakes) |
 
 These examples assume Codex has loaded the shared rules. If you installed only the Skills, add the rules separately. To [try them without installing anything](../README.md#try-it-in-one-chat), paste the [shared rules](../managed/rules/shared.md) into a fresh chat as instructions. Then send an example in a separate message. Start with the fictional data below and save `/do` for a project you're ready to change.
 
@@ -63,7 +63,7 @@ Shortcuts are conversation conventions. Your environment controls tool access an
 
 | What you need | Try this |
 | --- | --- |
-| A quick update | What's blocking progress? Include the last reliable log entry and the next step. `/discuss/brief` |
+| A quick update | What's blocking progress? Include the last verified step and keep going. `/brief` |
 | Resolve ambiguity | Refunds need to come out of the monthly report. Check existing rules first and ask only about decisions that change the numbers. `/discuss/clarify` |
 | Find a blind spot | I plan to rank bestsellers by units sold. When could that mislead me? `/discuss/challenge` |
 | Choose an approach | Compare a full rebuild with updating changed rows only. Use the same data volume and account for maintenance costs. `/discuss/compare` |
@@ -245,6 +245,47 @@ redesign. /discuss/challenge
 
 One option gives the current book title more contrast. A bolder option makes the last page read the centerpiece of the home screen. With the same content and screen size, can readers find the right book and their progress? A screenshot supports layout observations. The interaction still needs testing. [Inspect the design](../managed/skills/q-design-work/playbooks/inspection.md)
 
+<a name="in-flight"></a>
+
+## Check progress without pausing
+
+While an authorized task is running, choose the message that matches your intent. You can use plain language.
+
+| Goal | Message | What should happen |
+| --- | --- | --- |
+| Check progress | Where are we? Give me the last verified result and keep going. /brief | Check current evidence. Keep the same scope and continue. |
+| Answer the pending question | Use CSV and keep the column order. | Complete the authorized export if this was the only missing choice. |
+| Stop writes | Pause and discuss the unexpected totals. /discuss | Stop scheduling writes. Notify helpers, confirm they stopped and check pending effects. Report any uncertainty. |
+| Resume | Recheck what landed, then finish only the missing exports. /do/resume | Reuse verified results. Isolate unknown outcomes before any retry. |
+
+A stale log alone cannot tell you whether a worker is running. For a new chat, check the handoff and current files first. A status question there grants no new authority.
+
+### One task, several checks
+
+> The report compares 11 days with a full month. Check the denominator and redesign the mobile ranking. Keep formulas and source data intact. /discuss/deep/brief
+
+Start with the disputed comparison. Decide whether the user means an absolute loss or a percentage. Check an equal window, a tie and a zero baseline. Design can then check whether the period and largest drop are visible without hover. Only an interactive test can establish whether clearing a filter restores the original ranking. One owner combines the evidence.
+
+### Keep a refresh small
+
+> The only change is a figure caption in the QMD. Check which steps a render would run. Do not refit or contact any service. /discuss
+
+Compare this with a changed input table. A frozen report may still show old numbers. Ask for the earliest invalid step, the evidence for reuse and protected results. See [report dependencies](../managed/skills/q-data-work/playbooks/reports.md).
+
+> Revisit the sources behind last quarter's recommendation. List only changed claims, contrary evidence and any decision that should change. /discuss/compare
+
+Use [evidence refresh](../managed/skills/q-research-work/playbooks/refresh.md) to separate a changed release from a new article describing old data. Preserve the earlier decision if the new evidence is immaterial.
+
+### Verify delivery without taking the next step
+
+> A is already staged. Fix the export in B, verify it, and leave the index and history intact. /do/verify
+
+The expected result is a verified edit to B. A remains staged. For a standalone staging request, only the intended changes join the index. A commit, push or release has its own authorization boundary.
+
+> Compare the before and after screens with large text. Then open an item, go back and check the scroll position on the installed build. /do/verify
+
+Use the same screen state for both images. Verify the return journey separately. Report any device or build that could not be tested. Verification alone grants no repair.
+
 ## Advanced examples
 
 **7 · Specify how to delegate when the distinction matters.** For routine work you can let the agent decide. Delegation depends on host and tool support.
@@ -321,7 +362,7 @@ Choose one mode. Modifiers alone inherit the current mode. Without a mode, the d
 
 | Modifier | What it adds | Example |
 | --- | --- | --- |
-| `/brief` · `/簡短` | Short reply with evidence | What's blocked? Cite the key log entry. `/discuss/brief` |
+| `/brief` · `/簡短` | Short reply with evidence | What's blocked? Include the evidence and continue. `/brief` |
 | `/clarify` · `/釐清` | Resolve material decisions | Which month gets the refund? Check before asking. `/discuss/clarify` |
 | `/deep` · `/深入` | Investigate alternatives | Could a retry across midnight change the result? `/discuss/deep` |
 | `/challenge` · `/挑戰` | Find counterexamples | Which orders could this rule drop by mistake? `/discuss/challenge` |

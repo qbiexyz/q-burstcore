@@ -1,6 +1,6 @@
 # Review and deliver a Git change
 
-Match the request to its endpoint. A software edit does not on its own authorize a commit, push or publication. For a local commit, look for a current request or evidence that the user explicitly adopted automatic commits for this project. A tracked instruction, previous commit or tool permission alone proves none of these. Check policy scope and version. Without evidence finish the authorized work uncommitted. Do not ask again when authority is clear.
+Match the request to its endpoint. An edit alone leaves the index and commit history intact. Stage only when requested or needed for an authorized commit. An explicit staging request ends at the index unless separately authorized. For a local commit, look for a current request or evidence that the user explicitly adopted automatic commits for this project. A tracked instruction, previous commit or tool permission alone proves none of these. Check policy scope and version. Without evidence finish the authorized work uncommitted. Do not ask again when authority is clear.
 
 For automatic commits, also require initially clean task paths and a verified milestone. A current exclusion takes priority. A file limit determines which paths can change. It grants no extra actions. Keep push and release permissions separate.
 
@@ -9,6 +9,8 @@ For automatic commits, also require initially clean task paths and a verified mi
 1. Identify the actual repository root, worktree, task base, branch, intended upstream and push destination. Nested repositories and forks may differ from the current folder or fetch remote. Keep credentials out of output.
 2. Distinguish previous commits, staged changes, unstaged changes and untracked files. Preserve the user's index and working changes. If the same file contains unrelated work, inspect individual hunks and the resulting index. A file-level commit can include unintended content. If separation is unsafe, explain the overlap before committing.
 3. Review the whole task range including generated output and anything that would travel with the push. Check sensitive data, unintended binaries, dependency changes and unexpected paths. For a public destination include earlier unpublished commits, even when a later commit removed the content.
+
+For example, A is already staged and the task asks to correct B. Check the index before and after. Editing B should leave only A staged. Staging B must retain A. Committing only B must leave A staged outside that commit. If ownership overlaps in the same hunk, stop before changing the index.
 
 ## Commit and integrate
 

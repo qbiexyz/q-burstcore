@@ -191,3 +191,16 @@ class Doctor(unittest.TestCase):
             self.check(2)
         self.assertEqual(stopped.exception.code, 2)
         self.assertNotIn("private-", error.getvalue())
+
+    def test_unlisted_package_file_stops_preview_without_disclosing_names(self):
+        source = self.home / "private-source"
+        shutil.copytree(PACKAGE, source)
+        (source / "skills" / NAME / "private-extra.md").write_bytes(b"private-notes")
+        error = io.StringIO()
+        with patch.object(doctor, "SOURCE", source), contextlib.redirect_stderr(error), \
+                self.assertRaises(SystemExit) as stopped:
+            self.check(2)
+        self.assertEqual(stopped.exception.code, 2)
+        self.assertIn("unexpected Skill entry", error.getvalue())
+        self.assertNotIn("private-", error.getvalue())
+        self.assertNotIn(str(source), error.getvalue())

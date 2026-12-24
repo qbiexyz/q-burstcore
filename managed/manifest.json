@@ -20,6 +20,68 @@
       "references"
     ]
   },
+  "files": {
+    "q-data-work": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "playbooks/database.md",
+      "playbooks/deep-learning.md",
+      "playbooks/experiments.md",
+      "playbooks/explore.md",
+      "playbooks/files.md",
+      "playbooks/machine-learning.md",
+      "playbooks/models.md",
+      "playbooks/recovery.md",
+      "playbooks/reports.md",
+      "playbooks/statistics.md",
+      "references/changes.md",
+      "references/evaluation.md",
+      "references/sql.md"
+    ],
+    "q-design-work": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "playbooks/inspection.md",
+      "playbooks/redesign.md",
+      "playbooks/visual-parity.md",
+      "references/android.md",
+      "references/charts.md",
+      "references/critique.md",
+      "references/dashboards.md",
+      "references/direction.md",
+      "references/documents-and-graphics.md",
+      "references/interaction.md",
+      "references/presentations.md",
+      "references/sources.md",
+      "references/spreadsheets.md",
+      "references/web.md",
+      "references/websites.md"
+    ],
+    "q-research-work": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "playbooks/claim-verification.md",
+      "playbooks/comparison.md",
+      "playbooks/critical-appraisal.md",
+      "playbooks/literature-review.md",
+      "playbooks/refresh.md",
+      "playbooks/research-planning.md",
+      "playbooks/synthesis.md",
+      "playbooks/technology-evaluation.md"
+    ],
+    "q-software-work": [
+      "SKILL.md",
+      "agents/openai.yaml",
+      "playbooks/android.md",
+      "playbooks/changes.md",
+      "playbooks/checks.md",
+      "playbooks/delivery.md",
+      "playbooks/diagnosis.md",
+      "playbooks/git.md",
+      "playbooks/performance.md",
+      "references/reliability.md"
+    ]
+  },
   "schema": 1,
   "skills": [
     "q-data-work",

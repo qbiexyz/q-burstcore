@@ -17,6 +17,17 @@ The [MIT license](../LICENSE) covers this project's own material. The external p
 | How do people install the Skills? | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) | Offer one plugin or standalone folders, with a separate choice for shared rules. |
 | What belongs in an account? | [ChatGPT personalization](https://openai.com/academy/personalization/), [Dot controls](https://learn.chatgpt.com/docs/dots/controls) | Separate writing preferences, task instructions and approval controls. |
 
+## What informed 0.4.0
+
+| Decision | Source and limits |
+| --- | --- |
+| Start small and expand by task | [OpenAI on routing](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), [OpenSpec 2.4.2](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.4.2) and [Superpowers 7.1.0](https://github.com/obra/superpowers/releases/tag/v7.1.0). Keep local edits small. Check the [current CLI's initial Skill list](https://learn.chatgpt.com/docs/build-skills) before blaming a description. |
+| Keep a short decision trail | pstack's [Show Me Your Work](https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md) and [no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md) informed handoffs and paired comparisons. No automatic log files or extra providers. |
+| Compare results and routing separately | [Agent Skills evaluation](https://agentskills.io/skill-creation/evaluating-skills), [SkillsBench](https://arxiv.org/abs/2602.12670) and [downstream utility](https://arxiv.org/abs/2610.08875). The studies share tasks, and results can change with the host. |
+| Bound the cost of a refresh | [Quarto](https://quarto.org/docs/projects/code-execution.html), [targets](https://docs.ropensci.org/tarchetypes/reference/tar_quarto.html) and [Pointblank](https://posit-dev.github.io/pointblank/reference/compare.html). Borrow dependency and comparison checks without requiring the packages. |
+| Verify the actual surface | [Impeccable](https://github.com/pbakaus/impeccable), [Google DESIGN.md](https://github.com/google-labs-code/design.md), [Compose screenshot tests](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites) and [Playwright](https://github.com/microsoft/playwright-cli). A rendered frame has different evidence from an interaction. |
+| Check distribution identity | [Vercel source advisory](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh). Check the actual publisher and bundled files before installation. |
+
 ## Changes evaluated in 0.3.0
 
 The [GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra#prompting-best-practices) motivates testing removed instructions on matched tasks. We separate [event evidence](https://developers.openai.com/codex/noninteractive/) from answer quality, using [App Server](https://developers.openai.com/codex/app-server/) for small probes. The [OpenCode fallback rules](https://opencode.ai/docs/instructions/#claudemd-fallback) inform the install preview. [GitHub Releases](https://docs.github.com/en/rest/releases/releases) are verified separately from a Git push.

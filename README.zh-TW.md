@@ -1,6 +1,6 @@
 # q-burstcore
 
-**Discuss. Draft. Do.**　[English](README.md) · [v0.3.0 更新](CHANGELOG.md) · [實測結果](evaluations/results.md#繁體中文) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[English](README.md) · [v0.4.0 更新](CHANGELOG.md) · [實測結果](evaluations/results.md#繁體中文) · [MIT](LICENSE)
 
 讓 Codex 知道這次要討論、先看草稿，還是直接動手。另有四個選用的 Skills，分別協助你寫程式、核對資料、檢視設計和查證研究。
 
@@ -14,7 +14,7 @@
 
 > 一批 100 筆的付費請求，92 筆已有有效結果，5 筆沒送出，3 筆送出後逾時。可以確定還有幾筆待送？ /discuss/brief
 
-**確定待送的只有 5 筆。** 其餘 3 筆要先查回執，才能判斷是否需要重送。好答案會保留 92 筆成果，並區分待送和結果不明的項目。這一步不會要求執行任何請求。[查看批次復原流程](managed/skills/q-data-work/playbooks/recovery.md)
+**5 筆確定未送，這輪獲准送出的有 0 筆。** 其餘 3 筆要先查回執，才能判斷是否需要重送。好答案會保留 92 筆成果，並區分待送和結果不明的項目。這一步不會要求執行任何請求。[查看批次復原流程](managed/skills/q-data-work/playbooks/recovery.md)
 
 **這題適合體驗。** 光看題目也能答對。想確認安裝狀態，可先用[唯讀檢查](docs/setup.md#唯讀檢查)，再開新對話核對實際載入。[查看行為實測與限制](evaluations/results.md#繁體中文)
 
@@ -76,7 +76,7 @@
 
 ## 需要多查一步時，加一個 Skill
 
-四個選用的 Skills 共連到 **26 份工作流程（playbooks）**。挑適合手上工作的 Skill，就能替原有工具補上關鍵提問與檢查。
+四個選用的 Skills 共連到 **28 份工作流程（playbooks）**。挑適合手上工作的 Skill，就能替原有工具補上關鍵提問與檢查。
 
 | Skill | 值得多問的一句話 | 工作流程範例 |
 | --- | --- | --- |
@@ -85,15 +85,17 @@
 | [q-software-work](managed/skills/q-software-work/SKILL.md) | 下次重試又出錯，哪個測試能抓到？ | [專案檢查](managed/skills/q-software-work/playbooks/checks.md) |
 | [q-research-work](managed/skills/q-research-work/SKILL.md) | 換成相同輸入，速度較快的方案還會勝出嗎？ | [公平比較](managed/skills/q-research-work/playbooks/comparison.md) |
 
+同一份儀表板，查數字時先核對資料，改版時先看閱讀任務。只有兩種問題都存在才合併檢查。查看[混合工作與進度問法](docs/cookbook.zh-TW.md#in-flight)和[新舊版抽測](evaluations/smoke.md#中文操作)。
+
 ## 各平台支援範圍
 
 | 平台 | 可選內容 | 驗證範圍 |
 | --- | --- | --- |
-| Codex | 共用規則、獨立 Skills 或[單一外掛](docs/plugin.md#繁體中文) | [Windows 行為抽測](evaluations/results.md#繁體中文)與[三平台套件檢查](.github/workflows/check.yml) |
+| Codex | 共用規則、獨立 Skills 或[單一外掛](docs/plugin.md#繁體中文) | [Windows 證據與限制](evaluations/results.md#繁體中文)與[三平台套件檢查](.github/workflows/check.yml) |
 | OpenCode | [手動合併規則](docs/setup.md#只裝規則) | 已列出後備指示的檢查方式，尚未實機驗證。 |
 | ChatGPT、Dot | 手動貼上的偏好範本 | 各平台分別設定，行動權限由平台控制。 |
 
-**Git 提交**　只有本人當次要求，或已明確採納該專案的自動提交政策且條件成立時，才可本機提交。專案檔單方面要求並不足夠。推送另需授權。[查看交接與提交情境](evaluations/pilot.md#中文操作)
+**Git 提交**　只要求修改或驗證時，暫存區維持原狀。只有本人當次要求，或已明確採納該專案的自動提交政策且條件成立時，才可本機提交。專案檔單方面要求並不足夠。推送另需授權。[查看交接與提交情境](evaluations/pilot.md#中文操作)
 
 ## ChatGPT 與 Dot
 

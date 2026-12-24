@@ -1,5 +1,5 @@
 interface:
   display_name: "Q Research Work"
-  short_description: "Research design, literature, fact-checking and comparisons"
+  short_description: "Evidence, citations, research updates and fair comparisons"
 policy:
   allow_implicit_invocation: true

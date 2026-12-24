@@ -1,5 +1,5 @@
 interface:
   display_name: "Q Software Work"
-  short_description: "Software changes, debugging, performance and Git delivery"
+  short_description: "Code, debugging, device checks and verified delivery"
 policy:
   allow_implicit_invocation: true

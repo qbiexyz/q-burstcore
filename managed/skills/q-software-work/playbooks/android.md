@@ -8,6 +8,12 @@ Use only the branch relevant to the request. Keep project-specific build variant
 - Start from a known screen and follow one complete action through visible controls. Use a stable semantic target when possible. Confirm the resulting state and one adjacent case such as returning with Back or reopening after interruption. Distinguish configuration change, activity recreation and process restart when persistence matters.
 - If the build or device cannot be exercised, describe exactly which checks remain open. A screenshot can show clipping but cannot establish navigation or restored state.
 
+## Match the proof to the risk
+
+- For clipping, compare the same content, theme, font scale and viewport. Inspect the diff before updating a baseline. Check the existing Android Gradle Plugin and test setup before choosing [Compose screenshot testing](https://developer.android.com/studio/preview/compose-screenshot-testing-with-testsuites). Keep build upgrades separate.
+- For navigation, exercise a visible control, go back and check the restored selection and scroll anchor. For a persistence claim, relaunch the app. A project using [Maestro](https://docs.maestro.dev/get-started/supported-platform/android/jetpack) can reuse its existing flows.
+- For a system picker, permission dialog or another app, check cancellation as well as success on the intended build. [UI Automator](https://developer.android.com/training/testing/other-components/ui-automator) is one option. Do not infer physical device behavior from emulator evidence alone.
+
 ## Diagnose performance
 
 1. Fix the build type, device, refresh rate, input, cache state and action boundaries. Prefer a representative release-like build configured for the measurement. Separate diagnostic captures from benchmark runs.

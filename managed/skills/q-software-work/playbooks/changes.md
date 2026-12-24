@@ -8,6 +8,18 @@ Challenge the assumption behind the most consequential guarantee in a controlled
 
 Keep coupled edits together. For permitted parallel edits, separate ownership by interface and agree on the check that exercises both sides after integration.
 
+## Resolve an architecture choice
+
+For changes spanning modules, trace one input from caller to storage and back. Name the owner of the invariant, the contract other modules observe, and how an older consumer behaves during rollout. Compare the smallest fix with a change at the shared boundary. Prefer the latter when it eliminates repeat failures without forcing an unapproved migration.
+
+For long work, retain the decision, rejected option, decisive evidence and reversal condition in the handoff. Example: keep a wire field unchanged because the previous app still reads it. Reconsider after the oldest supported reader is verified. Record in a project file only on request.
+
+## Verify browser behavior
+
+For a web change, use the project's existing browser tests or a permitted isolated session. Reproduce the journey on the affected build with safe data. Prefer stable roles and labels. Assert the visible outcome after interaction and after reload or back navigation when persistence matters. Try a nearby failure such as a timeout. Check the resulting write count separately. Redact screenshots, network records and session state.
+
+A recording can help build a repeatable check. When test edits are authorized, add assertions that fail on the original defect. If a browser is unavailable, name the remaining gap. See [Playwright CLI](https://github.com/microsoft/playwright-cli) and [DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) for optional approaches.
+
 ## Add a feature
 
 If a design choice depends on an observable difference, identify the smallest experiment that could change the choice. For example, replay a delayed response against one control to compare a disabled button with a cancellable request. Within an authorized implementation use an isolated prototype with synthetic data. Define what would disqualify each option and keep prototype dependencies out of the delivered change. In planning, describe the test and the unresolved question.

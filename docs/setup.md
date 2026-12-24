@@ -43,6 +43,8 @@ It prints the checkout version, global rule candidates, overlay status, and per-
 - Exit `0` includes absent optional items. Exit `1` means review differences, possible duplicates or incomplete checks. Exit `2` indicates invalid arguments or package input. Back up and investigate before any replacement.
 - No writes, network calls, account settings or credential files. Output omits personal text and absolute paths. Links, unsafe paths and large files can prevent comparison. Project instructions, other Skill locations and runtime loading require separate checks.
 
+**Source inventory.** Doctor and the package check use the same [manifest](../managed/manifest.json) for all Skill files and directories. An extra file in the source, a missing reference or a changed file type requires review. Doctor reports invalid source with exit code 2. An unexpected local file is drift. Preserve it while investigating.
+
 ### Verify or undo
 
 Open a fresh session without pasting rules. Ask which modes apply and try the [chat example](../README.md#try-it-in-one-chat) if you installed rules. For Skills, check the list, try one relevant task and one that should skip the Skill, and inspect actual file reads when available. For manual updates compare the new source with local changes before merging. To undo, retain subsequent edits and restore only selected items from backup. [Plugin updates and removal](plugin.md#update-or-remove) use the plugin manager.
@@ -91,6 +93,8 @@ python -X utf8 -B tools/doctor.py
 - 預設參考 `CODEX_HOME`、`OPENCODE_CONFIG_DIR`、`XDG_CONFIG_HOME` 與 `LOCALAPPDATA` 下的 [Windows 私人目錄](managed.md#私人紀錄)。實際設定仍需在工具內確認。
 - 結束碼 `0` 包含尚未安裝的選用項目。`1` 表示有差異、疑似重複或檢查不完整。`2` 表示參數或套件來源有誤。替換前先備份、釐清差異。
 - 全程不寫入、不連網，不讀取帳號設定或憑證檔。輸出省略私人文字與絕對路徑。遇到連結、不安全的路徑或大型檔案可能無法比對。專案指示、其他 Skill 位置與執行時載入情況需另查。
+
+**來源清單**　Doctor 與套件檢查共用 [manifest](../managed/manifest.json) 的檔案和目錄清單。來源多檔、缺少參考檔或類型錯誤時，先檢查來源。Doctor 對無效來源回傳 2。本機目標多出的檔案則屬差異，先保留再查原因。
 
 ### 驗證或還原
 

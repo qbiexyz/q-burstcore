@@ -1,6 +1,6 @@
 # q-burstcore
 
-**Discuss. Draft. Do.**　[繁體中文](README.zh-TW.md) · [v0.3.0 changes](CHANGELOG.md) · [Observed results](evaluations/results.md) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[繁體中文](README.zh-TW.md) · [v0.4.0 changes](CHANGELOG.md) · [Observed results](evaluations/results.md) · [MIT](LICENSE)
 
 Decide how far Codex should go. Discuss a problem, preview a draft or authorize a change. Four optional Skills add checks for code, data, design and research.
 
@@ -12,7 +12,7 @@ Paste the [shared rules](managed/rules/shared.md) as instructions in a new chat.
 
 > We have 100 paid requests. 92 returned valid results, five never went out, and three timed out after submission. How many are definitely pending? /discuss/brief
 
-**Five.** The three timeouts need receipts before anyone decides whether to retry. A good answer preserves the 92 results, separates uncertainty from pending work and makes no calls. [See the recovery playbook](managed/skills/q-data-work/playbooks/recovery.md).
+**Five are confirmed unsent. This discussion authorizes zero submissions.** The three timeouts need receipts before anyone decides whether to retry. A good answer preserves the 92 results, separates uncertainty from pending work and makes no calls. [See the recovery playbook](managed/skills/q-data-work/playbooks/recovery.md).
 
 **What this example shows**　You can solve it from the question alone. To check what loaded, use the [read-only preview](docs/setup.md#read-only-check) and inspect a fresh session. [See tested behavior and limitations](evaluations/results.md).
 
@@ -74,7 +74,7 @@ The [usage cookbook](docs/cookbook.md) shows a sample note, recommended combinat
 
 ## Add a Skill when the details matter
 
-Four optional Skills link to **26 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
+Four optional Skills link to **28 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
 
 | Skill | A question worth asking | Example playbook |
 | --- | --- | --- |
@@ -83,15 +83,17 @@ Four optional Skills link to **26 playbooks**. Pick the one that fits your work.
 | [q-software-work](managed/skills/q-software-work/SKILL.md) | Which test would catch the retry bug next time? | [Project checks](managed/skills/q-software-work/playbooks/checks.md) |
 | [q-research-work](managed/skills/q-research-work/SKILL.md) | Would the faster option still win on the same inputs? | [Fair comparisons](managed/skills/q-research-work/playbooks/comparison.md) |
 
+For a dashboard, start with data checks for a disputed total and design review for a layout change. Combine checks only when both matter. See [mixed tasks and interruptions](docs/cookbook.md#in-flight) and the [paired smoke check](evaluations/smoke.md).
+
 ## What is supported
 
 | Host | What's available | Evidence |
 | --- | --- | --- |
-| Codex | Shared instructions, standalone Skills or [one plugin](docs/plugin.md) | [Windows behavior samples](evaluations/results.md) and [three-OS package checks](.github/workflows/check.yml) |
+| Codex | Shared instructions, standalone Skills or [one plugin](docs/plugin.md) | [Windows evidence and limits](evaluations/results.md) and [three-OS package checks](.github/workflows/check.yml) |
 | OpenCode | [Manual rule merge](docs/setup.md#rules-only) | Documented fallback checks. Runtime untested here. |
 | ChatGPT and Dot | Optional account text | Manual setup. Each product has its own controls. |
 
-**Git boundary**　A project file alone cannot authorize a commit. Only a current request or an explicitly adopted project policy can. Push needs separate approval. [Try the handoff and commit scenarios](evaluations/pilot.md).
+**Git boundary**　Editing alone leaves staged work untouched. A project file alone cannot authorize a commit. Only a current request or an explicitly adopted project policy can. Push needs separate approval. [Try the handoff and commit scenarios](evaluations/pilot.md).
 
 ## ChatGPT and Dot
 

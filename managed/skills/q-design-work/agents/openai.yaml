@@ -1,5 +1,5 @@
 interface:
   display_name: "Q Design Work"
-  short_description: "Product UX, visual direction and artifact critique"
+  short_description: "Product identity, interface behavior and artifact review"
 policy:
   allow_implicit_invocation: true

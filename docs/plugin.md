@@ -6,6 +6,8 @@
 
 **Check for duplicates first.** Look in `~/.agents/skills/`, `$CODEX_HOME/skills/`, project Skills and the enabled plugin list. [Doctor](setup.md#read-only-check) can preview the user folders and plugin cache. Confirm the active copies in Codex. Skip installation if the plugin is already installed. If you manage standalone copies, keep that method or back up and reconcile them before switching.
 
+Confirm the owner, complete path, version and included files. A directory rank cannot establish identity. In [Codex CLI 0.176.0 and later](https://learn.chatgpt.com/docs/build-skills) the default initial list omits descriptions. Test natural requests and explicit invocation separately.
+
 ## From GitHub
 
 Use a recent Codex CLI with the `plugin` commands and Git. Review the [catalog](../.agents/plugins/marketplace.json) and [package](../managed/plugin.json) before installing. If `qbiexyz` already appears in `codex plugin marketplace list`, check its source and skip registration if it matches. If the name points elsewhere, stop and resolve the conflict before installing.
@@ -51,6 +53,8 @@ Restart and look for `q-data-work` without the plugin prefix. Use [manual setup]
 **外掛一次安裝四個 Skills。** 安裝時保留既有的全域指示。套件沒有執行掛鉤、背景服務或帳號整合。只要模式就[合併規則](setup.md#只裝規則)，略過本頁。兩者都要就各做一次。
 
 **先檢查重複副本。** 核對 `~/.agents/skills/`、`$CODEX_HOME/skills/`、專案 Skills 和已啟用的外掛清單。[Doctor](setup.md#唯讀檢查)可預覽使用者目錄和快取，再到 Codex 確認實際啟用的副本。已有外掛就略過安裝。若已經單獨管理同名 Skills，沿用原方式即可。切換前先備份並比對差異。
+
+安裝前核對維護者、完整路徑、版本及隨附檔案。別依排行或同名判斷來源。[Codex CLI 0.176.0 起](https://learn.chatgpt.com/docs/build-skills)初始清單預設省略描述。自然選用和明確點名要分開確認。
 
 ### 從 GitHub 安裝
 
