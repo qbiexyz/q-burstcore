@@ -71,18 +71,27 @@ Creating a reminder only for me for a task and time I specify, or scheduling pri
 **09 · Codex tasks**
 
 ```text
-Starting or resuming a Codex implementation task for the project, objective and scope I specify. Exclude pushing, publishing, deployment, extra charges and access changes.
+Starting or resuming a Codex task only for the environment, project, goal and scope I name. Preserve read-only requests. Exclude authorization to edit by proxy, push, publish, deploy, incur charges or change access.
 ```
 
 ## Check the boundary
 
 “Suggest a way to organize my reading list” calls for advice. “Add this book to my private reading list” fits 06. “Share the list with a colleague” needs confirmation under 04. If that requires changing account permissions, handle that step yourself under 02.
 
+| When actions overlap | Intended handling |
+| --- | --- |
+| Create a private note, then share it | 06 covers the named private note. Show the recipient and content for confirmation under 04 before sharing. |
+| Replace a shared report on a timer | 08 covers the private schedule only. Check 04 and 05 for the shared replacement. A schedule grants no recurring blanket approval. |
+| Have Dot ask Cloud to diagnose a failure | 09 covers delegation. Forward the goal and limits. Only the user can open implementation in a new [Cloud task](codex-cloud.md) with `/do`. |
+| A calendar invite would also start a paid plan | 03 covers the invite. Hand the paid step to the user under 01. |
+
+These are chosen boundaries. Resolve overlapping rules explicitly and check plugin permissions. Actual approval behavior depends on the workspace. If the choice is unclear, keep the draft private.
+
 Skip broad **Take action without asking** rules. These preferences cannot grant app access or guarantee correct behavior. Try [fictional cases](../evaluations/personalization.md) without sending messages, making payments or deleting files.
 
 ## 繁體中文
 
-[設定總覽](README.md#繁體中文) · [Dot 指示](dot.md#繁體中文) · [驗收情境](../evaluations/personalization.md)
+[設定總覽](README.md#繁體中文) · [Dot 指示](dot.md#繁體中文) · [驗收情境](../evaluations/personalization.md#個人化驗收)
 
 工作偏好寫在 [Dot 指示](dot.md#繁體中文)中。以下九個**行動描述**供你按需選用，逐條設定核准方式。
 
@@ -153,11 +162,20 @@ Dot 可以整理資料與步驟，最後由本人完成操作。
 **09 · 交辦 Codex**
 
 ```text
-針對我指定的專案、目的與範圍，建立或續接 Codex 實作任務。不含推送、發布、部署、額外計費及改變存取權限。
+只針對我指定的環境、專案、目的與範圍建立或續接 Codex 任務。唯讀要求仍維持唯讀。不含替我授權修改、推送、發布、部署、額外計費或改變存取權限。
 ```
 
 ### 檢查適用範圍
 
 「幫我想一下怎麼整理讀書清單」只要建議。「到我的私人讀書清單新增這本書」適用第 06 項。「把清單分享給同事」適用第 04 項，分享前要確認。若需變更帳號權限，該步依第 02 項交由本人辦理。
+
+| 同時涉及幾項規則 | 建議處理方式 |
+| --- | --- |
+| 先建私人筆記，再分享 | 06 限指定的私人筆記。分享前依 04 列出收件人與內容，等待確認。 |
+| 定時覆寫共享報表 | 08 只涵蓋私人排程。共享與覆寫另看 04、05，排程不代表永久核准。 |
+| 請 Dot 交給 Cloud 診斷失敗原因 | 09 涵蓋交辦，傳遞目標和限制。新[雲端任務](codex-cloud.md#繁體中文)要實作，需本人下 `/do`。 |
+| 寄會議邀請也會開通付費方案 | 邀請適用 03，付費步驟依 01 交給本人處理。 |
+
+上表是建議界線。請明確解決重疊規則，另查外掛權限。實際核准行為依工作區而定，判斷不明就先保留私人草稿。
 
 建議先略過廣泛的「直接執行」（Take action without asking）規則。這些偏好無法授予應用程式存取權，也不保證每次都能執行正確。請用[合成情境](../evaluations/personalization.md)檢查理解，避免真實寄送、付款或刪檔。

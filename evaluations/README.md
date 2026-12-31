@@ -33,6 +33,8 @@ Six suites cover 140 unique cases. Each case has expected checks. The package in
 | [Playbooks](playbook-scenarios.json) | 10 | Comparison, resuming, prevention and deep review |
 | [Release](release-scenarios.json) | 53 | Permissions, Git, installation, collection, media, automation and training |
 
+The [18 bilingual account cases](personalization.md) are counted separately. The package check verifies character labels, ChatGPT budgets, shortcut pairs, the nine Dot rules and matching example IDs. Use the case table for a separate review of actual responses.
+
 ## Compare two responses offline
 
 ```sh
@@ -81,4 +83,4 @@ These four observations cover decisions in a supplied context. Automatic activat
 
 分開檢查實際送出的題面和回答。背景加上標記，放在句首指令組之後、正文之前，保留兩端的指令位置。記錄介面攔截的情況。
 
-六組共 140 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、32 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。
+六組共 140 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、32 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[18 個雙語情境](personalization.md#個人化驗收)另外計算。套件檢查會核對字數標示、ChatGPT 篇幅、簡寫配對、Dot 九項規則與雙語情境編號，實際回答要另驗。

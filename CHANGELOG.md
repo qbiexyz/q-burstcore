@@ -2,6 +2,12 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+## Unreleased
+
+- Refresh the [ChatGPT and Dot templates](personalization/README.md) and add standalone [Codex Cloud instructions](personalization/codex-cloud.md). The [cookbook](docs/cookbook.md#cross-platform) covers a handoff without transferring permission. Add bilingual checks for copy length, shortcut coverage and example pairs. Account setup remains manual. The installed rules and Skills are unchanged.
+
+**繁體中文**　重整 [ChatGPT 和 Dot 範本](personalization/README.md#繁體中文)，新增 [Codex Cloud 獨立版](personalization/codex-cloud.md#繁體中文)、[跨平台實戰](docs/cookbook.zh-TW.md#cross-platform)和雙語驗收。帳號仍由本人手動設定，無須重裝本機規則或 Skills。
+
 ## 0.5.0 · 2027-01-01
 
 - Keep all three modes, twelve modifiers and four Skill names. Distinguish withdrawal of consent from a technical block on one operation. Recommendations exclude optional alternatives. Configured services still need permission for separately billed requests.

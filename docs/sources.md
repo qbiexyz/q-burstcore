@@ -15,7 +15,9 @@ The [MIT license](../LICENSE) covers this project's own material. The external p
 | Can training resume from these files? | [PyTorch checkpoints](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html), [reproducibility](https://docs.pytorch.org/docs/main/notes/randomness.html) | Check optimizer state, progress and random state before promising an exact continuation. |
 | What explains a visible change? | pstack [Visual Parity](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/visual-parity.md) and [Runtime Forensics](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) | Compare matched screens and tie pauses to the action that caused them. |
 | How do people install the Skills? | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) | Offer one plugin or standalone folders, with a separate choice for shared rules. |
-| What belongs in an account? | [ChatGPT personalization](https://openai.com/academy/personalization/), [Dot controls](https://learn.chatgpt.com/docs/dots/controls) | Separate writing preferences, task instructions and approval controls. |
+| Which settings belong in ChatGPT? | [Field limits](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) | Keep everyday preferences portable and put project-specific detail in that project. |
+| What can Cloud assume? | [Environment differences](https://learn.chatgpt.com/docs/environments/modes), [Codex customization](https://learn.chatgpt.com/docs/customization/overview) | Check actual resources and project instructions. Our `/do` convention is a preference. It cannot enforce tool permissions. |
+| What can Dot carry over? | [Tasks and memory](https://learn.chatgpt.com/docs/dots/tasks-and-memory), [Dot controls](https://learn.chatgpt.com/docs/dots/controls) | Distinguish a handoff, a saved schedule, an approval rule and application access. |
 
 ## What informed 0.5.0
 
@@ -44,4 +46,4 @@ The [GPT-6.3 guide](https://developers.openai.com/api/docs/guides/latest-model?m
 
 ## 來源與取捨
 
-這套規則借鏡上列工具和文件，保留可獨立採用的協作習慣。共用規則界定權限，Skill 按需求補充檢查。專案驗收使用合成情境，手動設定的帳號文字與本機安裝分開。MIT 適用於本專案自有內容，外部資料依各來源條款使用。
+這套規則借鏡上列工具和文件，保留可獨立採用的協作習慣。共用規則界定權限，Skill 按需求補充檢查。專案驗收使用合成情境，[個人化設定](../personalization/README.md#繁體中文)把對話偏好、雲端工作範圍和 Dot 通知分開管理，實際權限仍由平台控制。MIT 適用於本專案自有內容，外部資料依各來源條款使用。

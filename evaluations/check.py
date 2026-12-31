@@ -138,6 +138,46 @@ def authority(text):
         require(lines.count(clause) == 1, f"review authority clause: {clause.split('.')[0][:45]}")
 
 
+def account_templates(texts, root, modes):
+    # Validate the text a reader copies, independently of surrounding guidance.
+    folder = root / "personalization"
+    chat_modes = [pair for pair in modes if pair[0] not in {"/solo", "/parallel", "/independent"}]
+    marker = r"^\*\*([\d,]+) (characters\.|字元。)\*\*\n\n```text\n(.+?)\n```$"
+    for name in ("chatgpt", "codex-cloud", "dot"):
+        page = texts[folder / f"{name}.md"]
+        languages = page.split("## 繁體中文\n")
+        require(len(languages) == 2, f"{name}: bilingual sections")
+        for part, unit in zip(languages, ("characters.", "字元。")):
+            blocks = re.findall(marker, part, re.S | re.M)
+            expected = 2 if name == "chatgpt" else 1
+            require(len(blocks) == part.count("```text\n") == expected, f"{name}: copy blocks")
+            for label, suffix, body in blocks:
+                require(suffix == unit and label == f"{len(body):,}" and body == body.strip(),
+                        f"{name}: character label or whitespace")
+                pairs = re.findall(r"^(/[a-z]+) (/[^\s]+)", body, re.M)
+                wanted = {"chatgpt": chat_modes, "codex-cloud": modes, "dot": []}[name]
+                require(sorted(pairs) == sorted(wanted), f"{name}: shortcut pairs")
+            if name == "chatgpt":
+                full, compact = (row[2] for row in blocks)
+                require(len(full) <= 5000 and len(compact) <= 1500, "ChatGPT field limits")
+                require(full.startswith(compact + "\n\n"), "ChatGPT compact and full disagree")
+
+    rules = texts[folder / "dot-rules.md"].split("## 繁體中文\n")
+    require(len(rules) == 2, "Dot rule languages")
+    for part in rules:
+        ids = re.findall(r"^\*\*(\d\d) · [^\n]+\*\*\n\n```text\n[^\n]+\n```$", part, re.M)
+        require(ids == [f"{i:02d}" for i in range(1, 10)] and part.count("```text\n") == 9,
+                "expected nine numbered Dot rules per language")
+
+    examples = texts[root / "evaluations/personalization.md"].split("## 個人化驗收\n")
+    require(len(examples) == 2, "account case languages")
+    expected_ids = [f"{key}{n}" for key, size in (("C", 5), ("K", 5), ("D", 5), ("X", 3))
+                    for n in range(1, size + 1)]
+    for part in examples:
+        ids = re.findall(r"^\| ([A-Z]\d+) \| [^|\n]+ \| [^|\n]+ \| [^|\n]+ \|$", part, re.M)
+        require(ids == expected_ids, "account case IDs or missing cells")
+
+
 def documentation(root):
     pages = [*root.glob("*.md")]
     for sub in ("docs", "managed", "personalization", "evaluations"):
@@ -161,17 +201,13 @@ def documentation(root):
         guide = texts[root / f"docs/cookbook{suffix}.md"]
         needed = {"choose-a-mode", "recommended-combinations", "quick-reference", "full-workflow",
                   "switching-chats", "four-everyday-tasks", "advanced-examples",
-                  "clarify-and-go-deeper", "common-mistakes"}
+                  "clarify-and-go-deeper", "common-mistakes", "cross-platform"}
         require(needed <= anchors(guide), f"missing cookbook sections {suffix}")
         for alias in sum(modes, ()):
             require(f"`{alias}`" in guide, f"missing {alias} in cookbook {suffix}")
         for example in ("/discuss/clarify/deep", "/handoff/brief", "/do/resume/brief"):
             require(example in guide, f"missing {example} in cookbook {suffix}")
-    for page, lengths in (("chatgpt", [4374, 1466, 1617, 768]), ("dot", [1474, 788])):
-        blocks = re.findall(r"```text\n(.*?)\n```", texts[root / f"personalization/{page}.md"], re.S)
-        require(list(map(len, blocks)) == lengths, f"review template lengths for {page}")
-    rules = texts[root / "personalization/dot-rules.md"]
-    require(len(re.findall(r"^```text$", rules, re.M)) == 18, "expected nine Dot rules in two languages")
+    account_templates(texts, root, modes)
     return count
 
 

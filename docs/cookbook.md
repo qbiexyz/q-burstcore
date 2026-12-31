@@ -9,11 +9,12 @@
 | Try a prompt and see what to expect | [1 Choose a mode](#choose-a-mode) → [2 Common pairs](#recommended-combinations) |
 | Turn a rough idea into a decision | [3 Clarify and go deeper](#clarify-and-go-deeper) → [4 From discussion to verification](#full-workflow) |
 | Change chats or computers, or recover interrupted work | [5 Switching chats](#switching-chats) |
+| Coordinate ChatGPT, Codex Cloud, local Codex and Dot | [One change across four surfaces](#cross-platform) |
 | Find an example like your own work | [6 Four everyday tasks](#four-everyday-tasks) → [7 Advanced examples](#advanced-examples) |
 | Find sources, check a crawler or inspect media | [From source to delivery](#fieldwork) |
 | Look up a shortcut or troubleshoot a surprise | [Interruptions and mixed tasks](#in-flight) · [Quick reference](#quick-reference) · [Common mistakes](#common-mistakes) |
 
-These examples assume Codex has loaded the shared rules. If you installed only the Skills, add the rules separately. To [try them without installing anything](../README.md#try-it-in-one-chat), paste the [shared rules](../managed/rules/shared.md) into a fresh chat as instructions. Then send an example in a separate message. Start with the fictional data below and save `/do` for a project you're ready to change.
+The local examples assume Codex has loaded the shared rules. If you installed only the Skills, add the rules separately. To [try them without installing anything](../README.md#try-it-in-one-chat), paste the [shared rules](../managed/rules/shared.md) into a fresh chat as instructions. Then send an example in a separate message. Start with the fictional data below and save `/do` for a project you're ready to change.
 
 ## Choose a mode
 
@@ -197,6 +198,78 @@ Limit the work to this test. /do/resume/brief
 ```
 
 Editing in a new chat needs a fresh `/do`. Prior approvals in a handoff don't carry over. Leave out secrets, account details, and private data.
+
+<a name="cross-platform"></a>
+
+## One change across ChatGPT, Cloud, local Codex and Dot
+
+**Use only the steps you need.** This example assumes the [account templates](../personalization/README.md) are active on the matching surfaces. The export service, dates and records below are fictional. The examples describe what to request in a suitable test environment. They do not set up a connection or sync files.
+
+### 1 · Set the notification threshold in Dot
+
+```text
+For the next 14 days, check the test exporter's public release notes
+at 09:00 Asia/Taipei on weekdays. Confirm the source, schedule and end date.
+Notify only me in this chat if the CSV contract changes or support ends.
+Include the source link, effective date, impact and latest safe decision date.
+No edits, messages to others or Codex tasks. Report if tracking is unavailable.
+```
+
+Repeat notices for the same release can wait. A newly announced cutoff tomorrow warrants a fresh alert. Pausing a run and canceling a saved schedule are [separate actions](https://learn.chatgpt.com/docs/dots/tasks-and-memory).
+
+### 2 · Decide what must change in ChatGPT
+
+```text
+The test exporter will rename order_id to id next month.
+We still receive both versions and we must preserve leading zeros.
+Compare a dual reader with a one-time migration. What could break?
+Give me a decision and acceptance examples. /discuss/compare/deep
+```
+
+Expect a migration tradeoff, a way to detect conflicting columns and a test for 007 versus 7. A useful decision could be to read either field, reject conflicting pairs and leave the output schema unchanged. Request a handoff in chat before switching.
+
+### 3 · Separate inspection and implementation in Cloud
+
+Give the relevant repository, revision and decision to the [Cloud task](../personalization/codex-cloud.md). Put pasted notes in a quotation. Send these as separate requests.
+
+```text
+Check the current revision. Find the CSV reader and any clients that
+depend on order_id. Explain what needs testing. /discuss/resume/brief
+```
+
+If that is the right repository and the scope is clear, you can authorize the edit.
+
+```text
+/do/verify/brief Update only the reader and its tests.
+Accept order_id or id. Reject conflicting values when both exist.
+Keep 007 distinct from 7 and preserve the output schema.
+Run the targeted tests. No stage, commit, PR or push.
+```
+
+Ask for the outcome with `/handoff/brief`. Keep the user’s authorization outside the note. A sample handoff after a hypothetical run follows.
+
+> **Goal and decision**　Read both headers during the transition. Reject conflicting values.
+>
+> **Scope and version**　Reader and tests only. Cloud base `a1b2c3d`, uncommitted changes. No publication.
+>
+> **Evidence**　Both header variants passed. The conflicting pair was rejected and 007 stayed intact. Windows import untested.
+>
+> **Gap and next step**　Locate the reviewed changes locally and verify the Windows import. The base alone lacks the fix.
+
+### 4 · Check what arrived on the selected computer
+
+Transfer the reviewed change through an approved workflow if needed. A chat summary alone carries no files or authorization.
+
+```text
+Check the local revision and changes against the handoff.
+If the fix is absent, report the difference and stop.
+If present, run only the Windows import test and report its result.
+No repairs or publication. /do/resume/verify/brief
+```
+
+### 5 · Close the loop
+
+If you later authorize a push, give Dot the exact run or revision to watch and a time limit. Ask for one result with the link or an alert if the deadline is at risk. Do not infer a pass from a different commit. At the agreed end, verify the schedule state separately. For overlapping actions see [Dot’s approval examples](../personalization/dot-rules.md#check-the-boundary).
 
 ## Four everyday tasks
 
@@ -432,4 +505,4 @@ Choose one mode. Modifiers alone inherit the current mode. Without a mode, the d
 
 Pushing, public sharing, production deployment, and spending each need explicit authorization. Include the destination, scope, and limits in the request to act.
 
-[Back to the modes](#choose-a-mode) · [Shared rules](../managed/rules/shared.md) · [Separate settings for ChatGPT and Dot](../personalization/README.md)
+[Back to the modes](#choose-a-mode) · [Shared rules](../managed/rules/shared.md) · [Settings for ChatGPT, Cloud and Dot](../personalization/README.md)

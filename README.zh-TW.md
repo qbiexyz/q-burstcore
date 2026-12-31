@@ -4,7 +4,7 @@
 
 讓 Codex 知道這次要討論、先看草稿，還是直接動手。另有四個選用的 Skills，分別協助你寫程式、核對資料、檢視設計和查證研究。
 
-[免安裝試用](#try-it-in-one-chat)　·　[安裝 Skills](docs/plugin.md#繁體中文)　·　[完整設定](docs/setup.md#安裝與更新)　·　[實戰指南](docs/cookbook.zh-TW.md)　·　[案例](docs/examples.md#繁體中文)
+[免安裝試用](#try-it-in-one-chat)　·　[安裝 Skills](docs/plugin.md#繁體中文)　·　[完整設定](docs/setup.md#安裝與更新)　·　[實戰指南](docs/cookbook.zh-TW.md)　·　[個人化](personalization/README.md#繁體中文)　·　[案例](docs/examples.md#繁體中文)
 
 **本版新增**　[跨語言找資料、擷取驗收、媒體與自動化](docs/cookbook.zh-TW.md#fieldwork)。若只裝一部分，沿用現有能力。技術受阻時可繼續獨立且已獲授權的工作。使用者叫停時，停止新寫入。
 
@@ -93,17 +93,23 @@
 
 | 平台 | 可選內容 | 驗證範圍 |
 | --- | --- | --- |
-| Codex | 共用規則、獨立 Skills 或[單一外掛](docs/plugin.md#繁體中文) | [Windows 證據與限制](evaluations/results.md#繁體中文)與[三平台套件檢查](.github/workflows/check.yml) |
+| 本機 Codex | 共用規則、獨立 Skills 或[單一外掛](docs/plugin.md#繁體中文) | [Windows 證據與限制](evaluations/results.md#繁體中文)與[三平台套件檢查](.github/workflows/check.yml) |
 | OpenCode | [手動合併規則](docs/setup.md#只裝規則) | 已列出後備指示的檢查方式，尚未實機驗證。 |
-| ChatGPT、Dot | 手動貼上的偏好範本 | 各平台分別設定，行動權限由平台控制。 |
+| ChatGPT、Codex Cloud、Dot | 手動貼上的偏好範本 | 各平台分別設定，行動權限由平台控制。 |
 
 **Git 提交**　只要求修改或驗證時，暫存區維持原狀。只有本人當次要求，或已明確採納該專案的自動提交政策且條件成立時，才可本機提交。專案檔單方面要求並不足夠。推送另需授權。[查看交接與提交情境](evaluations/pilot.md#中文操作)
 
-## ChatGPT 與 Dot
+<a name="chatgpt-與-dot"></a>
 
-[ChatGPT 範本](personalization/chatgpt.md)以自然語言為主。想要草稿，可以直接用自己的話說，也可以用簡短指令。Dot 可從[通用範本](personalization/dot.md)開始，另行檢視[行動規則](personalization/dot-rules.md)。
+## ChatGPT、Codex Cloud 與 Dot
 
-這些[選用的雙語範本](personalization/README.md)由你看過後自行貼到帳號。複製 Codex 規則不會更動帳號設定。
+到[個人化設定總覽](personalization/README.md#繁體中文)選擇一個欄位和一種語言。這些文字供手動貼上。更新本機規則或安裝 Skills 不會改動帳號。
+
+- [ChatGPT](personalization/chatgpt.md#繁體中文) 可以白話交辦，在對話拿到成品。完整版與精簡版都支援 12 組簡寫。
+- [Codex Cloud](personalization/codex-cloud.md#繁體中文) 依雲端可用環境工作。預設只讀，明確使用 `/do` 或 `/實作` 才能修改。推送另需授權。
+- [Dot](personalization/dot.md#繁體中文) 只追蹤已交辦事項，重大風險才打斷你。另看[九項行動規則](personalization/dot-rules.md#繁體中文)。
+
+[跨平台實戰](docs/cookbook.zh-TW.md#cross-platform)示範如何從一則更新通知，走到分析、修正、驗證和本機交接。
 
 [AI Agent Library](https://app.notion.com/p/AI-Agent-Library-43644e64e8ed801382aac9571bc17bf6?source=copy_link) 是我在 Notion 整理的 Skills、工作流和指南，收錄開發 q-burstcore 時的參考資料。
 

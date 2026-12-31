@@ -48,6 +48,27 @@ class Regression(unittest.TestCase):
         with variant(path, missing), self.assertRaisesRegex(ValueError, "missing section"):
             check.documentation(HERE.parent)
 
+    def test_account_templates(self):
+        check.documentation(HERE.parent)
+
+    def test_account_template_regressions(self):
+        root = HERE.parent
+        variants = (
+            ("personalization/chatgpt.md", "Use my language.", "Use my language!", "compact and full"),
+            ("personalization/chatgpt.md", "Use my language.", "Use my preferred language.", "character label"),
+            ("personalization/codex-cloud.md", "/solo /單人", "/solo /平行", "shortcut pairs"),
+            ("personalization/dot.md", "```text", "```md", "copy blocks"),
+            ("personalization/dot-rules.md", "**09 · 交辦", "**08 · 交辦", "numbered Dot rules"),
+            ("evaluations/personalization.md", "| X2 |", "| X1 |", "account case IDs"),
+        )
+        for filename, before, after, error in variants:
+            with self.subTest(filename=filename, error=error):
+                path = root / filename
+                original = path.read_text(encoding="utf-8")
+                self.assertIn(before, original)
+                with variant(path, original.replace(before, after, 1)), self.assertRaisesRegex(ValueError, error):
+                    check.documentation(root)
+
     def test_wrong_marketplace_path(self):
         path = HERE.parent / ".agents/plugins/marketplace.json"
         data = json.loads(path.read_text(encoding="utf-8"))

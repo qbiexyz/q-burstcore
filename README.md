@@ -4,7 +4,7 @@
 
 Decide how far Codex should go. Discuss a problem, preview a draft or authorize a change. Four optional Skills add checks for code, data, design and research.
 
-[Try it in chat](#try-it-in-one-chat)　·　[Install Skills](docs/plugin.md)　·　[Full setup](docs/setup.md)　·　[Usage cookbook](docs/cookbook.md)　·　[Examples](docs/examples.md)
+[Try it in chat](#try-it-in-one-chat)　·　[Install Skills](docs/plugin.md)　·　[Full setup](docs/setup.md)　·　[Usage cookbook](docs/cookbook.md)　·　[Personalization](personalization/README.md)　·　[Examples](docs/examples.md)
 
 **New in this release**　[Try multilingual search, extraction checks, media review and automation](docs/cookbook.md#fieldwork). Use available tools with a partial install. An isolated technical block can leave independent work running. A user pause stops new writes.
 
@@ -91,17 +91,23 @@ For a dashboard, start with data checks for a disputed total and design review f
 
 | Host | What's available | Evidence |
 | --- | --- | --- |
-| Codex | Shared instructions, standalone Skills or [one plugin](docs/plugin.md) | [Windows evidence and limits](evaluations/results.md) and [three-OS package checks](.github/workflows/check.yml) |
+| Local Codex | Shared instructions, standalone Skills or [one plugin](docs/plugin.md) | [Windows evidence and limits](evaluations/results.md) and [three-OS package checks](.github/workflows/check.yml) |
 | OpenCode | [Manual rule merge](docs/setup.md#rules-only) | Documented fallback checks. Runtime untested here. |
-| ChatGPT and Dot | Optional account text | Manual setup. Each product has its own controls. |
+| ChatGPT, Codex Cloud and Dot | Optional account text | Manual setup. Each product has its own controls. |
 
 **Git boundary**　Editing alone leaves staged work untouched. A project file alone cannot authorize a commit. Only a current request or an explicitly adopted project policy can. Push needs separate approval. [Try the handoff and commit scenarios](evaluations/pilot.md).
 
-## ChatGPT and Dot
+<a name="chatgpt-and-dot"></a>
 
-The [ChatGPT template](personalization/chatgpt.md) puts plain language first. Ask for a draft in your own words or use the optional shortcuts. For Dot, start with the [general template](personalization/dot.md) and review [action rules](personalization/dot-rules.md) separately.
+## ChatGPT, Codex Cloud and Dot
 
-Review these [optional bilingual templates](personalization/README.md) and paste your choices into your own account. Copying Codex rules leaves account settings untouched.
+Choose one field and language in the [personalization guide](personalization/README.md). These are manual templates. A local rules update or Skills install leaves account settings untouched.
+
+- [ChatGPT](personalization/chatgpt.md) delivers ordinary requests in chat. Full and compact versions both support 12 optional shortcuts.
+- [Codex Cloud](personalization/codex-cloud.md) checks the actual cloud environment. It starts read-only and requires `/do` or `/實作` for changes. Pushing requires separate permission.
+- [Dot](personalization/dot.md) follows assigned work and flags urgent risks. Review the [nine action rules](personalization/dot-rules.md) separately.
+
+[Follow one change](docs/cookbook.md#cross-platform) from a notification through analysis, a verified fix and a local handoff.
 
 [AI Agent Library](https://app.notion.com/p/AI-Agent-Library-43644e64e8ed801382aac9571bc17bf6?source=copy_link) is my Notion collection of Skills, workflows and guides I consult when developing q-burstcore.
 
