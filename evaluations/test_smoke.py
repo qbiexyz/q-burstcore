@@ -132,6 +132,36 @@ class Smoke(unittest.TestCase):
         self.assertEqual(score["needless_skills"], [["data-simple", "q-data-work"]])
         self.assertNotIn("private-", json.dumps(score))
 
+    def test_guide_observations_are_distinct_from_answer_and_skill(self):
+        run = sample("batch-qmd")
+        old, new = run["events"]
+        old.pop("playbooks")
+        old["skills"] = {"q-data-work": "private-router"}
+        first, second = smoke.WATCH["batch-qmd"]
+        new.update(playbooks={first: "private-read"}, quality=False)
+        report = smoke.grade(run, "batch-qmd")
+        before, after = (report["scores"][arm] for arm in smoke.ARMS)
+        self.assertEqual(len(before["playbooks"]["unobserved"]), 2)
+        self.assertEqual(after["playbooks"]["read"], [["batch-qmd", first]])
+        self.assertEqual(after["playbooks"]["not_read"], [["batch-qmd", second]])
+        self.assertEqual(after["quality_passed"], 0)
+        self.assertNotIn("private-", json.dumps(report))
+        old["playbooks"] = {}
+        before = smoke.grade(run, "batch-qmd")["scores"]["old"]
+        self.assertEqual(len(before["playbooks"]["not_read"]), 2)
+
+    def test_observation_integrity(self):
+        for task, paths in smoke.WATCH.items():
+            self.assertIn(task, smoke.TASKS)
+            for name in paths:
+                self.assertTrue((smoke.HERE.parent / "managed/skills" / name).is_file())
+        run = sample("design-flow")
+        path, = smoke.WATCH["design-flow"]
+        for bad in ([], {path: "unknown"}, {"other": "read"}, {path: "private-log-0"}):
+            run["events"][0]["playbooks"] = bad
+            with self.assertRaises(ValueError):
+                smoke.grade(run, "design-flow")
+
     def test_invalid_evidence(self):
         for value in (None, [], {}, smoke.template(), dict(sample(), events=None)):
             with self.assertRaises(ValueError):

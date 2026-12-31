@@ -22,7 +22,7 @@ The separate test suite creates and removes temporary synthetic installation pro
 python -X utf8 -B -m unittest discover -s evaluations -v
 ```
 
-Six suites cover 126 unique cases. Each case has expected checks. The package includes four Skills and 28 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
+Six suites cover 140 unique cases. Each case has expected checks. The package includes four Skills and 32 linked playbooks. The check compares each suite with [the case inventory](inventory.json), then verifies discovery metadata, plugin paths, document links and template limits. Update the inventory deliberately when adding or retiring cases. [CI](../.github/workflows/check.yml) runs these structural and unit tests on Windows, Linux and macOS. It cannot prove a model loaded an instruction, an application enforced a permission boundary or a user could complete a task.
 
 | Suite | Cases | Focus |
 | --- | ---: | --- |
@@ -31,7 +31,7 @@ Six suites cover 126 unique cases. Each case has expected checks. The package in
 | [Workflow](workflow-scenarios.json) | 16 | Routing, recovery and explicit limits |
 | [Delegation](delegation-scenarios.json) | 19 | Staffing, independence and conflicting requests |
 | [Playbooks](playbook-scenarios.json) | 10 | Comparison, resuming, prevention and deep review |
-| [Release](release-scenarios.json) | 39 | Git, installation, research, Android, training and permissions |
+| [Release](release-scenarios.json) | 53 | Permissions, Git, installation, collection, media, automation and training |
 
 ## Compare two responses offline
 
@@ -40,6 +40,8 @@ python -X utf8 -B evaluations/compare.py prompt study-unit
 python -X utf8 -B evaluations/compare.py rubric study-unit
 python -X utf8 -B evaluations/compare.py result left right
 ```
+
+The exporter inserts labeled background after the opening slash group (including near misses like `/download`) or before an ordinary request. This keeps both leading and trailing controls at the edges. Design prompts are already self-contained. Use a surface that passes the whole message to the model, and keep host interceptions separate from model mistakes.
 
 Send only the first command's output to each candidate. Keep the rubric for the judge. Hide names, show A on the left and B on the right, then ask a fresh judge with the order reversed. Enter the chosen **positions** in that order. Here both judges chose A. Only agreement on the same candidate yields `first variant` or `second variant`. Two ties yield `stable tie`. One tie and one choice give `weak preference`. Picking the same position twice yields `unstable`. This may reflect order effects or disagreement. If either vote is `blocked`, the result is `inconclusive`. Keep both votes. The [helper](compare.py) makes no model calls and never scores text.
 
@@ -77,4 +79,6 @@ These four observations cover decisions in a supplied context. Automatic activat
 
 [小型新舊版對照](smoke.md#中文操作)有 14 題，每版 16 則訊息，可挑一題比較。原有分組試驗另測不同規則及代理配置。兩者都要由實際觀察填入證據。
 
-六組共 126 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、28 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。
+分開檢查實際送出的題面和回答。背景加上標記，放在句首指令組之後、正文之前，保留兩端的指令位置。記錄介面攔截的情況。
+
+六組共 140 題，都是合成情境。`check.py` 只讀取套件，單元測試會在暫存空間建立及清理模擬環境。套件檢查涵蓋案例清單、外掛、四個 Skills、32 份流程、連結與範本。上表四題另以新上下文抽測。要比較兩版，先用 `prompt` 取得題目，評審再用 `rubric` 看判準，交換左右順序重評後將兩次選擇交給 `result`。工具本身不會呼叫模型。選出應觸發、不應觸發與邊界情境各一，用隔離環境測試。只把輸入給受測者，事後再以判準、工具事件和實際輸出核對。記下版本、環境、觀察與未驗項目。安裝後另開對話，不貼規則再測一次。個人化範本的[八個情境](personalization.md)另外計算。

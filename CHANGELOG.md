@@ -2,6 +2,15 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+## 0.5.0 · 2027-01-01
+
+- Keep all three modes, twelve modifiers and four Skill names. Distinguish withdrawal of consent from a technical block on one operation. Recommendations exclude optional alternatives. Configured services still need permission for separately billed requests.
+- Add four [task guides](docs/cookbook.md#fieldwork) for source discovery, extraction quality, media review and automation. Extend existing guides for visual training data, design systems, trace analysis and recurring corrections.
+- Preserve leading controls when exporting offline comparisons. The previous formatter placed background ahead of 38 requests beginning with a primary mode. This counts affected inputs, not model failures.
+- Add 14 synthetic cases and separate [observed guide reads](evaluations/smoke.md) from Skill entry, task quality and side effects. Older observations remain readable. No account migration or new service is required.
+
+**繁體中文**　保留既有指令與四個 Skills，新增[跨領域實戰](docs/cookbook.zh-TW.md#fieldwork)。修正評測組題順序，區分使用者暫停、工具受阻與付費授權。升級時請更新完整的四個資料夾，規則仍可單獨使用。
+
 ## 0.4.0 · 2026-12-25
 
 **Keep work moving, preserve the boundary.** A plain status question keeps an active task going. A pause stops new writes and propagates to helpers. Reconcile in-flight effects before retrying. Editing alone leaves the Git index unchanged.

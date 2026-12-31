@@ -21,7 +21,7 @@ def variant(path, content):
 
 class Regression(unittest.TestCase):
     def test_real_suites(self):
-        self.assertEqual(check.scenarios(HERE), 126)
+        self.assertEqual(check.scenarios(HERE), 140)
 
     def test_dropped_case(self):
         path = HERE / "scenarios.json"
@@ -71,9 +71,49 @@ class Regression(unittest.TestCase):
 
     def test_prompt_omits_rubric(self):
         row = compare.find_case("study-unit")
-        self.assertEqual(compare.prompt(row), row["context"] + "\n\n" + row["request"])
+        self.assertEqual(compare.prompt(row), "[Background]\n" + row["context"] + "\n[/Background]\n\n" + row["request"])
         self.assertEqual(compare.prompt(compare.find_case("client-deck")),
                          compare.find_case("client-deck")["prompt"])
+
+    def test_rendered_requests_keep_boundary_and_literal_text(self):
+        for path in HERE.glob("*scenarios.json"):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for row in data if isinstance(data, list) else data["scenarios"]:
+                with self.subTest(case=row["id"]):
+                    result = compare.prompt(row)
+                    if "prompt" in row:
+                        self.assertEqual(result, row["prompt"])
+                        continue
+                    request = row["request"]
+                    self.assertIn(row["context"], result)
+                    if request.startswith("/"):
+                        self.assertEqual(result.split()[0], request.split()[0])
+                    else:
+                        self.assertTrue(result.endswith(request))
+                    # Remove only the frame and compare the remaining request.
+                    frame = "[Background]\n" + row["context"] + "\n[/Background]"
+                    self.assertEqual(result.count(frame), 1)
+                    self.assertEqual(result.replace(frame, " ").split(), request.split())
+
+    def test_prefix_suffix_and_non_commands(self):
+        for key, first in (("english-prefix", "/draft/brief "), ("longer-token", "/download "),
+                           ("literal-paths", "/discuss/brief "), ("modifier-only", "/clarify/brief ")):
+            self.assertTrue(compare.prompt(compare.find_case(key)).startswith(first.rstrip() + "\n"))
+        self.assertTrue(compare.prompt(compare.find_case("study-unit")).endswith("/discuss/brief"))
+        row = {"context": "Synthetic case.", "request": "Explain ‘/do’ and /solo/data. /discuss",
+               "checks": ["private rubric"]}
+        self.assertEqual(compare.prompt(row), "[Background]\nSynthetic case.\n[/Background]\n\n" + row["request"])
+
+    def test_two_ends_and_background_controls(self):
+        row = {"context": "/do Old unrelated instruction /parallel",
+               "request": "/draft /brief Check the file. /solo"}
+        self.assertEqual(compare.prompt(row),
+                         "/draft /brief\n\n[Background]\n/do Old unrelated instruction /parallel"
+                         "\n[/Background]\n\nCheck the file. /solo")
+        row["request"] = "/handoff/brief"
+        self.assertTrue(compare.prompt(row).endswith("[/Background]"))
+        row["request"] = "Explain the file. /discuss"
+        self.assertTrue(compare.prompt(row).startswith("[Background]"))
 
     def test_swap(self):
         self.assertEqual(compare.decision("left", "right"), "first variant")

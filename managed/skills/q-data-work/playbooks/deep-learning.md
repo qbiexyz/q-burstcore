@@ -11,6 +11,12 @@ Identify the requested stage first. Scoring a frozen checkpoint needs no optimiz
 
 Choose by input structure, data volume and deployment limits. Preserve existing architecture and weights when the scope excludes retraining.
 
+## Fine-tune a vision model
+
+Group crops, augmented variants, video frames and repeat observations by their source or subject before splitting. For example, moving one crop to validation while its original remains in training inflates apparent generalization. Check exact and near duplicates across groups. Fit preprocessing on training data only. Reopen sample images with labels after resizing, orientation correction and augmentation. Inspect bounding boxes or masks against the transformed pixels.
+
+Keep validation transforms deterministic. Compare a frozen baseline and the candidate on the same held-out groups, including rare classes and missing labels. Track model and processor revisions, label map and split IDs with the [experiment](experiments.md). Recheck exported predictions in the target reader. Confirm data, weight and compute permissions before any remote work.
+
 ## Check a step before scaling up
 
 Trace one representative batch through preprocessing, shape, dtype, device, target alignment, loss and parameter update. Check the loss contract. For example, multiclass cross-entropy commonly expects raw logits with integer class indices. Verify padding is excluded from both loss and metrics. For an authorized diagnostic, try fitting a tiny fixed subset without random augmentation. Success checks the training path only.

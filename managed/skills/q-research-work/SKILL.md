@@ -1,18 +1,19 @@
 ---
 name: q-research-work
-description: Verify claims, refresh sources, plan studies, review literature or compare tools and conflicting evidence. Skip routine lookups, translations and simple choices.
+description: Check evidence, find multilingual sources, refresh a collection, plan a study or compare claims and tools. Skip routine lookups, translations and simple choices.
 metadata:
   short-description: Evidence, citations, research updates and fair comparisons
 ---
 
 # Q Research Work
 
-Start with the decision, audience, time range and uncertainty most likely to change the answer. Use the shortest path that resolves it. A request for research grants no installation, paid call, trial or publication rights.
+Identify the decision and what could change it. If the source set is fixed, stay within it. Otherwise seek the most decisive independent evidence first. Research alone never authorizes installations, trials, separately billed calls or publication. A configured API can still charge per request.
 
 ## Choose the question
 
 | Question | Approach |
 | --- | --- |
+| Where should I look, and what can be collected? | [Source discovery and web collection](playbooks/discovery.md) |
 | How could we answer this question? | [Research planning](playbooks/research-planning.md) |
 | Which studies address it? | [Literature review](playbooks/literature-review.md) |
 | How much weight should a study carry? | [Critical appraisal](playbooks/critical-appraisal.md) |

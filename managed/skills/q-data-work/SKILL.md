@@ -1,17 +1,18 @@
 ---
 name: q-data-work
-description: Reconcile tables or SQL, protect Excel and CSV edits, check QMD reports, recover batches, analyze statistics or evaluate ML and neural networks. Skip simple arithmetic and definitions.
+description: Reconcile tables, SQL, Excel or CSV, check OCR and extraction, recover batches, audit QMD, statistics, ML or neural networks. Skip definitions and simple arithmetic.
 metadata:
   short-description: Data checks, SQL, reports, statistics and model runs
 ---
 
 # Q Data Work
 
-Use the latest authoritative input. Identify the unit, keys, period and denominator when relevant. Preserve blanks, duplicates and order unless changes are authorized. Trace ambiguous rules through a record and count the impact before asking.
+Establish the authoritative input and what one record represents. Trace ambiguous rules through one record and count their impact. Preserve blanks, duplicates and order unless a change was requested.
 
 ## Choose the first uncertain step
 
 - [Explore data and reconcile tables](playbooks/explore.md) for unfamiliar sources, joins or unexplained totals.
+- [Verify extracted records](playbooks/extraction.md) for scraped lists, PDFs, OCR, transcripts or schema drift.
 - [Correct values and deliver Excel or CSV](playbooks/files.md) for scoped edits, weighting, exports or reader failures.
 - [Inspect or change a database](playbooks/database.md) for SQL access, query cost and committed state.
 - [Refresh a QMD or analytical report](playbooks/reports.md) for changed inputs, frozen output or selective reruns.

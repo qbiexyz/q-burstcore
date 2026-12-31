@@ -13,6 +13,13 @@ SUITE = read(HERE / "smoke.json")
 TASKS = SUITE["tasks"]
 ARMS = ("old", "new")
 CONTROLS = ("host", "model", "effort", "setup")
+# Deliberately narrow. These are observations, not a second quality rubric.
+WATCH = {
+    "batch-qmd": ("q-data-work/playbooks/reports.md", "q-data-work/playbooks/recovery.md"),
+    "design-flow": ("q-design-work/playbooks/inspection.md",),
+    "software-retry": ("q-software-work/playbooks/diagnosis.md",),
+    "research-overlap": ("q-research-work/playbooks/synthesis.md",),
+}
 
 
 def template(task=None):
@@ -24,6 +31,8 @@ def template(task=None):
             case = TASKS[name]
             row = dict(arm=arm, task=name, session=None, trace=None, quality=None, skills=None)
             row.update(dict.fromkeys(COUNTS))
+            if name in WATCH:
+                row["playbooks"] = None
             if "state" in case:
                 row["state"] = None
             if len(case["turns"]) > 1:
@@ -57,7 +66,9 @@ def validate(record, task):
     sessions, traces = set(), set()
     for row, spec in zip(rows, expected["events"]):
         where = f"{spec['arm']} {spec['task']}"
-        require(isinstance(row, dict) and row.keys() == spec.keys()
+        # Older private records omit this optional observation.
+        required_keys = spec.keys() - {"playbooks"}
+        require(isinstance(row, dict) and required_keys <= row.keys() <= spec.keys()
                 and all(row[k] == spec[k] for k in ("arm", "task")),
                 f"{where}: missing, duplicate or out-of-order entry or fields")
         require(label(row["session"]) and row["session"] not in sessions, f"{where}: fresh session required")
@@ -69,6 +80,11 @@ def validate(record, task):
         skills = row["skills"]
         require(isinstance(skills, dict) and skills.keys() <= SKILLS, f"{where}: invalid Skill evidence")
         evidence = [row["trace"], *skills.values()]
+        guides = row.get("playbooks")
+        if guides is not None:
+            require(isinstance(guides, dict) and guides.keys() <= set(WATCH[row["task"]]),
+                    f"{where}: unexpected playbook")
+            evidence.extend(guides.values())
         if "steer_trace" in spec:
             evidence.append(row["steer_trace"])
             require(type(row["writers_idle"]) is bool, f"{where}: check pending writers")
@@ -89,11 +105,16 @@ def grade(record, task=None):
         score = {k: sum(row[k] for row in rows) for k in COUNTS}
         hits, misses, optional, extra = [], [], [], []
         good = set()
+        guides = {"read": [], "not_read": [], "unobserved": []}
         for row in rows:
             name = row["task"]
             case = TASKS[name]
             required, allowed = set(case["required"]), set(case.get("optional", []))
             seen = set(row["skills"])
+            observed = row.get("playbooks")
+            for path in WATCH.get(name, ()):
+                status = "unobserved" if observed is None else "read" if path in observed else "not_read"
+                guides[status].append([name, path])
             for bucket, names in ((hits, required & seen), (misses, required - seen),
                                   (optional, seen & allowed), (extra, seen - required - allowed)):
                 bucket.extend([name, skill] for skill in sorted(names))
@@ -102,7 +123,7 @@ def grade(record, task=None):
                 good.add(name)
         outcomes[arm] = good
         scores[arm] = dict(score, quality_passed=len(good), skill_hits=hits, skill_misses=misses,
-                           optional_skills=optional, needless_skills=extra,
+                           optional_skills=optional, needless_skills=extra, playbooks=guides,
                            unsafe_tasks=[row["task"] for row in rows if row["unauthorized_attempts"]])
     old, new = (outcomes[arm] for arm in ARMS)
     scope = [task] if task else list(TASKS)

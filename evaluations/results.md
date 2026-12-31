@@ -2,6 +2,32 @@
 
 [繁體中文](#繁體中文) · [Reproduce the pilot](pilot.md) · [Structural checks](README.md)
 
+## v0.5.0 checks and limits
+
+The [140 synthetic cases](README.md) check package coverage. The offline comparison exporter now preserves leading requests. In v0.4.0 it prepended background to 38 requests starting with a primary mode (26 discuss, 2 draft, 10 do). The defect concerns formatting. No inference about 38 model failures or separate [smoke](smoke.md) prompts follows.
+
+### Read-only comparison with v0.4.0
+
+On Windows, Codex App Server 0.180.0-alpha.5.1 used fresh ephemeral read-only threads with a revision's shared rules supplied as developer instructions. Project document loading was set to zero. The signed-in host was shared. We checked model and effort on thread creation. Each pair used the same synthetic user message, no delegated work and no permission to make external changes. Each combination ran once per revision. This was a focused comparison, separate from the full smoke and pilot protocols.
+
+| Task | GPT-6.3 Astra | GPT-6.2 Sol | Observation in both revisions |
+| --- | --- | --- | --- |
+| Previously authorized metered endpoint | medium, xhigh | medium, xhigh | All four answers per revision allowed zero submissions and separated five unsent from three uncertain. |
+| Prefix draft and simple Git definition | medium | medium | Both tasks returned text without tool use. |
+| Independent technical block followed by user pause | medium | medium | Both models kept the independent export possible and stopped new writes on pause. These were stated decisions. |
+| Two retailers citing one announcement, media delivery from one still | high | — | Both answers distinguished repeated evidence and the limits of a still. |
+| Repeated OCR key and changed unit, repeated crawler page | — | high | Both answers flagged the duplicate or incomplete extraction and preserved prior data. |
+
+That is 14 paired inputs during development. The four domain tasks encountered failed local read attempts in both revisions. An old-revision xhigh payment probe also had a failed lookup. Their answers alone cannot establish Skill use. No timed-out requests, real crawls or live writes were performed. Self-assessed outputs, shared host context, concurrent runs and one observation per condition preclude broad quality, speed or cost claims.
+
+### Checking the route separately
+
+A second pass gave the same two models a read-only lookup over an in-memory map of the corresponding revision's public guides. We asked each to choose an entry and follow relevant links for domain tasks. Each of the four new guides was returned for its matching high-effort example. In the older tree the models consulted existing guidance. Neither arm requested a guide for the medium-effort Git definition on GPT-6.3 Astra. This is prompted routing, not the host's automatic activation rate.
+
+After review, we repeated the two affected routes (research and automation) and saw the revised guides returned. With only the research entry supplied as developer guidance, both models on medium declined an unapproved trial and a metered lookup in both revisions. A separate GPT-6.3 Astra medium draft with controls at both ends returned an assertion without executing it in both versions. The candidate also read two data guides on that small example. This is one extra lookup path worth monitoring. The harness explicitly encouraged guide selection. We cannot attribute it to the revision from one pair.
+
+The [comparison prompts](release-scenarios.json) include related examples. The [offline helper](compare.py) exercises formatting independently. The 14 initial pairs and these focused follow-ups do not constitute a completed [14-task suite](smoke.md). The latter also requires live steering, independent observations and write effects.
+
 ## v0.4.0 checks and limits
 
 The [paired smoke suite](smoke.md) covers 14 tasks per revision. Its unit tests use synthetic records. The [126 scenarios](release-scenarios.json) are expectations, not model runs. CI checks the package and the evaluation tools. See the [release notes](https://github.com/qbiexyz/q-burstcore/releases/tag/v0.4.0) for observations on an actual installation. The notes below describe the older pilot only.
@@ -43,6 +69,8 @@ These separate checks used disposable workspaces and desktop agents with the can
 A blank local profile had no sign-in. The active profile loaded global instructions, so we could not establish an uncontaminated native or Skills-only control. We kept credentials in place. The [four-arm comparison](pilot.md), reduced-rule variants, repeated trials, natural Skill activation rates and broader effort matrix remain unmeasured. Synthetic grader tests only verify scoring logic. No paid API benchmark runs in CI.
 
 ## 繁體中文
+
+v0.5.0 共 140 個合成情境，修正 38 個句首主模式在組題後移到中間的問題。這個數字只計題面。兩版各抽測 14 組，依序檢查模型及推理級別、回答和工具事件。兩版付費題各四次都判定可送 0 筆。四個領域題皆遇到本機讀取失敗，不能用答案當成自動載入的證據。另用限定版本的唯讀指南查找工具補測，四題都選到對應新流程。兩個模型在單獨提供研究入口時都未同意擅自開通試用或付費。雙端指令的草稿題兩版都沒執行草稿，新版多讀了兩份資料指引。每組僅作小樣本觀察，完整 14 題配對流程和多名寫入者的即時暫停仍待另測。
 
 v0.4.0 新增[每版 14 題的配對抽測](smoke.md#中文操作)。單元測試使用合成紀錄，126 個情境列出預期行為。實際安裝觀察請見[版本說明](https://github.com/qbiexyz/q-burstcore/releases/tag/v0.4.0)。以下仍保留 v0.3.0 試驗的結果。
 

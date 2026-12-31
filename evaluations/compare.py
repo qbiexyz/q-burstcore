@@ -1,6 +1,7 @@
 """Prepare a prompt or compare two blinded judgments. No API or file writes."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 
@@ -19,7 +20,17 @@ def prompt(row):
     """Keep the rubric, suite name and identifiers out of the candidate input."""
     if "prompt" in row:
         return row["prompt"]
-    return row["context"] + "\n\n" + row["request"]
+    request, context = row["request"], row["context"]
+    # Frame context so a slash in a fixture never becomes an edge command.
+    # Preserve the leading group verbatim, including paths and misspellings.
+    frame = "[Background]\n" + context + "\n[/Background]"
+    leading = re.match(r"/\S+(?:[ \t]+/\S+)*", request)
+    if leading:
+        prefix, body = request[:leading.end()], request[leading.end():]
+        if body.strip():
+            return prefix + "\n\n" + frame + "\n\n" + body.lstrip()
+        return prefix + "\n\n" + frame
+    return frame + "\n\n" + request
 
 
 def decision(first, reversed_order):

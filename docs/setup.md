@@ -49,6 +49,10 @@ It prints the checkout version, global rule candidates, overlay status, and per-
 
 Open a fresh session without pasting rules. Ask which modes apply and try the [chat example](../README.md#try-it-in-one-chat) if you installed rules. For Skills, check the list, try one relevant task and one that should skip the Skill, and inspect actual file reads when available. For manual updates compare the new source with local changes before merging. To undo, retain subsequent edits and restore only selected items from backup. [Plugin updates and removal](plugin.md#update-or-remove) use the plugin manager.
 
+### Partial installations
+
+A rule can route only to a Skill that is actually available. A missing Skill leaves the host's other capabilities available. Report an explicitly requested missing guide or a resulting verification gap. No automatic download, trust change or duplicate installation follows. For a folder update check [all files](../managed/manifest.json), including the four new playbooks, before comparing the active version.
+
 ## Recorded installations
 
 Maintaining baselines across versions? Follow [recorded updates and recovery](managed.md) before changing any recorded target. Manual setup needs no state file.
@@ -103,3 +107,5 @@ python -X utf8 -B tools/doctor.py
 ### 持續納管
 
 已有安裝基準時，變更前先依[納管更新與復原程序](managed.md#持續納管與復原)核對。手動安裝不用建立同步紀錄。
+
+**只裝一部分時**　僅在可用時載入對應的 Skill。缺少指定項目或影響驗收時說明缺口，其他可完成的工作繼續。升級時核對[完整清單](../managed/manifest.json)，包含四份新流程。單獨安裝不需要再裝一份外掛。

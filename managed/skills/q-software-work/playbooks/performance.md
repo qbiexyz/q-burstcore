@@ -6,6 +6,12 @@ Choose an action and a user-visible outcome such as time to first usable result,
 
 Use an existing trace when it covers the affected build and action. If capture is authorized, collect the narrowest relevant interval and protect sensitive traces. Account for instrumentation overhead. When only static code is available, label the suspected cause and the observation needed to test it.
 
+## Diagnose an existing capture
+
+Identify the format, clock, sampling interval, build and covered action. Check gaps and dropped samples. For a CPU profile distinguish self time from inclusive time and trace a hot stack to the caller. For a heap snapshot follow the retaining path to a root. For a blocked thread align wait time with the resource owner. Map frames through the matching symbols or source map. If the mapping is missing, stop at the supported frame.
+
+Compare matched before and after captures if available. A single capture can show where time went. It rarely establishes why a version regressed. Report the observed interval, source location, strongest competing explanation and next discriminating measurement. A request to interpret an artifact alone does not authorize new instrumentation or repairs.
+
 ## Choose evidence that separates causes
 
 | Symptom | Useful discriminator |

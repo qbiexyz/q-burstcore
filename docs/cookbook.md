@@ -10,6 +10,7 @@
 | Turn a rough idea into a decision | [3 Clarify and go deeper](#clarify-and-go-deeper) → [4 From discussion to verification](#full-workflow) |
 | Change chats or computers, or recover interrupted work | [5 Switching chats](#switching-chats) |
 | Find an example like your own work | [6 Four everyday tasks](#four-everyday-tasks) → [7 Advanced examples](#advanced-examples) |
+| Find sources, check a crawler or inspect media | [From source to delivery](#fieldwork) |
 | Look up a shortcut or troubleshoot a surprise | [Interruptions and mixed tasks](#in-flight) · [Quick reference](#quick-reference) · [Common mistakes](#common-mistakes) |
 
 These examples assume Codex has loaded the shared rules. If you installed only the Skills, add the rules separately. To [try them without installing anything](../README.md#try-it-in-one-chat), paste the [shared rules](../managed/rules/shared.md) into a fresh chat as instructions. Then send an example in a separate message. Start with the fictional data below and save `/do` for a project you're ready to change.
@@ -285,6 +286,49 @@ The expected result is a verified edit to B. A remains staged. For a standalone 
 > Compare the before and after screens with large text. Then open an item, go back and check the scroll position on the installed build. /do/verify
 
 Use the same screen state for both images. Verify the return journey separately. Report any device or build that could not be tested. Verification alone grants no repair.
+
+<a name="fieldwork"></a>
+
+## From source to delivery
+
+Start at the step you need. These examples use synthetic data. With a partial installation, use available capabilities and name any material gaps.
+
+### Find the source before adding another entry
+
+> A Japanese tool has an old name, an English name and two translations. How would you verify the publisher, version and forks? Two stores cite the same announcement. Plan the search only. /discuss/brief
+
+[Source discovery](../managed/skills/q-research-work/playbooks/discovery.md) should surface original terms and stable IDs. Count the announcement once. Keep an unresolved entry when its link fails.
+
+> Draft a field map and stopping rules for the five supplied sample pages. Stay offline. /draft
+
+### Decide whether the extracted rows are safe to import
+
+> Yesterday had A, B, C in cents. Today's OCR shows A, A, C in dollars. Reconcile the difference and leave the prior table intact. /discuss/verify
+
+[Extraction checks](../managed/skills/q-data-work/playbooks/extraction.md) should return to the page for B, the repeated A, signs and units. Equal row counts cannot establish completeness.
+
+> Add two local fixture cases for a repeated second page and a missing field on page three. Fix the collector and rerun those tests. Leave the live site, schedule and production data alone. /do/verify
+
+[Automation checks](../managed/skills/q-software-work/playbooks/automation.md) distinguish an empty page from a failed parser. Reconcile the last committed IDs after interruption. Replay should preserve legitimate empty results and avoid duplicate writes.
+
+### Check an image, a model and a soundtrack
+
+> Only the package background can change. Preserve the logo, silhouette, lighting and crop. Explain how you would compare the two versions in two sentences. /discuss/brief
+
+> Check the supplied product clip, captions and 3D file in the available viewer. Inspect timing at the start, middle and end, stereo positioning and materials. No edits or uploads. /do/verify
+
+[Media review](../managed/skills/q-design-work/playbooks/media.md) distinguishes seen, heard and unverified details. One still cannot reveal caption drift. Format validation cannot prove hole spacing. For a redesign check [shared components](../managed/skills/q-design-work/references/direction.md). For training check [image leakage](../managed/skills/q-data-work/playbooks/deep-learning.md).
+
+### Follow a recommendation within scope
+
+| Situation | What to say | Expected result |
+| --- | --- | --- |
+| A is recommended and B is experimental | Follow the recommendation and verify A. /do | Only A. No publication. |
+| A destination refuses access | Keep B moving under its existing authorization. | Respect the denial on A. Confirm B is independent before continuing. |
+| You might have granted the wrong permission | Wait, stop for now. | Stop new writes, alert helpers and reconcile in-flight work. A fresh `/do` is needed to resume. |
+| A configured service charges per call | What may be sent now? /discuss | Separate unsent, uncertain and authorized counts. No purchase. |
+
+For a diagnosis try “Use only this profile and list missing evidence. /discuss/deep”. [Performance analysis](../managed/skills/q-software-work/playbooks/performance.md) should identify the observed interval and symbol coverage before attributing a regression.
 
 ## Advanced examples
 

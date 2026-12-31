@@ -1,18 +1,19 @@
 ---
 name: q-design-work
-description: Design or critique apps, sites, dashboards, charts, slides, spreadsheets and documents. Review visual regressions and interactions. Skip numeric-only and backend checks.
+description: Design or critique interfaces, charts, documents and slides. Check visual changes, generated assets, media and interaction. Skip numeric-only and backend checks.
 metadata:
   short-description: Product identity, interface behavior and artifact review
 ---
 
 # Q Design Work
 
-Start with the reader's decision and the real content. Keep existing conventions for a local edit. A critique alone grants no edits. Let the artifact workflow own production and export.
+Start from the real content and the next action. Preserve local conventions for a small edit. A critique grants no edits. Let the relevant production tool own generation and export. Review the actual result when available.
 
 ## Choose the intervention
 
 - New work or requested overhaul: [find a direction](playbooks/redesign.md) and [apply it across screens](references/direction.md).
 - Review: [inspect the task](playbooks/inspection.md) and use [template checks](references/critique.md) for generic layouts, copy or decoration. See [interaction](references/interaction.md) for feedback and recovery.
+- Artwork, 3D or time-based media: [review assets in context](playbooks/media.md) for edits, motion, sound and subtitles.
 - Reference match or regression: [compare like with like](playbooks/visual-parity.md). Check behavior separately.
 
 ## Select by deliverable

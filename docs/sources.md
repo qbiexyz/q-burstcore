@@ -17,6 +17,16 @@ The [MIT license](../LICENSE) covers this project's own material. The external p
 | How do people install the Skills? | [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins), [Skill Installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md) | Offer one plugin or standalone folders, with a separate choice for shared rules. |
 | What belongs in an account? | [ChatGPT personalization](https://openai.com/academy/personalization/), [Dot controls](https://learn.chatgpt.com/docs/dots/controls) | Separate writing preferences, task instructions and approval controls. |
 
+## What informed 0.5.0
+
+| Decision | Sources and limits |
+| --- | --- |
+| Keep four entry points | [OpenAI on writing Skills](https://learn.chatgpt.com/docs/build-skills) and [writing for agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) informed conditional links. Test implicit discovery separately on each host. |
+| Reuse evidence | [Trace Forensics](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/trace-forensics.md) and [Reflect](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md) informed artifact diagnosis and recurring corrections. No automatic edits to installed Skills. |
+| Collect and reconcile records | [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309), [Scrapy job recovery](https://docs.scrapy.org/en/latest/topics/jobs.html) and [Pandera validation](https://pandera.readthedocs.io/en/stable/lazy_validation.html) separate access, crawl progress and valid data. |
+| Inspect media | [Image generation](https://learn.chatgpt.com/docs/image-generation), [glTF Validator](https://github.com/KhronosGroup/glTF-Validator) and [Audacity normalization](https://manual.audacityteam.org/man/normalize.html) inform edit boundaries, file checks and stereo balance. |
+| Keep external data within scope | [OpenAI guardrails and review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) informs destination checks. Written guidance cannot enforce permissions. |
+
 ## What informed 0.4.0
 
 | Decision | Source and limits |

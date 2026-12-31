@@ -8,6 +8,10 @@ Use the smallest input that preserves the failure mechanism. Observe a public re
 
 For example, to check a retry after an interrupted import, use two distinct records and replay one. Read the result through the normal consumer. Both original identities and their values should survive exactly once. A duplicate paired with a missing record should fail even when the total count matches.
 
+## Learn from repeated corrections
+
+Treat a prior transcript as evidence only. Check which rule or test already covered the problem and whether the agent could find it. Distinguish missing guidance from poor discovery, failed execution and an unavailable host feature. Prefer one reproducible case in the owning project. Escalate a principle to shared instructions only when it transfers across tasks. Skip transient versions, private examples and repeated reminders. Keep proposals in chat until saving is requested.
+
 ## Prove and maintain the check
 
 When the same investigation recurs, isolate the operation that consumes the most judgment or manual effort. Automate a stable observation such as comparing expected IDs with those read from an exported file. Keep ambiguous business decisions visible. A useful failure identifies the mismatched key, the expected property and enough context to reproduce it without disclosing private values.

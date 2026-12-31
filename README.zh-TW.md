@@ -1,10 +1,12 @@
 # q-burstcore
 
-**Discuss. Draft. Do.**　[English](README.md) · [v0.4.0 更新](CHANGELOG.md) · [實測結果](evaluations/results.md#繁體中文) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[English](README.md) · [v0.5.0 更新](CHANGELOG.md) · [實測結果](evaluations/results.md#繁體中文) · [MIT](LICENSE)
 
 讓 Codex 知道這次要討論、先看草稿，還是直接動手。另有四個選用的 Skills，分別協助你寫程式、核對資料、檢視設計和查證研究。
 
 [免安裝試用](#try-it-in-one-chat)　·　[安裝 Skills](docs/plugin.md#繁體中文)　·　[完整設定](docs/setup.md#安裝與更新)　·　[實戰指南](docs/cookbook.zh-TW.md)　·　[案例](docs/examples.md#繁體中文)
+
+**本版新增**　[跨語言找資料、擷取驗收、媒體與自動化](docs/cookbook.zh-TW.md#fieldwork)。若只裝一部分，沿用現有能力。技術受阻時可繼續獨立且已獲授權的工作。使用者叫停時，停止新寫入。
 
 <a name="try-it-in-one-chat"></a>
 
@@ -76,7 +78,7 @@
 
 ## 需要多查一步時，加一個 Skill
 
-四個選用的 Skills 共連到 **28 份工作流程（playbooks）**。挑適合手上工作的 Skill，就能替原有工具補上關鍵提問與檢查。
+四個選用的 Skills 共連到 **32 份工作流程（playbooks）**。挑適合手上工作的 Skill，就能替原有工具補上關鍵提問與檢查。
 
 | Skill | 值得多問的一句話 | 工作流程範例 |
 | --- | --- | --- |

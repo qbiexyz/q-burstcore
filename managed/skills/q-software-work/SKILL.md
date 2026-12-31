@@ -1,19 +1,20 @@
 ---
 name: q-software-work
-description: Diagnose, implement or review code, verify Android and web flows, investigate performance, or deliver Git changes and releases. Skip definitions and routine lookups.
+description: Diagnose, implement or review code, traces, automation and crawlers. Verify Android or web flows and Git releases. Skip definitions and routine lookups.
 metadata:
   short-description: Code, debugging, device checks and verified delivery
 ---
 
 # Q Software Work
 
-Match the authorized endpoint. Diagnosis, review or verification alone grants no repairs, new test files or publication. Define the visible result and what must stay unchanged. Trace relevant callers, state and consumers. For small edits, inspect the affected surface directly.
+Choose the smallest path to the requested result. Identify what must stay unchanged and which consumer can show a regression. Diagnosis, review or verification alone grants no repair, new test files or publication.
 
 ## Pick the unresolved question
 
 - [Investigate a failure or fix a bug](playbooks/diagnosis.md) to isolate the cause and prove a correction.
 - [Develop a feature, refactor or optimize](playbooks/changes.md) for architecture choices, affected contracts and browser checks.
 - [Investigate runtime performance](playbooks/performance.md) for profiles, regressions and measured optimization.
+- [Automate a browser, crawler or integration](playbooks/automation.md) for extraction, retries, external effects and job recovery.
 - [Verify Android behavior](playbooks/android.md) for user journeys, system boundaries and device performance.
 - [Review and deliver Git changes](playbooks/git.md) for scope, commits, integration, pushes and CI.
 - [Migrate or verify a release](playbooks/delivery.md) to check compatibility and the delivered artifact.

@@ -1,10 +1,12 @@
 # q-burstcore
 
-**Discuss. Draft. Do.**　[繁體中文](README.zh-TW.md) · [v0.4.0 changes](CHANGELOG.md) · [Observed results](evaluations/results.md) · [MIT](LICENSE)
+**Discuss. Draft. Do.**　[繁體中文](README.zh-TW.md) · [v0.5.0 changes](CHANGELOG.md) · [Observed results](evaluations/results.md) · [MIT](LICENSE)
 
 Decide how far Codex should go. Discuss a problem, preview a draft or authorize a change. Four optional Skills add checks for code, data, design and research.
 
 [Try it in chat](#try-it-in-one-chat)　·　[Install Skills](docs/plugin.md)　·　[Full setup](docs/setup.md)　·　[Usage cookbook](docs/cookbook.md)　·　[Examples](docs/examples.md)
+
+**New in this release**　[Try multilingual search, extraction checks, media review and automation](docs/cookbook.md#fieldwork). Use available tools with a partial install. An isolated technical block can leave independent work running. A user pause stops new writes.
 
 ## Try it in one chat
 
@@ -74,7 +76,7 @@ The [usage cookbook](docs/cookbook.md) shows a sample note, recommended combinat
 
 ## Add a Skill when the details matter
 
-Four optional Skills link to **28 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
+Four optional Skills link to **32 playbooks**. Pick the one that fits your work. Each adds questions and checks to the tools you already use.
 
 | Skill | A question worth asking | Example playbook |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "q-burstcore",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Four skills for checking code changes, data, designs and research evidence.",
   "author": {
     "name": "qbiexyz",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "q-burstcore",
         "shortDescription": "Verify code, data, design and research decisions",
-        "longDescription": "Trace a bug to its cause, reconcile changed data, review an interface or compare evidence. Each skill points to checks for the task at hand. Global collaboration rules are optional and installed separately.",
+        "longDescription": "Find original sources, reconcile extracted data, review interfaces and media, or diagnose code and automation. Each Skill points to checks for the requested outcome. Global collaboration rules remain optional.",
         "developerName": "qbiexyz",
         "category": "Productivity",
         "websiteURL": "https://github.com/qbiexyz/q-burstcore",
